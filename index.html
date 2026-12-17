@@ -52,7 +52,7 @@ button {
 }
 
 .container {
-  width: min(1200px,90%);
+  width: min(1200px, 90%);
   margin-inline: auto;
 }
 
@@ -66,7 +66,6 @@ button {
   z-index: 1000;
   background: var(--menu-bg);
   border-bottom: 1px solid var(--orange);
-
   box-shadow:
     0 2px 5px rgba(247,70,2,.12),
     0 0 8px rgba(247,70,2,.06);
@@ -150,12 +149,10 @@ section {
   color: var(--orange);
 }
 
-/* =====================================
-   GLOBAL ANIMATED BACKGROUND RIBBONS
-===================================== */
-
-/* Every section preserves the same
-   purple background color. */
+/* =========================================
+   ANIMATED BACKGROUND RIBBONS
+   UPDATED POSITIONS — NO SHARP ENDS
+========================================= */
 
 .decorated-section {
   position: relative;
@@ -164,51 +161,74 @@ section {
   background: var(--page-bg);
 }
 
-/* Decorative layer always stays
-   behind headings, text and buttons. */
-
 .decorated-section > .container {
   position: relative;
   z-index: 2;
 }
 
+/* Main ribbon settings */
+
 .bg-ribbon {
   position: absolute;
   z-index: 0;
-  width: min(43vw, 590px);
+  width: min(38vw, 490px);
   height: auto;
   pointer-events: none;
   opacity: .68;
+
+  /* Gently hide both endpoints */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 16%,
+    black 84%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 16%,
+    black 84%,
+    transparent 100%
+  );
 }
 
-/* Different corners */
+/* Ribbons stay away from
+   section top and bottom edges */
 
 .ribbon-top-left {
-  top: -45px;
-  left: -55px;
+  top: 65px;
+  left: -45px;
 }
 
 .ribbon-top-right {
-  top: -45px;
-  right: -55px;
+  top: 65px;
+  right: -45px;
   transform: scaleX(-1);
 }
 
 .ribbon-bottom-left {
-  bottom: -70px;
-  left: -55px;
+  bottom: 75px;
+  left: -45px;
   transform: scaleY(-1);
 }
 
 .ribbon-bottom-right {
-  bottom: -70px;
-  right: -55px;
+  bottom: 75px;
+  right: -45px;
   transform: scale(-1,-1);
 }
 
-/* Ribbon design:
-   wide soft light + thin colored body
-   + bright delicate central highlight. */
+/* Smaller ribbons in short sections */
+
+#about .bg-ribbon,
+#cta .bg-ribbon,
+#contacts .bg-ribbon {
+  width: min(30vw, 360px);
+}
+
+/* Beautiful layered neon */
 
 .bg-ribbon .ribbon-aura {
   fill: none;
@@ -232,8 +252,7 @@ section {
   opacity: .82;
 }
 
-/* All layers draw along exactly
-   the same smooth organic curve. */
+/* Animated line drawing */
 
 .bg-ribbon path {
   stroke-linecap: round;
@@ -242,13 +261,9 @@ section {
   stroke-dashoffset: 100;
 }
 
-/* Draw only when section enters
-   the visitor's screen. */
-
 .bg-ribbon.is-visible path {
   animation: ribbonDraw 3.7s
-    cubic-bezier(.23,.65,.26,1)
-    forwards;
+    cubic-bezier(.23,.65,.26,1) forwards;
 }
 
 .bg-ribbon.is-visible .ribbon-body {
@@ -263,14 +278,12 @@ section {
   from {
     stroke-dashoffset: 100;
   }
-
   to {
     stroke-dashoffset: 0;
   }
 }
 
-/* Some ribbons are intentionally
-   more discreet than others. */
+/* Different light intensities */
 
 .ribbon-soft {
   opacity: .42;
@@ -303,7 +316,7 @@ section {
 }
 
 .hero-title {
-  margin-bottom: 30px;
+  margin: 0 0 30px;
   line-height: 1.12;
   letter-spacing: -1.5px;
   animation: heroFadeDown 1.2s ease-out both;
@@ -396,12 +409,10 @@ section {
   aspect-ratio: 1;
   border: 1px dashed rgba(247,70,2,.5);
   border-radius: 24px;
-
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-
   padding: 30px;
   color: var(--orange);
 }
@@ -437,7 +448,6 @@ section {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: .3px;
-
   cursor: pointer;
 
   transition:
@@ -519,7 +529,6 @@ button:focus-visible {
   display: flex;
   align-items: end;
   padding: 30px;
-
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -626,7 +635,7 @@ footer {
   }
 
   .bg-ribbon {
-    width: min(60vw,450px);
+    width: min(52vw,400px);
     opacity: .45;
   }
 }
@@ -676,22 +685,38 @@ footer {
     width: 100%;
   }
 
-  /* Light ribbons stay near edges,
-     away from mobile text. */
+  /* Keep light patterns away
+     from mobile text */
 
   .bg-ribbon {
-    width: 70vw;
+    width: 58vw;
     opacity: .35;
   }
 
   .ribbon-top-left,
   .ribbon-bottom-left {
-    left: -28vw;
+    left: -20vw;
   }
 
   .ribbon-top-right,
   .ribbon-bottom-right {
-    right: -28vw;
+    right: -20vw;
+  }
+
+  .ribbon-top-left,
+  .ribbon-top-right {
+    top: 45px;
+  }
+
+  .ribbon-bottom-left,
+  .ribbon-bottom-right {
+    bottom: 45px;
+  }
+
+  #about .bg-ribbon,
+  #cta .bg-ribbon,
+  #contacts .bg-ribbon {
+    width: 55vw;
   }
 }
 
@@ -722,7 +747,7 @@ footer {
 <body>
 
 <!-- ==========================
-     REUSABLE SVG EFFECTS
+     REUSABLE SVG GRADIENTS
 ========================== -->
 
 <svg
@@ -734,36 +759,49 @@ footer {
 >
   <defs>
 
-    <linearGradient id="ribbonColor"
-      x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient
+      id="ribbonColor"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
       <stop offset="0%"
         stop-color="#ffce72"
         stop-opacity=".7"/>
+
       <stop offset="35%"
         stop-color="#ff8b24"
         stop-opacity=".85"/>
+
       <stop offset="75%"
         stop-color="#f74602"
         stop-opacity=".55"/>
+
       <stop offset="100%"
         stop-color="#f74602"
         stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="ribbonHighlight"
-      x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient
+      id="ribbonHighlight"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
       <stop offset="0%"
         stop-color="#ffe2a0"/>
+
       <stop offset="50%"
         stop-color="#ff9b3e"/>
+
       <stop offset="100%"
         stop-color="#f74602"
         stop-opacity=".15"/>
     </linearGradient>
 
-    <filter id="ribbonSoftBlur"
+    <filter
+      id="ribbonSoftBlur"
       x="-100%" y="-100%"
-      width="300%" height="300%">
+      width="300%" height="300%"
+    >
       <feGaussianBlur stdDeviation="9"/>
     </filter>
 
@@ -775,7 +813,8 @@ footer {
 ========================== -->
 
 <header class="header">
-  <nav class="nav container" aria-label="Main navigation">
+  <nav class="nav container"
+       aria-label="Main navigation">
 
     <a href="#home" class="brand">
       ECKIZYANLAB
@@ -808,48 +847,34 @@ footer {
 
 <section class="hero decorated-section" id="home">
 
-  <!-- TOP LEFT RIBBON -->
-
-  <svg class="bg-ribbon ribbon-top-left"
+  <svg
+    class="bg-ribbon ribbon-top-left"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
-  <!-- BOTTOM RIGHT RIBBON -->
-
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container hero-grid">
@@ -890,17 +915,14 @@ footer {
     </div>
 
     <div class="hero-logo-area" id="heroLogo">
-
       <div class="logo-placeholder">
         ECKIZYANLAB
         <br>
         ANIMATED LOGO AREA
       </div>
-
     </div>
 
   </div>
-
 </section>
 
 <!-- ==========================
@@ -909,26 +931,19 @@ footer {
 
 <section id="services" class="decorated-section">
 
-  <!-- RIGHT TOP RIBBON -->
-
-  <svg class="bg-ribbon ribbon-top-right ribbon-soft"
+  <svg
+    class="bg-ribbon ribbon-top-right ribbon-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container">
@@ -976,7 +991,6 @@ footer {
     </div>
 
   </div>
-
 </section>
 
 <!-- ==========================
@@ -985,26 +999,19 @@ footer {
 
 <section id="portfolio" class="decorated-section">
 
-  <!-- BOTTOM LEFT RIBBON -->
-
-  <svg class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
+  <svg
+    class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container">
@@ -1029,7 +1036,6 @@ footer {
     </div>
 
   </div>
-
 </section>
 
 <!-- ==========================
@@ -1038,26 +1044,19 @@ footer {
 
 <section id="offers" class="decorated-section">
 
-  <!-- RIGHT BOTTOM RIBBON -->
-
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container">
@@ -1090,7 +1089,6 @@ footer {
     </div>
 
   </div>
-
 </section>
 
 <!-- ==========================
@@ -1099,35 +1097,25 @@ footer {
 
 <section id="about" class="decorated-section">
 
-  <!-- TOP LEFT RIBBON -->
-
-  <svg class="bg-ribbon ribbon-top-left ribbon-extra-soft"
+  <svg
+    class="bg-ribbon ribbon-top-left ribbon-extra-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container">
 
     <p class="section-label">Who We Are</p>
-
-    <h2 class="section-title">
-      About ECKIZYANLAB
-    </h2>
+    <h2 class="section-title">About ECKIZYANLAB</h2>
 
     <p class="section-description">
       ECKIZYANLAB is a creative design studio
@@ -1136,7 +1124,6 @@ footer {
     </p>
 
   </div>
-
 </section>
 
 <!-- ==========================
@@ -1145,26 +1132,19 @@ footer {
 
 <section class="cta decorated-section" id="cta">
 
-  <!-- RIGHT TOP RIBBON -->
-
-  <svg class="bg-ribbon ribbon-top-right ribbon-extra-soft"
+  <svg
+    class="bg-ribbon ribbon-top-right ribbon-extra-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container">
@@ -1182,15 +1162,12 @@ footer {
     </p>
 
     <div class="button-group">
-
       <a href="#contacts" class="btn">
         Start a Project
       </a>
-
     </div>
 
   </div>
-
 </section>
 
 <!-- ==========================
@@ -1199,26 +1176,19 @@ footer {
 
 <section id="contacts" class="decorated-section">
 
-  <!-- BOTTOM RIGHT RIBBON -->
-
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
     viewBox="0 0 700 440"
-    aria-hidden="true">
-
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-body" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
 
     <path class="ribbon-edge" pathLength="100"
-      d="M -70 230
-         C 100 90, 200 40, 350 90
-         S 510 225, 730 30"/>
+      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
   <div class="container">
@@ -1238,7 +1208,6 @@ footer {
     </div>
 
   </div>
-
 </section>
 
 </main>
@@ -1275,7 +1244,6 @@ const navLinks =
   document.getElementById("navLinks");
 
 function setMenu(open) {
-
   navLinks.classList.toggle("open", open);
 
   menuToggle.setAttribute(
@@ -1307,9 +1275,7 @@ document.querySelectorAll(".nav-links a")
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* ======================================
-   REVEAL BACKGROUND RIBBONS ON SCROLL
-====================================== */
+/* Animate ribbons on scroll */
 
 const ribbons =
   document.querySelectorAll(".bg-ribbon");
@@ -1322,9 +1288,7 @@ if ("IntersectionObserver" in window) {
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
-
           entry.target.classList.add("is-visible");
-
           observer.unobserve(entry.target);
         }
 
@@ -1342,8 +1306,6 @@ if ("IntersectionObserver" in window) {
   });
 
 } else {
-
-  /* Fallback for older browsers */
 
   ribbons.forEach(ribbon => {
     ribbon.classList.add("is-visible");
