@@ -2,909 +2,1314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#21034a">
-  <meta name="description" content="ECKIZYANLAB — Creative branding and design studio.">
-
-  <title>ECKIZYANLAB | Creative Studio</title>
-
-  <style>
-    :root {
-      --page-bg: #21034a;
-      --menu-bg: #170037;
-      --orange: #f74602;
-      --white: #ffffff;
-      --muted: #c8b9e0;
-      --card-bg: #2c1057;
-      --border: rgba(255,255,255,0.13);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      background: var(--page-bg);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1200px, 90%);
-      margin: auto;
-    }
-
-    /* =====================================
-       HEADER WITH ORANGE NEON BOTTOM LINE
-    ===================================== */
-
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: var(--menu-bg);
-
-      border-bottom: 1px solid var(--orange);
-
-      box-shadow:
-        0 2px 5px rgba(247, 70, 2, 0.12),
-        0 0 8px rgba(247, 70, 2, 0.06);
-    }
-
-    .nav {
-      min-height: 86px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .brand {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--white);
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--orange);
-      font-size: 15px;
-      font-weight: 600;
-      transition: color 0.3s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--white);
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: transparent;
-      color: var(--orange);
-      font-size: 30px;
-      line-height: 1;
-    }
-
-    /* =====================================
-       GENERAL SECTIONS
-    ===================================== */
-
-    section {
-      padding: 110px 0;
-    }
-
-    .section-label {
-      color: var(--orange);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 15px;
-    }
-
-    .section-title {
-      font-size: clamp(34px, 5vw, 64px);
-      line-height: 1.15;
-      margin-bottom: 30px;
-    }
-
-    .section-description {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 650px;
-    }
-
-    .accent {
-      color: var(--orange);
-    }
-
-    /* =====================================
-       HERO SECTION
-    ===================================== */
-
-    .hero {
-      min-height: calc(100vh - 86px);
-      display: flex;
-      align-items: center;
-      padding: 90px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 50px;
-    }
-
-    .hero-title {
-      margin-bottom: 30px;
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-
-      animation: heroFadeDown 1.2s ease-out both;
-    }
-
-    /* MAIN HEADLINE */
-
-    .hero-title-main {
-      display: block;
-      color: var(--white);
-      font-size: clamp(38px, 4.7vw, 68px);
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    /* NEW: IDEAS AND IDENTITY IN ORANGE */
-
-    .hero-highlight {
-      color: var(--orange);
-    }
-
-    /* SECOND HEADLINE — WHITE */
-
-    .hero-title-secondary {
-      display: block;
-      color: var(--white);
-      font-size: clamp(28px, 3.1vw, 44px);
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.2;
-      margin-top: 16px;
-    }
-
-    /* NEW: THIN UPPERCASE SLOGAN */
-
-    .hero-slogan {
-      color: var(--white);
-      font-size: clamp(16px, 1.8vw, 22px);
-      font-family: Arial, Helvetica, sans-serif;
-      font-weight: 300;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      line-height: 1.6;
-      max-width: 600px;
-      margin-bottom: 38px;
-
-      animation: sloganFadeRight 1.2s ease-out 0.5s both;
-    }
-
-    /* =====================================
-       HERO ANIMATIONS
-    ===================================== */
-
-    @keyframes heroFadeDown {
-      from {
-        opacity: 0;
-        transform: translateY(-65px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes sloganFadeRight {
-      from {
-        opacity: 0;
-        transform: translateX(-70px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes buttonsFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* =====================================
-       LOGO PLACEHOLDER
-       Animation will be added later
-    ===================================== */
-
-    .hero-logo-area {
-      min-height: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .logo-placeholder {
-      width: min(100%, 360px);
-      aspect-ratio: 1;
-      border: 1px dashed rgba(247,70,2,0.5);
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--orange);
-      padding: 30px;
-    }
-
-    /* =====================================
-       BUTTONS — SOFT WHITE NEON
-    ===================================== */
-
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .hero .button-group {
-      animation: buttonsFadeIn 1s ease-out 0.9s both;
-    }
-
-    .btn {
-      display: inline-flex;
-      position: relative;
-      align-items: center;
-      justify-content: center;
-
-      padding: 16px 32px;
-      border-radius: 7px;
-
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-
-      background: var(--orange);
-      color: var(--white);
-      border: 1px solid var(--orange);
-
-      cursor: pointer;
-
-      box-shadow: none;
-
-      transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-    }
-
-    .btn-primary,
-    .btn-outline {
-      background: var(--orange);
-      color: var(--white);
-    }
-
-    /* NEW: SUBTLE WHITE NEON GLOW */
-
-    .btn:hover {
-      transform: translateY(-6px) scale(1.035);
-
-      box-shadow:
-        0 0 7px rgba(255,255,255,0.5),
-        0 0 15px rgba(255,255,255,0.22),
-        0 7px 16px rgba(0,0,0,0.16);
-    }
-
-    .btn:active {
-      transform: translateY(-2px) scale(1.01);
-    }
-
-    .btn:focus-visible {
-      outline: 3px solid var(--white);
-      outline-offset: 4px;
-    }
-
-    /* =====================================
-       SERVICES
-    ===================================== */
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 45px;
-    }
-
-    .card {
-      min-height: 210px;
-      padding: 30px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--card-bg);
-
-      transition:
-        transform 0.3s ease,
-        border-color 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--orange);
-    }
-
-    .card h3 {
-      font-size: 23px;
-      margin-bottom: 15px;
-    }
-
-    .card p {
-      color: var(--muted);
-    }
-
-    /* =====================================
-       PORTFOLIO
-    ===================================== */
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-      margin-top: 45px;
-    }
-
-    .project {
-      min-height: 320px;
-      display: flex;
-      align-items: end;
-      padding: 30px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-
-    .project h3 {
-      font-size: 28px;
-      color: var(--white);
-    }
-
-    /* =====================================
-       CTA
-    ===================================== */
-
-    .cta {
-      text-align: center;
-    }
-
-    .cta .section-description {
-      margin: 0 auto 30px;
-    }
-
-    .cta .button-group {
-      justify-content: center;
-    }
-
-    /* =====================================
-       CONTACTS / FOOTER
-    ===================================== */
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin-top: 30px;
-    }
-
-    .contact-links a {
-      color: var(--orange);
-    }
-
-    footer {
-      padding: 30px 0;
-      background: var(--menu-bg);
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* =====================================
-       TABLET
-    ===================================== */
-
-    @media (max-width: 900px) {
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 86px;
-        left: 0;
-        right: 0;
-        padding: 30px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        background: var(--menu-bg);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-logo-area {
-        min-height: 280px;
-      }
-
-      .logo-placeholder {
-        max-width: 260px;
-      }
-
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    /* =====================================
-       MOBILE
-    ===================================== */
-
-    @media (max-width: 600px) {
-
-      section {
-        padding: 75px 0;
-      }
-
-      .brand {
-        font-size: 18px;
-      }
-
-      .hero-title {
-        letter-spacing: -0.5px;
-      }
-
-      .hero-title-main {
-        font-size: clamp(34px, 9vw, 48px);
-      }
-
-      .hero-title-secondary {
-        font-size: clamp(25px, 6.6vw, 35px);
-        margin-top: 13px;
-      }
-
-      .hero-slogan {
-        font-size: 15px;
-        letter-spacing: 1px;
-      }
-
-      .cards,
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-description {
-        font-size: 16px;
-      }
-
-      .button-group .btn {
-        width: 100%;
-      }
-    }
-
-    /* =====================================
-       ACCESSIBILITY
-    ===================================== */
-
-    @media (prefers-reduced-motion: reduce) {
-
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21034a">
+<meta name="description" content="ECKIZYANLAB — Creative Design Studio">
+<title>ECKIZYANLAB | Creative Studio</title>
+
+<style>
+:root {
+  --page-bg: #21034a;
+  --menu-bg: #170037;
+  --orange: #f74602;
+  --white: #ffffff;
+  --muted: #c8b9e0;
+  --card-bg: #2c1057;
+  --border: rgba(255,255,255,.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+
+/* ===========================
+   MAIN MENU
+=========================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--menu-bg);
+  border-bottom: 1px solid var(--orange);
+
+  box-shadow:
+    0 2px 5px rgba(247,70,2,.12),
+    0 0 8px rgba(247,70,2,.06);
+}
+
+.nav {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color .3s ease;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: var(--orange);
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* ===========================
+   GENERAL SECTIONS
+=========================== */
+
+section {
+  padding: 110px 0;
+}
+
+.section-label {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(34px,5vw,64px);
+  line-height: 1.15;
+  margin-bottom: 30px;
+}
+
+.section-description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.accent {
+  color: var(--orange);
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #21034a;
+
+  min-height: calc(100vh - 86px);
+  display: flex;
+  align-items: center;
+  padding: 90px 0;
+}
+
+/* ===========================
+   CINEMATIC NEON RIBBONS
+=========================== */
+
+.hero-ribbons {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-ribbons svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ribbon revealing animation */
+
+.ribbon-reveal {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+
+  animation:
+    traceRibbon 4.3s
+    cubic-bezier(.23,.65,.26,1)
+    forwards;
+}
+
+.ribbon-reveal.right {
+  animation-delay: .35s;
+  animation-duration: 4.8s;
+}
+
+.ribbon-reveal.bottom {
+  animation-delay: .85s;
+  animation-duration: 4.5s;
+}
+
+@keyframes traceRibbon {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ===========================
+   HERO TEXT
+=========================== */
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero-title {
+  margin-bottom: 30px;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+
+  animation:
+    heroFadeDown 1.2s ease-out both;
+}
+
+.hero-title-main {
+  display: block;
+  font-size: clamp(38px,4.7vw,68px);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero-highlight {
+  color: var(--orange);
+}
+
+.hero-title-secondary {
+  display: block;
+  font-size: clamp(28px,3.1vw,44px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-top: 16px;
+  color: white;
+}
+
+.hero-slogan {
+  color: white;
+  font-size: clamp(16px,1.8vw,22px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  margin-bottom: 38px;
+  text-transform: uppercase;
+
+  animation:
+    sloganFadeRight 1.2s
+    ease-out .5s both;
+}
+
+@keyframes heroFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-65px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sloganFadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes buttonsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   HERO LOGO
+   Animation coming later
+=========================== */
+
+.hero-logo-area {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.logo-placeholder {
+  width: min(100%,360px);
+  aspect-ratio: 1;
+  border: 1px dashed rgba(247,70,2,.5);
+  border-radius: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  color: var(--orange);
+  padding: 30px;
+}
+
+/* ===========================
+   BUTTONS - WHITE NEON
+=========================== */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero .button-group {
+  animation:
+    buttonsFadeIn 1s
+    ease-out .9s both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 32px;
+  border-radius: 7px;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
+
+  background: var(--orange);
+  color: white;
+  border: 1px solid var(--orange);
+
+  cursor: pointer;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.btn:hover {
+  transform:
+    translateY(-6px) scale(1.035);
+
+  box-shadow:
+    0 0 7px rgba(255,255,255,.5),
+    0 0 15px rgba(255,255,255,.22),
+    0 7px 16px rgba(0,0,0,.16);
+}
+
+.btn:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* ===========================
+   SERVICES
+=========================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.card {
+  min-height: 210px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-bg);
+
+  transition:
+    transform .3s ease,
+    border-color .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--orange);
+}
+
+.card h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+/* ===========================
+   PORTFOLIO
+=========================== */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.project {
+  min-height: 320px;
+  display: flex;
+  align-items: end;
+  padding: 30px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.project h3 {
+  font-size: 28px;
+  margin: 0;
+}
+
+/* ===========================
+   CALL TO ACTION
+=========================== */
+
+.cta {
+  text-align: center;
+}
+
+.cta .section-description {
+  margin: 0 auto 30px;
+}
+
+.cta .button-group {
+  justify-content: center;
+}
+
+/* ===========================
+   CONTACTS
+=========================== */
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.contact-links a {
+  color: var(--orange);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+  padding: 30px 0;
+  background: var(--menu-bg);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    padding: 30px 5%;
+    background: var(--menu-bg);
+    border-bottom: 1px solid var(--orange);
+
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-logo-area {
+    min-height: 280px;
+  }
+
+  .logo-placeholder {
+    max-width: 260px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width: 600px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .hero-title {
+    letter-spacing: -.5px;
+  }
+
+  .hero-title-main {
+    font-size: clamp(34px,9vw,48px);
+  }
+
+  .hero-title-secondary {
+    font-size: clamp(25px,6.6vw,35px);
+    margin-top: 13px;
+  }
+
+  .hero-slogan {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .cards,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-description {
+    font-size: 16px;
+  }
+
+  .button-group .btn {
+    width: 100%;
+  }
+
+  .hero-ribbons {
+    opacity: .7;
+  }
+}
+
+/* ===========================
+   REDUCED MOTION
+=========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ribbon-reveal {
+    stroke-dashoffset: 0;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<!-- MAIN MENU -->
 
-  <header class="header">
-    <nav class="nav container">
+<header class="header">
+  <nav class="nav container" aria-label="Main navigation">
 
-      <a href="#home" class="brand">
-        ECKIZYANLAB
-      </a>
+    <a href="#home" class="brand">
+      ECKIZYANLAB
+    </a>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="navLinks"
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navLinks"
+    >☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#offers">Special Offers</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contacts">Contacts</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+<main>
+
+<!-- ===========================
+     HERO SECTION
+=========================== -->
+
+<section class="hero" id="home">
+
+  <!-- ANIMATED LIGHT RIBBONS -->
+
+  <div class="hero-ribbons" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+
+      <defs>
+
+        <!-- WARM ORANGE RIBBON -->
+
+        <linearGradient
+          id="warmRibbon"
+          x1="0%" y1="0%"
+          x2="100%" y2="100%"
+        >
+          <stop
+            offset="0%"
+            stop-color="#ffe1a0"
+            stop-opacity=".92"
+          />
+          <stop
+            offset="30%"
+            stop-color="#ff9a2e"
+            stop-opacity=".78"
+          />
+          <stop
+            offset="65%"
+            stop-color="#f74602"
+            stop-opacity=".38"
+          />
+          <stop
+            offset="100%"
+            stop-color="#7e2295"
+            stop-opacity="0"
+          />
+        </linearGradient>
+
+        <!-- SOFT LIGHT FILL -->
+
+        <linearGradient
+          id="subtleRibbon"
+          x1="0%" y1="0%"
+          x2="100%" y2="100%"
+        >
+          <stop
+            offset="0%"
+            stop-color="#f74602"
+            stop-opacity=".10"
+          />
+          <stop
+            offset="55%"
+            stop-color="#ff9d38"
+            stop-opacity=".47"
+          />
+          <stop
+            offset="100%"
+            stop-color="#f74602"
+            stop-opacity=".06"
+          />
+        </linearGradient>
+
+        <!-- BRIGHT EDGE -->
+
+        <linearGradient
+          id="brightEdge"
+          x1="0%" y1="0%"
+          x2="100%" y2="0%"
+        >
+          <stop
+            offset="0%"
+            stop-color="#ffd98a"
+          />
+          <stop
+            offset="50%"
+            stop-color="#ff8b20"
+          />
+          <stop
+            offset="100%"
+            stop-color="#f74602"
+            stop-opacity=".06"
+          />
+        </linearGradient>
+
+        <!-- BLUR FILTERS -->
+
+        <filter
+          id="largeBlur"
+          x="-50%" y="-100%"
+          width="200%" height="300%"
+        >
+          <feGaussianBlur stdDeviation="24"/>
+        </filter>
+
+        <filter
+          id="edgeBlur"
+          x="-50%" y="-100%"
+          width="200%" height="300%"
+        >
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+
+        <!-- TOP LEFT REVEAL -->
+
+        <mask
+          id="topMask"
+          maskUnits="userSpaceOnUse"
+          x="-300" y="-250"
+          width="1200" height="900"
+        >
+          <path
+            class="ribbon-reveal"
+            pathLength="100"
+            d="
+              M -230 155
+              C 20 75, 180 75, 360 175
+              S 560 315, 690 280
+            "
+            stroke="white"
+            stroke-width="420"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </mask>
+
+        <!-- RIGHT REVEAL -->
+
+        <mask
+          id="rightMask"
+          maskUnits="userSpaceOnUse"
+          x="720" y="-150"
+          width="1050" height="1200"
+        >
+          <path
+            class="ribbon-reveal right"
+            pathLength="100"
+            d="
+              M 1600 90
+              C 1400 140, 1320 240, 1310 365
+              S 1170 600, 1030 715
+              S 890 850, 865 1020
+            "
+            stroke="white"
+            stroke-width="420"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </mask>
+
+        <!-- BOTTOM RIGHT REVEAL -->
+
+        <mask
+          id="bottomMask"
+          maskUnits="userSpaceOnUse"
+          x="650" y="570"
+          width="1100" height="650"
+        >
+          <path
+            class="ribbon-reveal bottom"
+            pathLength="100"
+            d="
+              M 1690 980
+              C 1520 815, 1350 815, 1170 895
+              S 940 1045, 820 1030
+            "
+            stroke="white"
+            stroke-width="300"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </mask>
+
+      </defs>
+
+      <!-- TOP LEFT FLOWING RIBBON -->
+
+      <g mask="url(#topMask)">
+
+        <path
+          d="
+            M -250 -160
+            L 670 -160
+            C 515 20, 438 72, 332 107
+            C 205 148, 90 198, -200 440
+            Z
+          "
+          fill="url(#warmRibbon)"
+          opacity=".52"
+          filter="url(#largeBlur)"
+        />
+
+        <path
+          d="
+            M -250 -120
+            L 595 -120
+            C 475 -7, 422 76, 322 113
+            C 165 170, 45 208, -215 360
+            Z
+          "
+          fill="url(#warmRibbon)"
+          opacity=".45"
+        />
+
+        <path
+          d="
+            M -225 310
+            C 30 195, 146 146, 322 113
+            S 530 5, 650 -155
+          "
+          stroke="#ff8220"
+          stroke-width="17"
+          opacity=".38"
+          fill="none"
+          filter="url(#edgeBlur)"
+        />
+
+        <path
+          d="
+            M -225 310
+            C 30 195, 146 146, 322 113
+            S 530 5, 650 -155
+          "
+          stroke="url(#brightEdge)"
+          stroke-width="2.6"
+          fill="none"
+          opacity=".76"
+        />
+
+      </g>
+
+      <!-- RIGHT SIDE FLOWING RIBBON -->
+
+      <g mask="url(#rightMask)">
+
+        <path
+          d="
+            M 1590 -170
+            L 1700 -170
+            L 1700 890
+            C 1480 795, 1320 775, 1155 890
+            C 1020 975, 895 1010, 815 1020
+            C 1040 790, 1130 650, 1220 460
+            C 1310 260, 1350 100, 1590 -170
+            Z
+          "
+          fill="url(#warmRibbon)"
+          opacity=".43"
+          filter="url(#largeBlur)"
+        />
+
+        <path
+          d="
+            M 1560 -145
+            L 1680 -145
+            L 1680 740
+            C 1480 716, 1340 720, 1155 890
+            C 1030 968, 920 1005, 830 1035
+            C 1065 800, 1160 625, 1244 449
+            C 1340 235, 1382 85, 1560 -145
+            Z
+          "
+          fill="url(#subtleRibbon)"
+          opacity=".65"
+        />
+
+        <path
+          d="
+            M 1585 -150
+            C 1390 100, 1332 250, 1250 445
+            C 1160 660, 1075 790, 840 1025
+          "
+          stroke="#ff741b"
+          stroke-width="23"
+          opacity=".43"
+          filter="url(#edgeBlur)"
+          fill="none"
+        />
+
+        <path
+          d="
+            M 1585 -150
+            C 1390 100, 1332 250, 1250 445
+            C 1160 660, 1075 790, 840 1025
+          "
+          stroke="url(#brightEdge)"
+          stroke-width="3.2"
+          opacity=".83"
+          fill="none"
+        />
+
+      </g>
+
+      <!-- BOTTOM RIGHT SOFT LIGHT -->
+
+      <g
+        mask="url(#bottomMask)"
+        opacity=".44"
       >
-        ☰
-      </button>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#offers">Special Offers</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contacts">Contacts</a></li>
-      </ul>
+        <path
+          d="
+            M 1730 670
+            L 1730 1160
+            L 760 1160
+            C 990 975, 1200 830, 1450 820
+            Z
+          "
+          fill="url(#warmRibbon)"
+          opacity=".65"
+          filter="url(#largeBlur)"
+        />
 
-    </nav>
-  </header>
+        <path
+          d="
+            M 1720 780
+            C 1470 735, 1290 795, 1110 940
+            S 910 1030, 800 1050
+          "
+          stroke="#ff8727"
+          stroke-width="11"
+          fill="none"
+          filter="url(#edgeBlur)"
+        />
 
-  <main>
+        <path
+          d="
+            M 1720 780
+            C 1470 735, 1290 795, 1110 940
+            S 910 1030, 800 1050
+          "
+          stroke="#ffc36b"
+          stroke-width="1.5"
+          fill="none"
+          opacity=".7"
+        />
 
-    <!-- HERO SECTION -->
+      </g>
 
-    <section class="hero" id="home">
-      <div class="container hero-grid">
+    </svg>
+  </div>
 
-        <div class="hero-content">
+  <!-- HERO CONTENT -->
 
-          <!-- MAIN HEADLINE -->
+  <div class="container hero-grid">
 
-          <h1 class="hero-title">
+    <div class="hero-content">
 
-            <span class="hero-title-main">
-              TURNING
-              <span class="hero-highlight">IDEAS</span>
-              INTO
-              <span class="hero-highlight">IDENTITY</span>
-            </span>
+      <h1 class="hero-title">
 
-            <!-- WHITE SECOND HEADLINE -->
+        <span class="hero-title-main">
+          TURNING
+          <span class="hero-highlight">IDEAS</span>
+          INTO
+          <span class="hero-highlight">IDENTITY</span>
+        </span>
 
-            <span class="hero-title-secondary">
-              MORE THAN JUST DESIGN
-            </span>
+        <span class="hero-title-secondary">
+          MORE THAN JUST DESIGN
+        </span>
 
-          </h1>
+      </h1>
 
-          <!-- THIN UPPERCASE SLOGAN -->
+      <p class="hero-slogan">
+        WE HELP, WE CREATE, WE ELEVATE
+      </p>
 
-          <p class="hero-slogan">
-            WE HELP, WE CREATE, WE ELEVATE
-          </p>
+      <div class="button-group">
 
-          <!-- BUTTONS WITH WHITE NEON HOVER -->
+        <a href="#contacts" class="btn">
+          Apply Now
+        </a>
 
-          <div class="button-group">
-
-            <a href="#contacts" class="btn btn-primary">
-              Apply Now
-            </a>
-
-            <a href="#portfolio" class="btn btn-outline">
-              View Our Work
-            </a>
-
-          </div>
-        </div>
-
-        <!-- FUTURE ANIMATED LOGO -->
-
-        <div class="hero-logo-area" id="heroLogo">
-
-          <div class="logo-placeholder">
-            ECKIZYANLAB
-            <br>
-            ANIMATED LOGO AREA
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-
-    <section id="services">
-      <div class="container">
-
-        <p class="section-label">What We Do</p>
-        <h2 class="section-title">Our Services</h2>
-
-        <p class="section-description">
-          Creative solutions designed to give
-          every brand a distinctive identity.
-        </p>
-
-        <div class="cards">
-
-          <article class="card">
-            <h3>Branding</h3>
-            <p>Building unique brands from the ground up.</p>
-          </article>
-
-          <article class="card">
-            <h3>Rebranding</h3>
-            <p>Transforming existing brands with a fresh identity.</p>
-          </article>
-
-          <article class="card">
-            <h3>Logo Design</h3>
-            <p>Creating memorable visual symbols for brands.</p>
-          </article>
-
-          <article class="card">
-            <h3>Graphic Design</h3>
-            <p>Creative visual communication for your business.</p>
-          </article>
-
-          <article class="card">
-            <h3>Social Media Design</h3>
-            <p>Distinctive visual content for digital platforms.</p>
-          </article>
-
-          <article class="card">
-            <h3>Packaging Design</h3>
-            <p>Packaging that expresses brand personality.</p>
-          </article>
-
-        </div>
+        <a href="#portfolio" class="btn">
+          View Our Work
+        </a>
 
       </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-
-    <section id="portfolio">
-      <div class="container">
-
-        <p class="section-label">Selected Work</p>
-        <h2 class="section-title">Our Portfolio</h2>
-
-        <p class="section-description">
-          Explore our creative projects and brand identities.
-        </p>
-
-        <div class="portfolio-grid">
-
-          <article class="project">
-            <h3>Project 01</h3>
-          </article>
-
-          <article class="project">
-            <h3>Project 02</h3>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PACKAGES / SPECIAL OFFERS -->
-
-    <section id="offers">
-      <div class="container">
-
-        <p class="section-label">Special Offers</p>
-        <h2 class="section-title">Our Packages</h2>
-
-        <p class="section-description">
-          Flexible creative solutions for businesses
-          at different stages of development.
-        </p>
-
-        <div class="cards">
-
-          <article class="card">
-            <h3>Package 01</h3>
-            <p>Details coming soon.</p>
-          </article>
-
-          <article class="card">
-            <h3>Package 02</h3>
-            <p>Details coming soon.</p>
-          </article>
-
-          <article class="card">
-            <h3>Package 03</h3>
-            <p>Details coming soon.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-
-    <section id="about">
-      <div class="container">
-
-        <p class="section-label">Who We Are</p>
-
-        <h2 class="section-title">
-          About ECKIZYANLAB
-        </h2>
-
-        <p class="section-description">
-          ECKIZYANLAB is a creative design studio focused
-          on branding, visual identity and meaningful
-          design experiences.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- CALL TO ACTION -->
-
-    <section class="cta" id="cta">
-      <div class="container">
-
-        <p class="section-label">Let's Work Together</p>
-
-        <h2 class="section-title">
-          HAVE AN IDEA?
-          <span class="accent">LET'S CREATE.</span>
-        </h2>
-
-        <p class="section-description">
-          Let's turn your next big idea
-          into a memorable visual experience.
-        </p>
-
-        <div class="button-group">
-
-          <a href="#contacts" class="btn btn-primary">
-            Start a Project
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTS -->
-
-    <section id="contacts">
-      <div class="container">
-
-        <p class="section-label">Get In Touch</p>
-        <h2 class="section-title">Contacts</h2>
-
-        <p class="section-description">
-          Ready to discuss a creative project?
-          Connect with ECKIZYANLAB.
-        </p>
-
-        <div class="contact-links">
-          <span>Instagram — coming soon</span>
-          <span>Behance — coming soon</span>
-          <span>Email — coming soon</span>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer>
-    <div class="container footer-inner">
-
-      <strong>ECKIZYANLAB</strong>
-
-      <span>
-        © <span id="year"></span>
-        ECKIZYANLAB. All rights reserved.
-      </span>
 
     </div>
-  </footer>
 
-  <script>
-    const menuToggle =
-      document.getElementById("menuToggle");
+    <!-- FUTURE ANIMATED LOGO -->
 
-    const navLinks =
-      document.getElementById("navLinks");
+    <div class="hero-logo-area" id="heroLogo">
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
+      <div class="logo-placeholder">
+        ECKIZYANLAB
+        <br>
+        ANIMATED LOGO AREA
+      </div>
 
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
+    </div>
 
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
+  </div>
 
-      menuToggle.textContent = isOpen ? "×" : "☰";
+</section>
+
+<!-- ===========================
+     SERVICES
+=========================== -->
+
+<section id="services">
+  <div class="container">
+
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Our Services</h2>
+
+    <p class="section-description">
+      Creative solutions designed to give
+      every brand a distinctive identity.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <h3>Branding</h3>
+        <p>Building unique brands from the ground up.</p>
+      </article>
+
+      <article class="card">
+        <h3>Rebranding</h3>
+        <p>Transforming existing brands with a fresh identity.</p>
+      </article>
+
+      <article class="card">
+        <h3>Logo Design</h3>
+        <p>Creating memorable visual symbols for brands.</p>
+      </article>
+
+      <article class="card">
+        <h3>Graphic Design</h3>
+        <p>Creative visual communication for your business.</p>
+      </article>
+
+      <article class="card">
+        <h3>Social Media Design</h3>
+        <p>Distinctive visual content for digital platforms.</p>
+      </article>
+
+      <article class="card">
+        <h3>Packaging Design</h3>
+        <p>Packaging that expresses brand personality.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     PORTFOLIO
+=========================== -->
+
+<section id="portfolio">
+  <div class="container">
+
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Our Portfolio</h2>
+
+    <p class="section-description">
+      Explore our creative projects and brand identities.
+    </p>
+
+    <div class="portfolio-grid">
+
+      <article class="project">
+        <h3>Project 01</h3>
+      </article>
+
+      <article class="project">
+        <h3>Project 02</h3>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     SPECIAL OFFERS
+=========================== -->
+
+<section id="offers">
+  <div class="container">
+
+    <p class="section-label">Special Offers</p>
+    <h2 class="section-title">Our Packages</h2>
+
+    <p class="section-description">
+      Flexible creative solutions for businesses
+      at different stages of development.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <h3>Package 01</h3>
+        <p>Details coming soon.</p>
+      </article>
+
+      <article class="card">
+        <h3>Package 02</h3>
+        <p>Details coming soon.</p>
+      </article>
+
+      <article class="card">
+        <h3>Package 03</h3>
+        <p>Details coming soon.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     ABOUT
+=========================== -->
+
+<section id="about">
+  <div class="container">
+
+    <p class="section-label">Who We Are</p>
+
+    <h2 class="section-title">
+      About ECKIZYANLAB
+    </h2>
+
+    <p class="section-description">
+      ECKIZYANLAB is a creative design studio focused
+      on branding, visual identity and meaningful
+      design experiences.
+    </p>
+
+  </div>
+</section>
+
+<!-- ===========================
+     CALL TO ACTION
+=========================== -->
+
+<section class="cta" id="cta">
+  <div class="container">
+
+    <p class="section-label">Let's Work Together</p>
+
+    <h2 class="section-title">
+      HAVE AN IDEA?
+      <span class="accent">LET'S CREATE.</span>
+    </h2>
+
+    <p class="section-description">
+      Let's turn your next big idea
+      into a memorable visual experience.
+    </p>
+
+    <div class="button-group">
+
+      <a href="#contacts" class="btn">
+        Start a Project
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     CONTACTS
+=========================== -->
+
+<section id="contacts">
+  <div class="container">
+
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contacts</h2>
+
+    <p class="section-description">
+      Ready to discuss a creative project?
+      Connect with ECKIZYANLAB.
+    </p>
+
+    <div class="contact-links">
+      <span>Instagram — coming soon</span>
+      <span>Behance — coming soon</span>
+      <span>Email — coming soon</span>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <strong>ECKIZYANLAB</strong>
+
+    <span>
+      © <span id="year"></span>
+      ECKIZYANLAB. All rights reserved.
+    </span>
+
+  </div>
+</footer>
+
+<script>
+  const menuToggle =
+    document.getElementById("menuToggle");
+
+  const navLinks =
+    document.getElementById("navLinks");
+
+  function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(open)
+    );
+
+    menuToggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = open ? "×" : "☰";
+  }
+
+  menuToggle.addEventListener("click", () => {
+    setMenu(!navLinks.classList.contains("open"));
+  });
+
+  document.querySelectorAll(".nav-links a")
+    .forEach(link => {
+      link.addEventListener("click", () => {
+        setMenu(false);
+      });
     });
 
-    document.querySelectorAll(".nav-links a")
-      .forEach(link => {
-        link.addEventListener("click", () => {
-
-          navLinks.classList.remove("open");
-
-          menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-          menuToggle.setAttribute(
-            "aria-label",
-            "Open navigation"
-          );
-
-          menuToggle.textContent = "☰";
-        });
-      });
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
 
 </body>
 </html>
