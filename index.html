@@ -19,7 +19,9 @@
   --border: rgba(255,255,255,.13);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -35,7 +37,9 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3, p {
+  margin-top: 0;
+}
 
 a {
   color: inherit;
@@ -52,9 +56,9 @@ button {
   margin-inline: auto;
 }
 
-/* ==========================
+/* ==================================
    NAVIGATION
-========================== */
+================================== */
 
 .header {
   position: sticky;
@@ -62,6 +66,7 @@ button {
   z-index: 1000;
   background: var(--menu-bg);
   border-bottom: 1px solid var(--orange);
+
   box-shadow:
     0 2px 5px rgba(247,70,2,.12),
     0 0 8px rgba(247,70,2,.06);
@@ -75,10 +80,32 @@ button {
   gap: 24px;
 }
 
+/* UPDATED: TEXT LOGO IN NAVBAR */
+
 .brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-logo {
+  display: none;
+  width: auto;
+  height: 42px;
+  max-width: 220px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nav-logo.is-loaded {
+  display: block;
+}
+
+.brand-fallback {
   font-size: 22px;
   font-weight: 800;
-  color: white;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -99,22 +126,26 @@ button {
   transition: color .3s ease;
 }
 
-.nav-links a:hover { color: white; }
+.nav-links a:hover {
+  color: white;
+}
 
 .menu-toggle {
   display: none;
   background: transparent;
-  border: none;
+  border: 0;
   color: var(--orange);
   font-size: 30px;
   line-height: 1;
 }
 
-/* ==========================
+/* ==================================
    GENERAL SECTIONS
-========================== */
+================================== */
 
-section { padding: 110px 0; }
+section {
+  padding: 110px 0;
+}
 
 .section-label {
   color: var(--orange);
@@ -137,12 +168,14 @@ section { padding: 110px 0; }
   color: var(--muted);
 }
 
-.accent { color: var(--orange); }
+.accent {
+  color: var(--orange);
+}
 
-/* =========================================
-   ANIMATED BACKGROUND RIBBONS
-   SOFT EDGES, REFINED POSITIONS
-========================================= */
+/* ==================================
+   ORIGINAL NEON RIBBONS
+   SOFT EDGES AND SAFE POSITIONS
+================================== */
 
 .decorated-section {
   position: relative;
@@ -253,16 +286,26 @@ section { padding: 110px 0; }
 }
 
 @keyframes ribbonDraw {
-  from { stroke-dashoffset: 100; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.ribbon-soft { opacity: .42; }
-.ribbon-extra-soft { opacity: .33; }
+.ribbon-soft {
+  opacity: .42;
+}
 
-/* ==========================
+.ribbon-extra-soft {
+  opacity: .33;
+}
+
+/* ==================================
    HERO SECTION
-========================== */
+================================== */
 
 .hero {
   min-height: calc(100vh - 86px);
@@ -278,9 +321,9 @@ section { padding: 110px 0; }
   gap: 50px;
 }
 
-.hero-content { min-width: 0; }
-
-/* Main title animation remains */
+.hero-content {
+  min-width: 0;
+}
 
 .hero-title {
   margin: 0 0 30px;
@@ -289,7 +332,7 @@ section { padding: 110px 0; }
   animation: heroFadeDown 1.2s ease-out both;
 }
 
-/* UPDATED — LARGER MAIN TITLE */
+/* LARGE MAIN HEADING */
 
 .hero-title-main {
   display: block;
@@ -304,19 +347,19 @@ section { padding: 110px 0; }
   color: var(--orange);
 }
 
-/* UPDATED — SMALLER SECOND TITLE */
+/* SMALL SECONDARY HEADING */
 
 .hero-title-secondary {
   display: block;
   color: white;
- font-size: clamp(17px, 1.8vw, 25px);
-  font-weight: 800;
+  font-size: clamp(17px, 1.8vw, 25px);
+  font-weight: 700;
   text-transform: uppercase;
-  line-height: 1.2;
+  line-height: 1.3;
   margin-top: 16px;
 }
 
-/* UPDATED — SMALLER, 70% VISIBLE SLOGAN */
+/* SMALL SLOGAN AT 70% VISIBILITY */
 
 .hero-slogan {
   color: rgba(255,255,255,.70);
@@ -331,15 +374,12 @@ section { padding: 110px 0; }
     1.2s ease-out .5s both;
 }
 
-/* ==========================
-   HERO ANIMATIONS
-========================== */
-
 @keyframes heroFadeDown {
   from {
     opacity: 0;
     transform: translateY(-65px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -351,6 +391,7 @@ section { padding: 110px 0; }
     opacity: 0;
     transform: translateX(-70px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -362,15 +403,16 @@ section { padding: 110px 0; }
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ==========================
-   LOGO PLACEHOLDER
-========================== */
+/* ==================================
+   UPDATED: MAIN HERO LOGO
+================================== */
 
 .hero-logo-area {
   min-height: 420px;
@@ -378,24 +420,60 @@ section { padding: 110px 0; }
   align-items: center;
   justify-content: center;
   position: relative;
+
+  animation: heroLogoFade 1.4s ease-out .35s both;
 }
+
+.hero-main-logo {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  max-height: 430px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+
+  filter: drop-shadow(
+    0 10px 30px rgba(0,0,0,.12)
+  );
+}
+
+.hero-main-logo.is-loaded {
+  display: block;
+}
+
+/* Visible only until logo loads */
 
 .logo-placeholder {
   width: min(100%,360px);
   aspect-ratio: 1;
   border: 1px dashed rgba(247,70,2,.5);
   border-radius: 24px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   text-align: center;
   padding: 30px;
   color: var(--orange);
 }
 
-/* ==========================
-   BUTTONS — WHITE NEON
-========================== */
+@keyframes heroLogoFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================================
+   BUTTONS
+================================== */
 
 .button-group {
   display: flex;
@@ -411,11 +489,14 @@ section { padding: 110px 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   padding: 16px 32px;
   border-radius: 7px;
+
   background: var(--orange);
   color: white;
   border: 1px solid var(--orange);
+
   font-size: 15px;
   font-weight: 700;
   letter-spacing: .3px;
@@ -445,9 +526,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* ==========================
+/* ==================================
    SERVICES / PACKAGES
-========================== */
+================================== */
 
 .cards {
   display: grid;
@@ -460,6 +541,7 @@ button:focus-visible {
   min-height: 210px;
   padding: 30px;
   background: var(--card-bg);
+
   border: 1px solid var(--border);
   border-radius: 14px;
 
@@ -483,9 +565,9 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-/* ==========================
+/* ==================================
    PORTFOLIO
-========================== */
+================================== */
 
 .portfolio-grid {
   display: grid;
@@ -499,6 +581,7 @@ button:focus-visible {
   display: flex;
   align-items: end;
   padding: 30px;
+
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -509,11 +592,13 @@ button:focus-visible {
   margin: 0;
 }
 
-/* ==========================
+/* ==================================
    CTA / CONTACTS
-========================== */
+================================== */
 
-.cta { text-align: center; }
+.cta {
+  text-align: center;
+}
 
 .cta .section-description {
   margin: 0 auto 30px;
@@ -530,11 +615,13 @@ button:focus-visible {
   margin-top: 30px;
 }
 
-.contact-links a { color: var(--orange); }
+.contact-links a {
+  color: var(--orange);
+}
 
-/* ==========================
+/* ==================================
    FOOTER
-========================== */
+================================== */
 
 footer {
   padding: 30px 0;
@@ -551,12 +638,14 @@ footer {
   font-size: 14px;
 }
 
-/* ==========================
+/* ==================================
    TABLET
-========================== */
+================================== */
 
 @media (max-width: 900px) {
-  .menu-toggle { display: block; }
+  .menu-toggle {
+    display: block;
+  }
 
   .nav-links {
     display: none;
@@ -564,22 +653,35 @@ footer {
     top: 100%;
     left: 0;
     right: 0;
+
     padding: 30px 5%;
     flex-direction: column;
     align-items: flex-start;
+
     background: var(--menu-bg);
     border-bottom: 1px solid var(--orange);
   }
 
-  .nav-links.open { display: flex; }
+  .nav-links.open {
+    display: flex;
+  }
 
   .hero-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-logo-area { min-height: 280px; }
+  .hero-logo-area {
+    min-height: 280px;
+  }
 
-  .logo-placeholder { max-width: 260px; }
+  .hero-main-logo {
+    max-width: 310px;
+    max-height: 310px;
+  }
+
+  .logo-placeholder {
+    max-width: 260px;
+  }
 
   .cards {
     grid-template-columns: repeat(2,1fr);
@@ -591,14 +693,23 @@ footer {
   }
 }
 
-/* ==========================
-   MOBILE — UPDATED TYPOGRAPHY
-========================== */
+/* ==================================
+   MOBILE
+================================== */
 
 @media (max-width: 600px) {
-  section { padding: 75px 0; }
+  section {
+    padding: 75px 0;
+  }
 
-  .brand { font-size: 18px; }
+  .brand-fallback {
+    font-size: 18px;
+  }
+
+  .nav-logo {
+    height: 34px;
+    max-width: 175px;
+  }
 
   .hero-title {
     letter-spacing: -.5px;
@@ -609,13 +720,22 @@ footer {
   }
 
   .hero-title-secondary {
-    font-size: clamp(21px, 5.5vw, 29px);
+    font-size: clamp(16px, 4.3vw, 21px);
     margin-top: 13px;
   }
 
   .hero-slogan {
-    font-size: 13px;
+    font-size: 11px;
     letter-spacing: 1.2px;
+  }
+
+  .hero-logo-area {
+    min-height: 240px;
+  }
+
+  .hero-main-logo {
+    max-width: min(75vw,290px);
+    max-height: 290px;
   }
 
   .cards,
@@ -663,12 +783,14 @@ footer {
   }
 }
 
-/* ==========================
-   REDUCED MOTION
-========================== */
+/* ==================================
+   ACCESSIBILITY
+================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
@@ -686,43 +808,93 @@ footer {
 
 <body>
 
-<!-- REUSABLE SVG GRADIENTS -->
+<!-- ==================================
+     REUSABLE SVG GRADIENTS
+================================== -->
 
-<svg width="0" height="0"
+<svg
+  width="0"
+  height="0"
   aria-hidden="true"
   style="position:absolute;overflow:hidden"
-  xmlns="http://www.w3.org/2000/svg">
-
+  xmlns="http://www.w3.org/2000/svg"
+>
   <defs>
-    <linearGradient id="ribbonColor"
-      x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffce72" stop-opacity=".7"/>
-      <stop offset="35%" stop-color="#ff8b24" stop-opacity=".85"/>
-      <stop offset="75%" stop-color="#f74602" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#f74602" stop-opacity="0"/>
+
+    <linearGradient
+      id="ribbonColor"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
+      <stop offset="0%"
+        stop-color="#ffce72"
+        stop-opacity=".7"/>
+
+      <stop offset="35%"
+        stop-color="#ff8b24"
+        stop-opacity=".85"/>
+
+      <stop offset="75%"
+        stop-color="#f74602"
+        stop-opacity=".55"/>
+
+      <stop offset="100%"
+        stop-color="#f74602"
+        stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="ribbonHighlight"
-      x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffe2a0"/>
-      <stop offset="50%" stop-color="#ff9b3e"/>
-      <stop offset="100%" stop-color="#f74602" stop-opacity=".15"/>
+    <linearGradient
+      id="ribbonHighlight"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
+      <stop offset="0%"
+        stop-color="#ffe2a0"/>
+
+      <stop offset="50%"
+        stop-color="#ff9b3e"/>
+
+      <stop offset="100%"
+        stop-color="#f74602"
+        stop-opacity=".15"/>
     </linearGradient>
 
-    <filter id="ribbonSoftBlur"
+    <filter
+      id="ribbonSoftBlur"
       x="-100%" y="-100%"
-      width="300%" height="300%">
+      width="300%" height="300%"
+    >
       <feGaussianBlur stdDeviation="9"/>
     </filter>
+
   </defs>
 </svg>
 
-<!-- MAIN MENU -->
+<!-- ==================================
+     NAVIGATION
+================================== -->
 
 <header class="header">
   <nav class="nav container" aria-label="Main navigation">
 
-    <a href="#home" class="brand">ECKIZYANLAB</a>
+    <!-- UPDATED TEXT LOGO -->
+
+    <a href="#home" class="brand">
+
+      <img
+        id="navigationLogo"
+        class="nav-logo"
+        alt="ECKIZYANLAB"
+      >
+
+      <span
+        class="brand-fallback"
+        id="brandFallback"
+      >
+        ECKIZYANLAB
+      </span>
+
+    </a>
 
     <button
       class="menu-toggle"
@@ -745,13 +917,17 @@ footer {
 
 <main>
 
-<!-- HERO SECTION -->
+<!-- ==================================
+     HERO SECTION
+================================== -->
 
 <section class="hero decorated-section" id="home">
 
-  <svg class="bg-ribbon ribbon-top-left"
-    viewBox="0 0 700 440" aria-hidden="true">
-
+  <svg
+    class="bg-ribbon ribbon-top-left"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -760,9 +936,11 @@ footer {
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
-
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -776,6 +954,7 @@ footer {
     <div class="hero-content">
 
       <h1 class="hero-title">
+
         <span class="hero-title-main">
           TURNING
           <span class="hero-highlight">IDEAS</span>
@@ -786,6 +965,7 @@ footer {
         <span class="hero-title-secondary">
           MORE THAN JUST DESIGN
         </span>
+
       </h1>
 
       <p class="hero-slogan">
@@ -793,28 +973,55 @@ footer {
       </p>
 
       <div class="button-group">
-        <a href="#contacts" class="btn">Apply Now</a>
-        <a href="#portfolio" class="btn">View Our Work</a>
+
+        <a href="#contacts" class="btn">
+          Apply Now
+        </a>
+
+        <a href="#portfolio" class="btn">
+          View Our Work
+        </a>
+
       </div>
 
     </div>
 
+    <!-- UPDATED MAIN HERO LOGO -->
+
     <div class="hero-logo-area" id="heroLogo">
-      <div class="logo-placeholder">
-        ECKIZYANLAB<br>
+
+      <img
+        id="mainHeroLogo"
+        class="hero-main-logo"
+        alt="ECKIZYANLAB Main Logo"
+      >
+
+      <div
+        class="logo-placeholder"
+        id="heroLogoFallback"
+      >
+        ECKIZYANLAB
+        <br>
         ANIMATED LOGO AREA
       </div>
+
     </div>
 
   </div>
+
 </section>
 
-<!-- SERVICES -->
+<!-- ==================================
+     SERVICES
+================================== -->
 
 <section id="services" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-top-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -824,48 +1031,64 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">What We Do</p>
     <h2 class="section-title">Our Services</h2>
+
     <p class="section-description">
       Creative solutions designed to give
       every brand a distinctive identity.
     </p>
 
     <div class="cards">
+
       <article class="card">
         <h3>Branding</h3>
         <p>Building unique brands from the ground up.</p>
       </article>
+
       <article class="card">
         <h3>Rebranding</h3>
         <p>Transforming existing brands with a fresh identity.</p>
       </article>
+
       <article class="card">
         <h3>Logo Design</h3>
         <p>Creating memorable visual symbols for brands.</p>
       </article>
+
       <article class="card">
         <h3>Graphic Design</h3>
         <p>Creative visual communication for your business.</p>
       </article>
+
       <article class="card">
         <h3>Social Media Design</h3>
         <p>Distinctive visual content for digital platforms.</p>
       </article>
+
       <article class="card">
         <h3>Packaging Design</h3>
         <p>Packaging that expresses brand personality.</p>
       </article>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- PORTFOLIO -->
+<!-- ==================================
+     PORTFOLIO
+================================== -->
 
 <section id="portfolio" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -875,25 +1098,41 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Selected Work</p>
     <h2 class="section-title">Our Portfolio</h2>
+
     <p class="section-description">
       Explore our creative projects and brand identities.
     </p>
 
     <div class="portfolio-grid">
-      <article class="project"><h3>Project 01</h3></article>
-      <article class="project"><h3>Project 02</h3></article>
+
+      <article class="project">
+        <h3>Project 01</h3>
+      </article>
+
+      <article class="project">
+        <h3>Project 02</h3>
+      </article>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- SPECIAL OFFERS -->
+<!-- ==================================
+     SPECIAL OFFERS
+================================== -->
 
 <section id="offers" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -903,36 +1142,49 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Special Offers</p>
     <h2 class="section-title">Our Packages</h2>
+
     <p class="section-description">
       Flexible creative solutions for businesses
       at different stages of development.
     </p>
 
     <div class="cards">
+
       <article class="card">
         <h3>Package 01</h3>
         <p>Details coming soon.</p>
       </article>
+
       <article class="card">
         <h3>Package 02</h3>
         <p>Details coming soon.</p>
       </article>
+
       <article class="card">
         <h3>Package 03</h3>
         <p>Details coming soon.</p>
       </article>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- ABOUT -->
+<!-- ==================================
+     ABOUT
+================================== -->
 
 <section id="about" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-top-left ribbon-extra-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-left ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -942,22 +1194,34 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Who We Are</p>
-    <h2 class="section-title">About ECKIZYANLAB</h2>
+
+    <h2 class="section-title">
+      About ECKIZYANLAB
+    </h2>
+
     <p class="section-description">
       ECKIZYANLAB is a creative design studio
       focused on branding, visual identity
       and meaningful design experiences.
     </p>
+
   </div>
+
 </section>
 
-<!-- CALL TO ACTION -->
+<!-- ==================================
+     CALL TO ACTION
+================================== -->
 
 <section class="cta decorated-section" id="cta">
 
-  <svg class="bg-ribbon ribbon-top-right ribbon-extra-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-right ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -967,27 +1231,42 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Let's Work Together</p>
+
     <h2 class="section-title">
       HAVE AN IDEA?
       <span class="accent">LET'S CREATE.</span>
     </h2>
+
     <p class="section-description">
       Let's turn your next big idea
       into a memorable visual experience.
     </p>
+
     <div class="button-group">
-      <a href="#contacts" class="btn">Start a Project</a>
+
+      <a href="#contacts" class="btn">
+        Start a Project
+      </a>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- CONTACTS -->
+<!-- ==================================
+     CONTACTS
+================================== -->
 
 <section id="contacts" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -997,47 +1276,143 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Get In Touch</p>
     <h2 class="section-title">Contacts</h2>
+
     <p class="section-description">
       Ready to discuss a creative project?
       Connect with ECKIZYANLAB.
     </p>
+
     <div class="contact-links">
       <span>Instagram — coming soon</span>
       <span>Behance — coming soon</span>
       <span>Email — coming soon</span>
     </div>
+
   </div>
+
 </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- ==================================
+     FOOTER
+================================== -->
 
 <footer>
   <div class="container footer-inner">
+
     <strong>ECKIZYANLAB</strong>
+
     <span>
       © <span id="year"></span>
       ECKIZYANLAB. All rights reserved.
     </span>
+
   </div>
 </footer>
 
 <script>
-/* Mobile navigation */
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+/* ==================================
+   LOGO FILE SETTINGS
+
+   Both images are stored inside:
+   images/
+
+   Supports names such as:
+   text.logo
+   text.logo.png
+   text.logo.svg
+   main.logo
+   main.logo.webp
+   etc.
+================================== */
+
+function loadLogo(imgId, baseName, fallbackId) {
+
+  const img = document.getElementById(imgId);
+  const fallback = document.getElementById(fallbackId);
+
+  const candidates = [
+    `images/${baseName}`,
+    `images/${baseName}.png`,
+    `images/${baseName}.svg`,
+    `images/${baseName}.webp`,
+    `images/${baseName}.jpg`,
+    `images/${baseName}.jpeg`
+  ];
+
+  let index = 0;
+
+  function tryNext() {
+
+    if (index >= candidates.length) {
+      img.removeAttribute("src");
+      return;
+    }
+
+    const candidate = candidates[index++];
+    const testImage = new Image();
+
+    testImage.onload = function() {
+      img.src = candidate;
+      img.classList.add("is-loaded");
+
+      if (fallback) {
+        fallback.style.display = "none";
+      }
+    };
+
+    testImage.onerror = tryNext;
+    testImage.src = candidate;
+  }
+
+  tryNext();
+}
+
+/* Navigation text logo */
+
+loadLogo(
+  "navigationLogo",
+  "text.logo",
+  "brandFallback"
+);
+
+/* Main hero logo */
+
+loadLogo(
+  "mainHeroLogo",
+  "main.logo",
+  "heroLogoFallback"
+);
+
+/* ==================================
+   MOBILE NAVIGATION
+================================== */
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const navLinks =
+  document.getElementById("navLinks");
 
 function setMenu(open) {
+
   navLinks.classList.toggle("open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
   menuToggle.setAttribute(
     "aria-label",
     open ? "Close navigation" : "Open navigation"
   );
+
   menuToggle.textContent = open ? "×" : "☰";
 }
 
@@ -1049,24 +1424,34 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => setMenu(false));
 });
 
-/* Footer year */
+/* ==================================
+   FOOTER YEAR
+================================== */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* Animated ribbons on scroll */
+/* ==================================
+   ANIMATED NEON RIBBONS
+================================== */
 
-const ribbons = document.querySelectorAll(".bg-ribbon");
+const ribbons =
+  document.querySelectorAll(".bg-ribbon");
 
 if ("IntersectionObserver" in window) {
+
   const ribbonObserver = new IntersectionObserver(
     (entries, observer) => {
+
       entries.forEach(entry => {
+
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         }
+
       });
+
     },
     {
       threshold: 0.05,
@@ -1077,11 +1462,15 @@ if ("IntersectionObserver" in window) {
   ribbons.forEach(ribbon => {
     ribbonObserver.observe(ribbon);
   });
+
 } else {
+
   ribbons.forEach(ribbon => {
     ribbon.classList.add("is-visible");
   });
+
 }
+
 </script>
 
 </body>
