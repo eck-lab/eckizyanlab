@@ -19,7 +19,9 @@
   --border: rgba(255,255,255,.13);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -35,7 +37,9 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3, p {
+  margin-top: 0;
+}
 
 a {
   color: inherit;
@@ -52,9 +56,9 @@ button {
   margin-inline: auto;
 }
 
-/* =====================================
+/* ==================================
    NAVIGATION
-===================================== */
+================================== */
 
 .header {
   position: sticky;
@@ -83,20 +87,18 @@ button {
 }
 
 /*
-  UPDATED MENU LOGO:
-  Enlarged to make the image text
-  look closer to the original
-  ECKIZYANLAB navbar heading.
+   UPDATED:
+   Larger text logo in main menu.
 */
 
 .nav-logo {
   display: none;
-  width: 220px;
-  height: 65px;
+  width: 235px;
+  height: 72px;
   max-width: none;
   object-fit: contain;
   object-position: left center;
-  transform: scale(1.5);
+  transform: scale(1.65);
   transform-origin: left center;
 }
 
@@ -107,6 +109,7 @@ button {
 .brand-fallback {
   font-size: 22px;
   font-weight: 800;
+  color: white;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -117,7 +120,7 @@ button {
   gap: 30px;
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 auto;
 }
 
 .nav-links a {
@@ -137,12 +140,12 @@ button {
   border: none;
   color: var(--orange);
   font-size: 30px;
-  cursor: pointer;
+  line-height: 1;
 }
 
-/* =====================================
+/* ==================================
    GENERAL SECTIONS
-===================================== */
+================================== */
 
 section {
   padding: 110px 0;
@@ -152,13 +155,13 @@ section {
   color: var(--orange);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 3px;
   text-transform: uppercase;
+  letter-spacing: 3px;
   margin-bottom: 15px;
 }
 
 .section-title {
-  font-size: clamp(34px,5vw,64px);
+  font-size: clamp(34px, 5vw, 64px);
   line-height: 1.15;
   margin-bottom: 30px;
 }
@@ -173,10 +176,9 @@ section {
   color: var(--orange);
 }
 
-/* =====================================
+/* ==================================
    NEON BACKGROUND RIBBONS
-   ORIGINAL APPROVED DESIGN
-===================================== */
+================================== */
 
 .decorated-section {
   position: relative;
@@ -193,7 +195,7 @@ section {
 .bg-ribbon {
   position: absolute;
   z-index: 0;
-  width: min(38vw,490px);
+  width: min(38vw, 490px);
   height: auto;
   pointer-events: none;
   opacity: .68;
@@ -241,7 +243,7 @@ section {
 #about .bg-ribbon,
 #cta .bg-ribbon,
 #contacts .bg-ribbon {
-  width: min(30vw,360px);
+  width: min(30vw, 360px);
 }
 
 .bg-ribbon .ribbon-aura {
@@ -292,12 +294,17 @@ section {
   to { stroke-dashoffset: 0; }
 }
 
-.ribbon-soft { opacity: .42; }
-.ribbon-extra-soft { opacity: .33; }
+.ribbon-soft {
+  opacity: .42;
+}
 
-/* =====================================
-   HERO
-===================================== */
+.ribbon-extra-soft {
+  opacity: .33;
+}
+
+/* ==================================
+   HERO TEXT
+================================== */
 
 .hero {
   min-height: calc(100vh - 86px);
@@ -355,7 +362,6 @@ section {
   text-transform: uppercase;
   line-height: 1.6;
   margin-bottom: 38px;
-
   animation: sloganFadeRight
     1.2s ease-out .5s both;
 }
@@ -393,24 +399,23 @@ section {
   }
 }
 
-/* =====================================
-   NEW HERO LOGO ANIMATION
-===================================== */
+/* ==================================
+   HERO LOGO — PENCIL COLOR REVEAL
+================================== */
 
 /*
-  Animation phases:
+   Phase 1:
+   Orange neon contours are traced.
 
-  1. Orange neon outline
-  2. Original-color fill reveal
-  3. Gentle zoom out
-  4. Static finished logo
+   Phase 2:
+   The logo grows slightly.
 
-  SVG files:
-  Actual vector paths are drawn.
+   Phase 3:
+   Original colors appear with
+   short pencil-like strokes.
 
-  PNG/WebP:
-  An alpha-edge glow is revealed
-  before the original picture.
+   Phase 4:
+   Gentle zoom out and final logo.
 */
 
 .hero-logo-area {
@@ -420,8 +425,6 @@ section {
   justify-content: center;
   position: relative;
 }
-
-/* Main animation stage */
 
 .hero-logo-stage {
   position: relative;
@@ -437,7 +440,7 @@ section {
   display: flex;
 }
 
-/* Original logo, unchanged */
+/* FINAL ORIGINAL LOGO */
 
 .hero-main-logo {
   position: absolute;
@@ -446,26 +449,26 @@ section {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  opacity: 0;
   z-index: 2;
+  opacity: 0;
 }
 
-/* Vector outline SVG */
+/* VECTOR OUTLINE */
 
 .hero-vector-outline {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 3;
+  z-index: 4;
   opacity: 0;
   pointer-events: none;
 }
 
 .hero-vector-outline svg {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
   overflow: visible;
 }
 
@@ -474,14 +477,125 @@ section {
   stroke-dashoffset: 100;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
 
-  animation: traceLogo 2.1s
-    cubic-bezier(.37,.02,.23,1)
-    var(--trace-delay, .2s)
+/* RASTER OUTLINE FALLBACK */
+
+.hero-raster-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  filter: url(#neonLogoOutline);
+}
+
+/* PENCIL COLOR FILL */
+
+.hero-pencil-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pencil-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* AMBIENT LIGHT */
+
+.hero-logo-halo {
+  position: absolute;
+  z-index: 0;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(18px);
+
+  background: radial-gradient(
+    circle,
+    rgba(247,70,2,.17) 0%,
+    rgba(247,70,2,.06) 36%,
+    transparent 76%
+  );
+}
+
+/* START ANIMATION */
+
+.hero-logo-stage.animate {
+  animation: logoCinematicScale 4.6s
+    cubic-bezier(.22,.65,.25,1)
+    both;
+}
+
+.hero-logo-stage.animate .hero-vector-outline {
+  animation: neonOutlineVisibility 3.8s
+    ease-in-out both;
+}
+
+.hero-logo-stage.animate .trace-line {
+  animation: drawNeonContour 2.2s
+    cubic-bezier(.35,.15,.25,1)
+    var(--trace-delay,.2s)
     forwards;
 }
 
-@keyframes traceLogo {
+.hero-logo-stage.animate .hero-raster-outline {
+  animation: rasterOutlineVisibility 3.8s
+    ease-in-out both;
+}
+
+.hero-logo-stage.animate .pencil-stroke {
+  animation: pencilPainting .66s
+    cubic-bezier(.3,.1,.7,.9)
+    var(--pencil-delay,2s)
+    forwards;
+}
+
+.hero-logo-stage.animate .hero-main-logo {
+  animation: showCompletedLogo .8s
+    ease-in-out 3.8s both;
+}
+
+.hero-logo-stage.animate .hero-logo-halo {
+  animation: logoHaloGlow 4.6s
+    ease-in-out both;
+}
+
+/* Scale grows then settles */
+
+@keyframes logoCinematicScale {
+  0% {
+    transform: scale(1.02);
+  }
+
+  38% {
+    transform: scale(1.13);
+  }
+
+  70% {
+    transform: scale(1.10);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Neon contour drawing */
+
+@keyframes drawNeonContour {
   from {
     stroke-dashoffset: 100;
   }
@@ -491,99 +605,14 @@ section {
   }
 }
 
-/* Raster neon contour fallback */
-
-.hero-raster-outline {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  z-index: 3;
-  opacity: 0;
-  pointer-events: none;
-
-  filter: url(#neonLogoOutline);
-}
-
-/* Soft ambient light */
-
-.hero-logo-halo {
-  position: absolute;
-  z-index: 1;
-  width: 75%;
-  height: 75%;
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle,
-      rgba(247,70,2,.15) 0%,
-      rgba(247,70,2,.055) 34%,
-      transparent 75%
-    );
-  opacity: 0;
-  filter: blur(18px);
-}
-
-/* START ALL ANIMATIONS ONLY WHEN READY */
-
-.hero-logo-stage.animate {
-  animation: logoZoomOut 3.6s
-    cubic-bezier(.2,.7,.2,1)
-    both;
-}
-
-/* The SVG outline draws itself.
-   Stage overlay appears early. */
-
-.hero-logo-stage.animate .hero-vector-outline {
-  animation: outlineShow 3.15s
-    ease-in-out both;
-}
-
-.hero-logo-stage.animate .hero-raster-outline {
-  animation: rasterTrace 3.15s
-    ease-in-out both;
-}
-
-.hero-logo-stage.animate .hero-main-logo {
-  animation: logoFillReveal 2.1s
-    ease-in-out 1.8s both;
-}
-
-.hero-logo-stage.animate .hero-logo-halo {
-  animation: logoHalo 3.6s
-    ease-in-out both;
-}
-
-/* Slight zoom out */
-
-@keyframes logoZoomOut {
-  0% {
-    transform: scale(1.10);
-  }
-
-  55% {
-    transform: scale(1.055);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-/* Outline visible, then fades */
-
-@keyframes outlineShow {
+@keyframes neonOutlineVisibility {
   0% { opacity: 0; }
-  10% { opacity: 1; }
-  72% { opacity: 1; }
+  9% { opacity: 1; }
+  68% { opacity: 1; }
   100% { opacity: 0; }
 }
 
-/* Raster light sweeps left to right */
-
-@keyframes rasterTrace {
+@keyframes rasterOutlineVisibility {
   0% {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
@@ -593,12 +622,12 @@ section {
     opacity: 1;
   }
 
-  62% {
+  55% {
     opacity: 1;
     clip-path: inset(0 0 0 0);
   }
 
-  82% {
+  75% {
     opacity: 1;
   }
 
@@ -608,34 +637,33 @@ section {
   }
 }
 
-/* Original colors appear gradually */
+/* Pencil strokes are drawn
+   one after another */
 
-@keyframes logoFillReveal {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
+@keyframes pencilPainting {
+  from {
+    stroke-dashoffset: 100;
   }
 
-  15% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-/* Background glow */
+/* Final image covers any
+   small unpainted gaps */
 
-@keyframes logoHalo {
+@keyframes showCompletedLogo {
   0% { opacity: 0; }
-  30% { opacity: .25; }
-  65% { opacity: .85; }
+  100% { opacity: 1; }
+}
+
+@keyframes logoHaloGlow {
+  0% { opacity: 0; }
+  30% { opacity: .4; }
+  65% { opacity: .75; }
   100% { opacity: 0; }
 }
-
-/* Placeholder if image not available */
 
 .logo-placeholder {
   width: min(100%,360px);
@@ -650,9 +678,9 @@ section {
   color: var(--orange);
 }
 
-/* =====================================
+/* ==================================
    BUTTONS
-===================================== */
+================================== */
 
 .button-group {
   display: flex;
@@ -678,6 +706,7 @@ section {
   font-weight: 700;
   letter-spacing: .3px;
   cursor: pointer;
+
   transition:
     transform .3s ease,
     box-shadow .3s ease;
@@ -701,9 +730,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* =====================================
-   CARDS
-===================================== */
+/* ==================================
+   SERVICES / PACKAGES
+================================== */
 
 .cards {
   display: grid;
@@ -718,6 +747,7 @@ button:focus-visible {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
+
   transition:
     transform .3s ease,
     border-color .3s ease;
@@ -738,9 +768,9 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-/* =====================================
+/* ==================================
    PORTFOLIO
-===================================== */
+================================== */
 
 .portfolio-grid {
   display: grid;
@@ -764,11 +794,13 @@ button:focus-visible {
   margin: 0;
 }
 
-/* =====================================
+/* ==================================
    CTA / CONTACTS
-===================================== */
+================================== */
 
-.cta { text-align: center; }
+.cta {
+  text-align: center;
+}
 
 .cta .section-description {
   margin: 0 auto 30px;
@@ -789,9 +821,9 @@ button:focus-visible {
   color: var(--orange);
 }
 
-/* =====================================
+/* ==================================
    FOOTER
-===================================== */
+================================== */
 
 footer {
   padding: 30px 0;
@@ -808,11 +840,11 @@ footer {
   font-size: 14px;
 }
 
-/* =====================================
+/* ==================================
    TABLET
-===================================== */
+================================== */
 
-@media (max-width: 900px) {
+@media (max-width:900px) {
   .menu-toggle {
     display: block;
   }
@@ -856,11 +888,11 @@ footer {
   }
 }
 
-/* =====================================
+/* ==================================
    MOBILE
-===================================== */
+================================== */
 
-@media (max-width: 600px) {
+@media (max-width:600px) {
   section {
     padding: 75px 0;
   }
@@ -870,10 +902,10 @@ footer {
   }
 
   .nav-logo {
-    width: 155px;
+    width: 120px;
     height: 48px;
     max-width: none;
-    transform: scale(1.3);
+    transform: scale(1.55);
     transform-origin: left center;
   }
 
@@ -948,12 +980,14 @@ footer {
   }
 }
 
-/* =====================================
+/* ==================================
    REDUCED MOTION
-===================================== */
+================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
@@ -968,11 +1002,11 @@ footer {
 
   .hero-logo-stage.has-logo .hero-main-logo {
     opacity: 1 !important;
-    clip-path: none !important;
   }
 
   .hero-vector-outline,
   .hero-raster-outline,
+  .hero-pencil-svg,
   .hero-logo-halo {
     display: none !important;
   }
@@ -982,9 +1016,9 @@ footer {
 
 <body>
 
-<!-- =====================================
-     REUSABLE SVG EFFECTS
-===================================== -->
+<!-- ==================================
+   REUSABLE SVG DEFINITIONS
+================================== -->
 
 <svg
   width="0"
@@ -1021,44 +1055,39 @@ footer {
     <feGaussianBlur stdDeviation="9"/>
   </filter>
 
-  <!-- Outline filter for PNG/WebP logos -->
+  <!-- PNG/WebP alpha contour -->
 
   <filter id="neonLogoOutline"
-    x="-35%" y="-35%"
-    width="170%" height="170%"
+    x="-40%" y="-40%"
+    width="180%" height="180%"
     color-interpolation-filters="sRGB">
 
     <feMorphology
       in="SourceAlpha"
       operator="dilate"
-      radius="2.5"
-      result="expanded"
-    />
+      radius="2.2"
+      result="expanded"/>
 
     <feComposite
       in="expanded"
       in2="SourceAlpha"
       operator="out"
-      result="edge"
-    />
+      result="outline"/>
 
     <feFlood
-      flood-color="#ff751b"
-      result="orange"
-    />
+      flood-color="#ff7a21"
+      result="color"/>
 
     <feComposite
-      in="orange"
-      in2="edge"
+      in="color"
+      in2="outline"
       operator="in"
-      result="colored"
-    />
+      result="colored"/>
 
     <feGaussianBlur
       in="colored"
-      stdDeviation="3"
-      result="glow"
-    />
+      stdDeviation="3.2"
+      result="glow"/>
 
     <feMerge>
       <feMergeNode in="glow"/>
@@ -1070,14 +1099,13 @@ footer {
 </defs>
 </svg>
 
-<!-- =====================================
-     HEADER
-===================================== -->
+<!-- ==================================
+   NAVIGATION
+================================== -->
 
 <header class="header">
-  <nav class="nav container" aria-label="Main navigation">
-
-    <!-- MENU TEXT LOGO -->
+  <nav class="nav container"
+    aria-label="Main navigation">
 
     <a href="#home" class="brand">
 
@@ -1089,8 +1117,7 @@ footer {
 
       <span
         class="brand-fallback"
-        id="brandFallback"
-      >
+        id="brandFallback">
         ECKIZYANLAB
       </span>
 
@@ -1117,9 +1144,9 @@ footer {
 
 <main>
 
-<!-- =====================================
-     HERO
-===================================== -->
+<!-- ==================================
+   HERO SECTION
+================================== -->
 
 <section class="hero decorated-section" id="home">
 
@@ -1148,7 +1175,6 @@ footer {
     <div class="hero-content">
 
       <h1 class="hero-title">
-
         <span class="hero-title-main">
           TURNING
           <span class="hero-highlight">IDEAS</span>
@@ -1159,7 +1185,6 @@ footer {
         <span class="hero-title-secondary">
           MORE THAN JUST DESIGN
         </span>
-
       </h1>
 
       <p class="hero-slogan">
@@ -1173,7 +1198,7 @@ footer {
 
     </div>
 
-    <!-- ANIMATED MAIN LOGO -->
+    <!-- ANIMATED HERO LOGO -->
 
     <div class="hero-logo-area" id="heroLogo">
 
@@ -1181,7 +1206,7 @@ footer {
 
         <div class="hero-logo-halo"></div>
 
-        <!-- Original logo and its colors -->
+        <!-- Final full-color original -->
 
         <img
           id="mainHeroLogo"
@@ -1189,7 +1214,45 @@ footer {
           alt="ECKIZYANLAB Main Logo"
         >
 
-        <!-- Actual SVG vector outline -->
+        <!-- Pencil-like color reveal -->
+
+        <svg
+          id="pencilFillSvg"
+          class="hero-pencil-svg"
+          viewBox="0 0 600 600"
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+        >
+
+          <defs>
+            <mask
+              id="pencilPaintMask"
+              maskUnits="userSpaceOnUse"
+              x="0" y="0"
+              width="600" height="600"
+              style="mask-type:luminance"
+            >
+              <rect
+                x="0" y="0"
+                width="600" height="600"
+                fill="black"
+              />
+
+              <g id="pencilStrokes"></g>
+            </mask>
+          </defs>
+
+          <image
+            id="pencilLogoImage"
+            x="0" y="0"
+            width="600" height="600"
+            preserveAspectRatio="xMidYMid meet"
+            mask="url(#pencilPaintMask)"
+          />
+
+        </svg>
+
+        <!-- Neon vector outlines -->
 
         <div
           id="heroVectorOutline"
@@ -1197,7 +1260,7 @@ footer {
           aria-hidden="true"
         ></div>
 
-        <!-- Alternative outline for PNG/WebP -->
+        <!-- Outline for transparent PNG/WebP -->
 
         <img
           id="heroRasterOutline"
@@ -1220,12 +1283,11 @@ footer {
     </div>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     SERVICES
-===================================== -->
+<!-- ==================================
+   SERVICES
+================================== -->
 
 <section id="services" class="decorated-section">
 
@@ -1286,9 +1348,9 @@ footer {
   </div>
 </section>
 
-<!-- =====================================
-     PORTFOLIO
-===================================== -->
+<!-- ==================================
+   PORTFOLIO
+================================== -->
 
 <section id="portfolio" class="decorated-section">
 
@@ -1315,7 +1377,6 @@ footer {
       <article class="project">
         <h3>Project 01</h3>
       </article>
-
       <article class="project">
         <h3>Project 02</h3>
       </article>
@@ -1324,9 +1385,9 @@ footer {
   </div>
 </section>
 
-<!-- =====================================
-     SPECIAL OFFERS
-===================================== -->
+<!-- ==================================
+   SPECIAL OFFERS
+================================== -->
 
 <section id="offers" class="decorated-section">
 
@@ -1355,12 +1416,10 @@ footer {
         <h3>Package 01</h3>
         <p>Details coming soon.</p>
       </article>
-
       <article class="card">
         <h3>Package 02</h3>
         <p>Details coming soon.</p>
       </article>
-
       <article class="card">
         <h3>Package 03</h3>
         <p>Details coming soon.</p>
@@ -1370,9 +1429,9 @@ footer {
   </div>
 </section>
 
-<!-- =====================================
-     ABOUT
-===================================== -->
+<!-- ==================================
+   ABOUT
+================================== -->
 
 <section id="about" class="decorated-section">
 
@@ -1400,9 +1459,9 @@ footer {
   </div>
 </section>
 
-<!-- =====================================
-     CALL TO ACTION
-===================================== -->
+<!-- ==================================
+   CTA
+================================== -->
 
 <section class="cta decorated-section" id="cta">
 
@@ -1439,9 +1498,9 @@ footer {
   </div>
 </section>
 
-<!-- =====================================
-     CONTACTS
-===================================== -->
+<!-- ==================================
+   CONTACTS
+================================== -->
 
 <section id="contacts" class="decorated-section">
 
@@ -1476,30 +1535,25 @@ footer {
 
 </main>
 
-<!-- =====================================
-     FOOTER
-===================================== -->
+<!-- ==================================
+   FOOTER
+================================== -->
 
 <footer>
   <div class="container footer-inner">
-
     <strong>ECKIZYANLAB</strong>
-
     <span>
       © <span id="year"></span>
       ECKIZYANLAB. All rights reserved.
     </span>
-
   </div>
 </footer>
 
 <script>
 
-/* =====================================
-   IMAGE FILE FINDER
-
-   Search image names in /images
-===================================== */
+/* ==================================
+   FIND IMAGES IN GITHUB /images
+================================== */
 
 function findImage(baseName, callback) {
 
@@ -1532,9 +1586,9 @@ function findImage(baseName, callback) {
   tryNext();
 }
 
-/* =====================================
+/* ==================================
    NAVIGATION LOGO
-===================================== */
+================================== */
 
 const navigationLogo =
   document.getElementById("navigationLogo");
@@ -1548,21 +1602,21 @@ findImage("text.logo", url => {
 
   navigationLogo.src = url;
   navigationLogo.classList.add("is-loaded");
-
   brandFallback.style.display = "none";
+
 });
 
-/* =====================================
-   HERO LOGO SETUP
-===================================== */
+/* ==================================
+   HERO LOGO ELEMENTS
+================================== */
 
-const heroLogoStage =
+const logoStage =
   document.getElementById("heroLogoStage");
 
-const mainHeroLogo =
+const mainLogo =
   document.getElementById("mainHeroLogo");
 
-const heroLogoFallback =
+const logoFallback =
   document.getElementById("heroLogoFallback");
 
 const vectorOutline =
@@ -1571,166 +1625,207 @@ const vectorOutline =
 const rasterOutline =
   document.getElementById("heroRasterOutline");
 
+const pencilSvg =
+  document.getElementById("pencilFillSvg");
+
+const pencilImage =
+  document.getElementById("pencilLogoImage");
+
+const pencilStrokes =
+  document.getElementById("pencilStrokes");
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
 const reducedMotion =
   window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-/* =====================================
-   SVG VECTOR OUTLINE BUILDER
-===================================== */
+/* ==================================
+   CREATE PENCIL-LIKE FILL STROKES
+================================== */
 
-async function createVectorOutline(url) {
+/*
+   A sequence of short, slightly
+   irregular strokes paints across
+   the real logo colors.
+
+   The strokes act as a mask.
+   The logo image itself is untouched.
+*/
+
+function buildPencilStrokes() {
+
+  pencilStrokes.replaceChildren();
+
+  const rows = 20;
+  const rowHeight = 600 / rows;
+
+  for (let i = 0; i < rows; i++) {
+
+    const y = i * rowHeight + rowHeight / 2;
+
+    const path =
+      document.createElementNS(SVG_NS, "path");
+
+    const direction = i % 2 === 0;
+
+    const startX = direction ? -30 : 630;
+    const endX = direction ? 630 : -30;
+
+    const quarterX =
+      startX + (endX - startX) * .25;
+
+    const halfX =
+      startX + (endX - startX) * .5;
+
+    const threeQuarterX =
+      startX + (endX - startX) * .75;
+
+    const wave = (i % 3 - 1) * 3;
+
+    const d = [
+      `M ${startX} ${y}`,
+      `L ${quarterX} ${y - 3 + wave}`,
+      `L ${halfX} ${y + 4 - wave}`,
+      `L ${threeQuarterX} ${y - 2}`,
+      `L ${endX} ${y + 2}`
+    ].join(" ");
+
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "white");
+    path.setAttribute(
+      "stroke-width",
+      String(rowHeight + 7)
+    );
+
+    path.setAttribute("pathLength", "100");
+    path.classList.add("pencil-stroke");
+
+    path.style.setProperty(
+      "--pencil-delay",
+      `${1.75 + i * .09}s`
+    );
+
+    pencilStrokes.appendChild(path);
+  }
+}
+
+/* ==================================
+   VECTOR NEON OUTLINE FOR SVG
+================================== */
+
+async function buildVectorOutline(url) {
 
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("SVG file could not be loaded");
+    throw new Error("SVG not available");
   }
 
-  const svgText = await response.text();
+  const text = await response.text();
 
-  const parser = new DOMParser();
-
-  const svgDocument = parser.parseFromString(
-    svgText,
+  const doc = new DOMParser().parseFromString(
+    text,
     "image/svg+xml"
   );
 
-  const originalSvg =
-    svgDocument.documentElement;
+  const original = doc.documentElement;
 
   if (
-    originalSvg.localName !== "svg" ||
-    svgDocument.querySelector("parsererror")
+    original.localName !== "svg" ||
+    doc.querySelector("parsererror")
   ) {
-    throw new Error("Invalid SVG file");
+    throw new Error("Invalid SVG");
   }
 
   const svg = document.importNode(
-    originalSvg,
+    original,
     true
   );
 
-  /* Remove active or embedded content
-     from the animated overlay */
+  /* Remove active content from
+     the decorative outline copy. */
 
   svg.querySelectorAll(
-    "script, foreignObject, image, style"
-  ).forEach(element => element.remove());
+    "script,foreignObject,image,style"
+  ).forEach(node => node.remove());
 
-  svg.querySelectorAll("*").forEach(element => {
+  svg.querySelectorAll("*").forEach(node => {
 
-    for (const attribute of [...element.attributes]) {
+    for (const attribute of [...node.attributes]) {
 
       if (
         attribute.name.toLowerCase().startsWith("on")
       ) {
-        element.removeAttribute(attribute.name);
+        node.removeAttribute(attribute.name);
       }
 
     }
 
   });
 
-  /* Define viewBox if missing */
-
   if (!svg.hasAttribute("viewBox")) {
 
-    const width =
-      parseFloat(svg.getAttribute("width"));
-
-    const height =
-      parseFloat(svg.getAttribute("height"));
+    const w = parseFloat(svg.getAttribute("width"));
+    const h = parseFloat(svg.getAttribute("height"));
 
     if (
-      Number.isFinite(width) &&
-      Number.isFinite(height) &&
-      width > 0 &&
-      height > 0
+      Number.isFinite(w) &&
+      Number.isFinite(h) &&
+      w > 0 &&
+      h > 0
     ) {
       svg.setAttribute(
         "viewBox",
-        `0 0 ${width} ${height}`
+        `0 0 ${w} ${h}`
       );
     }
   }
-
-  const viewBox =
-    svg.viewBox.baseVal;
-
-  const referenceSize = Math.max(
-    viewBox.width || 500,
-    viewBox.height || 500
-  );
-
-  const strokeWidth =
-    Math.max(referenceSize * .0025, .7);
-
-  /*
-    Trace path, circle, polygon
-    and other SVG geometric elements.
-  */
 
   const shapes = [
     ...svg.querySelectorAll(
       "path,rect,circle,ellipse," +
       "line,polyline,polygon"
     )
-  ].filter(shape => !shape.closest(
+  ].filter(node => !node.closest(
     "defs,clipPath,mask,pattern,symbol,marker"
   ));
 
-  if (!shapes.length) {
-    throw new Error("No vector paths found");
+  if (shapes.length === 0) {
+    throw new Error("No vector shapes");
   }
 
-  /* Avoid extremely long stagger
-     for complex logos */
+  const viewBox = svg.viewBox.baseVal;
 
-  const stagger = Math.min(
-    .55 / shapes.length,
-    .05
+  const size = Math.max(
+    viewBox.width || 500,
+    viewBox.height || 500
   );
 
   shapes.forEach((shape, index) => {
 
-    shape.setAttribute("pathLength", "100");
-
     shape.classList.add("trace-line");
 
+    shape.setAttribute("pathLength", "100");
+
     shape.style.setProperty(
-      "fill",
-      "none",
-      "important"
+      "fill", "none", "important"
     );
 
     shape.style.setProperty(
-      "stroke",
-      "#ff8525",
-      "important"
+      "stroke", "#ff8628", "important"
     );
 
     shape.style.setProperty(
       "stroke-width",
-      String(strokeWidth),
+      String(Math.max(size * .0025, .8)),
       "important"
     );
 
     shape.style.setProperty(
-      "stroke-dasharray",
-      "100",
-      "important"
-    );
-
-    shape.style.setProperty(
-      "stroke-dashoffset",
-      "100"
-    );
-
-    shape.style.setProperty(
-      "vector-effect",
-      "non-scaling-stroke"
+      "vector-effect", "non-scaling-stroke"
     );
 
     shape.style.setProperty(
@@ -1738,73 +1833,71 @@ async function createVectorOutline(url) {
       "drop-shadow(0 0 5px #f74602)"
     );
 
+    const delay =
+      .25 + Math.min(index * .025, .5);
+
     shape.style.setProperty(
       "--trace-delay",
-      `${.25 + index * stagger}s`
+      `${delay}s`
     );
-
   });
 
   vectorOutline.replaceChildren(svg);
-
   rasterOutline.style.display = "none";
 }
 
-/* =====================================
-   START HERO ANIMATION
-===================================== */
+/* ==================================
+   START ANIMATION
+================================== */
 
-function startHeroAnimation() {
+function startLogoAnimation() {
 
   if (reducedMotion) {
-    mainHeroLogo.style.opacity = "1";
+
+    mainLogo.style.opacity = "1";
     return;
   }
 
-  /* Restart only after all layers
-     have been prepared */
+  logoStage.classList.remove("animate");
 
-  heroLogoStage.classList.remove("animate");
+  void logoStage.offsetWidth;
 
-  void heroLogoStage.offsetWidth;
-
-  heroLogoStage.classList.add("animate");
+  logoStage.classList.add("animate");
 }
+
+/* ==================================
+   LOAD MAIN LOGO
+================================== */
 
 findImage("main.logo", async url => {
 
-  if (!url) {
+  if (!url) return;
+
+  mainLogo.src = url;
+
+  try {
+    await mainLogo.decode();
+  } catch (error) {
     return;
   }
 
-  mainHeroLogo.src = url;
+  pencilImage.setAttribute("href", url);
 
-  /* Show the actual image only
-     after it is successfully loaded */
+  /* Create pencil mask
+     before showing the stage. */
 
-  if (!mainHeroLogo.complete) {
+  buildPencilStrokes();
 
-    try {
-      await mainHeroLogo.decode();
-    } catch (error) {
-      return;
-    }
-  }
+  const isSvg =
+    url.toLowerCase().endsWith(".svg");
 
-  heroLogoStage.classList.add("has-logo");
-
-  heroLogoFallback.style.display = "none";
-
-  const isSVG = url.toLowerCase().endsWith(".svg");
-
-  if (isSVG && !reducedMotion) {
+  if (isSvg && !reducedMotion) {
 
     try {
-      await createVectorOutline(url);
-    } catch (error) {
 
-      /* Use raster fallback if
-         SVG outline cannot be built */
+      await buildVectorOutline(url);
+
+    } catch (error) {
 
       vectorOutline.style.display = "none";
       rasterOutline.src = url;
@@ -1816,13 +1909,17 @@ findImage("main.logo", async url => {
     rasterOutline.src = url;
   }
 
-  startHeroAnimation();
+  logoStage.classList.add("has-logo");
+
+  logoFallback.style.display = "none";
+
+  startLogoAnimation();
 
 });
 
-/* =====================================
+/* ==================================
    MOBILE MENU
-===================================== */
+================================== */
 
 const menuToggle =
   document.getElementById("menuToggle");
@@ -1861,50 +1958,47 @@ document.querySelectorAll(".nav-links a")
 
   });
 
-/* =====================================
+/* ==================================
    FOOTER YEAR
-===================================== */
+================================== */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* =====================================
-   BACKGROUND RIBBONS ON SCROLL
-===================================== */
+/* ==================================
+   RIBBONS ON SCROLL
+================================== */
 
 const ribbons =
   document.querySelectorAll(".bg-ribbon");
 
 if ("IntersectionObserver" in window) {
 
-  const ribbonObserver =
-    new IntersectionObserver(
-      (entries, observer) => {
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
 
-        entries.forEach(entry => {
+      entries.forEach(entry => {
 
-          if (entry.isIntersecting) {
+        if (entry.isIntersecting) {
 
-            entry.target.classList.add(
-              "is-visible"
-            );
+          entry.target.classList.add(
+            "is-visible"
+          );
 
-            observer.unobserve(
-              entry.target
-            );
-          }
+          obs.unobserve(entry.target);
+        }
 
-        });
+      });
 
-      },
-      {
-        threshold: .05,
-        rootMargin: "0px 0px 80px 0px"
-      }
-    );
+    },
+    {
+      threshold: .05,
+      rootMargin: "0px 0px 80px 0px"
+    }
+  );
 
   ribbons.forEach(ribbon => {
-    ribbonObserver.observe(ribbon);
+    observer.observe(ribbon);
   });
 
 } else {
@@ -1912,9 +2006,9 @@ if ("IntersectionObserver" in window) {
   ribbons.forEach(ribbon => {
     ribbon.classList.add("is-visible");
   });
-
 }
 
 </script>
+
 </body>
 </html>
