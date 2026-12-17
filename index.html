@@ -9,17 +9,29 @@
 <title>ECKIZYANLAB | Creative Studio</title>
 
 <style>
+/* ====================================
+   ECKIZYANLAB BRAND COLORS
+==================================== */
+
 :root {
   --page-bg: #21034a;
   --menu-bg: #170037;
-  --orange: #f74602;
-  --white: #fff;
+
+  /* OFFICIAL BRAND ORANGE */
+  --orange: #fc9203;
+
+  --orange-soft: rgba(252,146,3,.22);
+  --orange-glow: rgba(252,146,3,.5);
+
+  --white: #ffffff;
   --muted: #c8b9e0;
   --card-bg: #2c1057;
   --border: rgba(255,255,255,.13);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -35,28 +47,40 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, p { margin-top: 0; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
 .container {
   width: min(1200px,90%);
-  margin: auto;
+  margin-inline: auto;
 }
 
-/* =================================
+/* ====================================
    NAVIGATION
-================================= */
+==================================== */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 1000;
   background: var(--menu-bg);
+
   border-bottom: 1px solid var(--orange);
+
   box-shadow:
-    0 2px 5px rgba(247,70,2,.12),
-    0 0 8px rgba(247,70,2,.06);
+    0 2px 5px rgba(252,146,3,.12),
+    0 0 8px rgba(252,146,3,.06);
 }
 
 .nav {
@@ -74,19 +98,20 @@ button { font: inherit; cursor: pointer; }
   flex: 0 0 255px;
 }
 
-/* Large navigation logo */
-
 .nav-logo {
   display: none;
   width: 225px;
   height: 72px;
   object-fit: contain;
   object-position: left center;
+
   transform: scale(1.55);
   transform-origin: left center;
 }
 
-.nav-logo.is-loaded { display: block; }
+.nav-logo.is-loaded {
+  display: block;
+}
 
 .brand-fallback {
   font-size: 22px;
@@ -105,27 +130,31 @@ button { font: inherit; cursor: pointer; }
 }
 
 .nav-links a {
+  color: var(--orange);
   font-size: 15px;
   font-weight: 600;
-  color: var(--orange);
-  transition: color .3s;
+  transition: color .3s ease;
 }
 
-.nav-links a:hover { color: white; }
+.nav-links a:hover {
+  color: white;
+}
 
 .menu-toggle {
   display: none;
+  background: transparent;
   border: 0;
-  background: none;
   color: var(--orange);
   font-size: 30px;
 }
 
-/* =================================
-   GENERAL LAYOUT
-================================= */
+/* ====================================
+   GENERAL SECTIONS
+==================================== */
 
-section { padding: 110px 0; }
+section {
+  padding: 110px 0;
+}
 
 .section-label {
   color: var(--orange);
@@ -148,12 +177,13 @@ section { padding: 110px 0; }
   font-size: 18px;
 }
 
-.accent { color: var(--orange); }
+.accent {
+  color: var(--orange);
+}
 
-/* =================================
+/* ====================================
    BACKGROUND NEON RIBBONS
-   UNCHANGED DESIGN
-================================= */
+==================================== */
 
 .decorated-section {
   position: relative;
@@ -223,7 +253,7 @@ section { padding: 110px 0; }
 
 .bg-ribbon .ribbon-aura {
   fill: none;
-  stroke: #ff771e;
+  stroke: var(--orange);
   stroke-width: 24;
   opacity: .18;
   filter: url(#ribbonSoftBlur);
@@ -252,7 +282,8 @@ section { padding: 110px 0; }
 
 .bg-ribbon.is-visible path {
   animation: ribbonDraw 3.7s
-    cubic-bezier(.23,.65,.26,1) forwards;
+    cubic-bezier(.23,.65,.26,1)
+    forwards;
 }
 
 .bg-ribbon.is-visible .ribbon-body {
@@ -264,15 +295,26 @@ section { padding: 110px 0; }
 }
 
 @keyframes ribbonDraw {
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.ribbon-soft { opacity: .42; }
-.ribbon-extra-soft { opacity: .33; }
+.ribbon-soft {
+  opacity: .42;
+}
 
-/* =================================
+.ribbon-extra-soft {
+  opacity: .33;
+}
+
+/* ====================================
    HERO TEXT
-================================= */
+==================================== */
 
 .hero {
   min-height: calc(100vh - 86px);
@@ -288,12 +330,15 @@ section { padding: 110px 0; }
   gap: 50px;
 }
 
-.hero-content { min-width: 0; }
+.hero-content {
+  min-width: 0;
+}
 
 .hero-title {
   margin: 0 0 30px;
   line-height: 1.08;
   letter-spacing: -1.5px;
+
   animation: heroFadeDown 1.2s ease-out both;
 }
 
@@ -305,7 +350,9 @@ section { padding: 110px 0; }
   text-transform: uppercase;
 }
 
-.hero-highlight { color: var(--orange); }
+.hero-highlight {
+  color: var(--orange);
+}
 
 .hero-title-secondary {
   display: block;
@@ -318,13 +365,16 @@ section { padding: 110px 0; }
 }
 
 .hero-slogan {
-  color: rgba(255,255,255,.7);
+  color: rgba(255,255,255,.70);
   font-size: clamp(11px,1.1vw,14px);
   font-weight: 300;
   letter-spacing: 2px;
   text-transform: uppercase;
+  line-height: 1.6;
   margin-bottom: 38px;
-  animation: sloganFadeRight 1.2s ease-out .5s both;
+
+  animation: sloganFadeRight
+    1.2s ease-out .5s both;
 }
 
 @keyframes heroFadeDown {
@@ -332,6 +382,7 @@ section { padding: 110px 0; }
     opacity: 0;
     transform: translateY(-65px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -343,6 +394,7 @@ section { padding: 110px 0; }
     opacity: 0;
     transform: translateX(-70px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -354,24 +406,35 @@ section { padding: 110px 0; }
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* =================================
-   HERO LOGO — ARTISTIC REVEAL
-================================= */
+/* ====================================
+   HERO LOGO ARTISTIC ANIMATION
+==================================== */
+
+/*
+   Official neon color: #fc9203
+
+   1. Outline drawing
+   2. Gentle enlargement
+   3. Artistic hand-painted fill
+   4. Smooth zoom out
+   5. Original full-color logo
+
+   No floating sparks or particles.
+*/
 
 .hero-logo-area {
   min-height: 420px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
-
-/* Logo stage */
 
 .hero-logo-stage {
   position: relative;
@@ -381,9 +444,11 @@ section { padding: 110px 0; }
   isolation: isolate;
 }
 
-.hero-logo-stage.has-logo { display: block; }
+.hero-logo-stage.has-logo {
+  display: block;
+}
 
-/* Actual logo — original colors */
+/* Original unmodified logo */
 
 .hero-main-logo {
   position: absolute;
@@ -395,7 +460,7 @@ section { padding: 110px 0; }
   z-index: 2;
 }
 
-/* Orange outline from SVG paths */
+/* Neon SVG outline */
 
 .hero-vector-outline {
   position: absolute;
@@ -421,7 +486,7 @@ section { padding: 110px 0; }
   stroke-linejoin: round;
 }
 
-/* Alternative contour for PNG */
+/* PNG/WebP outline */
 
 .hero-raster-outline {
   position: absolute;
@@ -435,8 +500,7 @@ section { padding: 110px 0; }
   filter: url(#neonLogoOutline);
 }
 
-/* Real logo colors revealed
-   using painterly animated mask */
+/* Artistic original-color fill */
 
 .hero-pencil-svg {
   position: absolute;
@@ -454,20 +518,13 @@ section { padding: 110px 0; }
   stroke-linejoin: round;
 }
 
-/*
-  No flying particles.
-  No sparks.
-  No light trails leaving the logo.
-*/
-
-/* Small scale movement */
+/* Animation */
 
 .hero-logo-stage.animate {
   animation: cinematicLogoScale 4.9s
-    cubic-bezier(.22,.65,.26,1) both;
+    cubic-bezier(.22,.65,.26,1)
+    both;
 }
-
-/* Vector contour */
 
 .hero-logo-stage.animate .hero-vector-outline {
   animation: contourVisibility 3.6s
@@ -481,14 +538,10 @@ section { padding: 110px 0; }
     forwards;
 }
 
-/* Raster contour */
-
 .hero-logo-stage.animate .hero-raster-outline {
   animation: rasterContour 3.6s
     ease-in-out both;
 }
-
-/* Color painting */
 
 .hero-logo-stage.animate .pencil-stroke {
   animation: paintByHand .72s
@@ -497,27 +550,38 @@ section { padding: 110px 0; }
     forwards;
 }
 
-/* Final logo */
-
 .hero-logo-stage.animate .hero-main-logo {
   animation: finishLogo 1s ease 3.72s both;
 }
 
 @keyframes cinematicLogoScale {
-  0%   { transform: scale(1.01); }
-  40%  { transform: scale(1.105); }
-  65%  { transform: scale(1.105); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1.01);
+  }
+
+  40% {
+    transform: scale(1.105);
+  }
+
+  65% {
+    transform: scale(1.105);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes drawContour {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes contourVisibility {
-  0%   { opacity: 0; }
-  9%   { opacity: 1; }
-  67%  { opacity: 1; }
+  0% { opacity: 0; }
+  9% { opacity: 1; }
+  67% { opacity: 1; }
   100% { opacity: 0; }
 }
 
@@ -526,46 +590,61 @@ section { padding: 110px 0; }
     opacity: 0;
     clip-path: inset(0 100% 0 0);
   }
+
   12% {
     opacity: 1;
   }
+
   61% {
     opacity: 1;
     clip-path: inset(0 0 0 0);
   }
+
   78% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
   }
 }
 
 @keyframes paintByHand {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes finishLogo {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
+
+/* Missing image fallback */
 
 .logo-placeholder {
   width: min(100%,360px);
   aspect-ratio: 1;
-  border: 1px dashed rgba(247,70,2,.5);
+  border: 1px dashed rgba(252,146,3,.5);
   border-radius: 24px;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
+  justify-content: center;
   padding: 30px;
+
   color: var(--orange);
+  text-align: center;
 }
 
-/* =================================
+/* ====================================
    BUTTONS
-================================= */
+==================================== */
 
 .button-group {
   display: flex;
@@ -574,29 +653,42 @@ section { padding: 110px 0; }
 }
 
 .hero .button-group {
-  animation: buttonsFadeIn 1s ease-out .9s both;
+  animation: buttonsFadeIn
+    1s ease-out .9s both;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   padding: 16px 32px;
   border-radius: 7px;
-  border: 1px solid var(--orange);
+
   background: var(--orange);
+  border: 1px solid var(--orange);
   color: white;
-  font-weight: 700;
+
   font-size: 15px;
-  transition: transform .3s, box-shadow .3s;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
 }
 
 .btn:hover {
   transform: translateY(-6px) scale(1.035);
+
   box-shadow:
     0 0 7px rgba(255,255,255,.5),
     0 0 15px rgba(255,255,255,.22),
     0 7px 16px rgba(0,0,0,.16);
+}
+
+.btn:active {
+  transform: translateY(-2px) scale(1.01);
 }
 
 a:focus-visible,
@@ -605,9 +697,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* =================================
-   CARDS AND PORTFOLIO
-================================= */
+/* ====================================
+   CARDS
+==================================== */
 
 .cards {
   display: grid;
@@ -622,7 +714,10 @@ button:focus-visible {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
-  transition: transform .3s, border-color .3s;
+
+  transition:
+    transform .3s ease,
+    border-color .3s ease;
 }
 
 .card:hover {
@@ -640,6 +735,10 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+/* ====================================
+   PORTFOLIO
+==================================== */
+
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2,1fr);
@@ -652,6 +751,7 @@ button:focus-visible {
   display: flex;
   align-items: end;
   padding: 30px;
+
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -662,11 +762,13 @@ button:focus-visible {
   margin: 0;
 }
 
-/* =================================
+/* ====================================
    CTA / CONTACTS / FOOTER
-================================= */
+==================================== */
 
-.cta { text-align: center; }
+.cta {
+  text-align: center;
+}
 
 .cta .section-description {
   margin: 0 auto 30px;
@@ -699,12 +801,14 @@ footer {
   font-size: 14px;
 }
 
-/* =================================
+/* ====================================
    TABLET
-================================= */
+==================================== */
 
 @media (max-width:900px) {
-  .menu-toggle { display: block; }
+  .menu-toggle {
+    display: block;
+  }
 
   .nav-links {
     display: none;
@@ -712,14 +816,18 @@ footer {
     top: 100%;
     left: 0;
     right: 0;
+
     padding: 30px 5%;
     flex-direction: column;
     align-items: flex-start;
+
     background: var(--menu-bg);
     border-bottom: 1px solid var(--orange);
   }
 
-  .nav-links.open { display: flex; }
+  .nav-links.open {
+    display: flex;
+  }
 
   .hero-grid {
     grid-template-columns: 1fr;
@@ -743,12 +851,14 @@ footer {
   }
 }
 
-/* =================================
+/* ====================================
    MOBILE
-================================= */
+==================================== */
 
 @media (max-width:600px) {
-  section { padding: 75px 0; }
+  section {
+    padding: 75px 0;
+  }
 
   .brand {
     width: 150px;
@@ -762,7 +872,9 @@ footer {
     transform-origin: left center;
   }
 
-  .brand-fallback { font-size: 18px; }
+  .brand-fallback {
+    font-size: 18px;
+  }
 
   .hero-title {
     letter-spacing: -.5px;
@@ -835,12 +947,14 @@ footer {
   }
 }
 
-/* =================================
-   REDUCED MOTION
-================================= */
+/* ====================================
+   ACCESSIBILITY
+==================================== */
 
 @media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
@@ -868,93 +982,156 @@ footer {
 
 <body>
 
-<!-- =================================
+<!-- ====================================
    SHARED SVG DEFINITIONS
-================================= -->
+==================================== -->
 
-<svg width="0" height="0" aria-hidden="true"
+<svg
+  width="0"
+  height="0"
+  aria-hidden="true"
   xmlns="http://www.w3.org/2000/svg"
-  style="position:absolute;overflow:hidden">
+  style="position:absolute;overflow:hidden"
+>
   <defs>
 
-    <linearGradient id="ribbonColor"
-      x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffce72" stop-opacity=".7"/>
-      <stop offset="35%" stop-color="#ff8b24" stop-opacity=".85"/>
-      <stop offset="75%" stop-color="#f74602" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#f74602" stop-opacity="0"/>
+    <!-- Official orange for ribbons -->
+
+    <linearGradient
+      id="ribbonColor"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
+      <stop
+        offset="0%"
+        stop-color="#fc9203"
+        stop-opacity=".7"
+      />
+
+      <stop
+        offset="35%"
+        stop-color="#fc9203"
+        stop-opacity=".85"
+      />
+
+      <stop
+        offset="75%"
+        stop-color="#fc9203"
+        stop-opacity=".55"
+      />
+
+      <stop
+        offset="100%"
+        stop-color="#fc9203"
+        stop-opacity="0"
+      />
     </linearGradient>
 
-    <linearGradient id="ribbonHighlight"
-      x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffe2a0"/>
-      <stop offset="50%" stop-color="#ff9b3e"/>
-      <stop offset="100%" stop-color="#f74602" stop-opacity=".15"/>
+    <linearGradient
+      id="ribbonHighlight"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
+      <stop
+        offset="0%"
+        stop-color="#fc9203"
+        stop-opacity="1"
+      />
+
+      <stop
+        offset="50%"
+        stop-color="#fc9203"
+        stop-opacity=".8"
+      />
+
+      <stop
+        offset="100%"
+        stop-color="#fc9203"
+        stop-opacity=".15"
+      />
     </linearGradient>
 
-    <filter id="ribbonSoftBlur"
-      x="-100%" y="-100%" width="300%" height="300%">
+    <filter
+      id="ribbonSoftBlur"
+      x="-100%" y="-100%"
+      width="300%" height="300%"
+    >
       <feGaussianBlur stdDeviation="9"/>
     </filter>
 
-    <!-- Tight neon contour, without sparks -->
+    <!-- Main logo neon outline -->
 
-    <filter id="neonLogoOutline"
+    <filter
+      id="neonLogoOutline"
       x="-35%" y="-35%"
       width="170%" height="170%"
-      color-interpolation-filters="sRGB">
+      color-interpolation-filters="sRGB"
+    >
 
       <feMorphology
         in="SourceAlpha"
         operator="dilate"
         radius="2.2"
-        result="expanded"/>
+        result="expanded"
+      />
 
       <feComposite
         in="expanded"
         in2="SourceAlpha"
         operator="out"
-        result="edge"/>
+        result="edge"
+      />
 
       <feFlood
-        flood-color="#ff8126"
-        result="orange"/>
+        flood-color="#fc9203"
+        result="orange"
+      />
 
       <feComposite
         in="orange"
         in2="edge"
         operator="in"
-        result="outline"/>
+        result="outline"
+      />
 
       <feGaussianBlur
         in="outline"
         stdDeviation="2"
-        result="softGlow"/>
+        result="softGlow"
+      />
 
       <feMerge>
         <feMergeNode in="softGlow"/>
         <feMergeNode in="outline"/>
       </feMerge>
+
     </filter>
   </defs>
 </svg>
 
-<!-- =================================
-   HEADER
-================================= -->
+<!-- ====================================
+   NAVIGATION
+==================================== -->
 
 <header class="header">
+
   <nav class="nav container" aria-label="Main navigation">
 
     <a href="#home" class="brand">
+
       <img
         id="navigationLogo"
         class="nav-logo"
         alt="ECKIZYANLAB"
       >
-      <span id="brandFallback" class="brand-fallback">
+
+      <span
+        id="brandFallback"
+        class="brand-fallback"
+      >
         ECKIZYANLAB
       </span>
+
     </a>
 
     <button
@@ -978,14 +1155,17 @@ footer {
 
 <main>
 
-<!-- =================================
+<!-- ====================================
    HERO
-================================= -->
+==================================== -->
 
 <section class="hero decorated-section" id="home">
 
-  <svg class="bg-ribbon ribbon-top-left"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-left"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -994,8 +1174,11 @@ footer {
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
   </svg>
 
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1009,6 +1192,7 @@ footer {
     <div class="hero-content">
 
       <h1 class="hero-title">
+
         <span class="hero-title-main">
           TURNING
           <span class="hero-highlight">IDEAS</span>
@@ -1019,6 +1203,7 @@ footer {
         <span class="hero-title-secondary">
           MORE THAN JUST DESIGN
         </span>
+
       </h1>
 
       <p class="hero-slogan">
@@ -1026,16 +1211,29 @@ footer {
       </p>
 
       <div class="button-group">
-        <a href="#contacts" class="btn">Apply Now</a>
-        <a href="#portfolio" class="btn">View Our Work</a>
+
+        <a href="#contacts" class="btn">
+          Apply Now
+        </a>
+
+        <a href="#portfolio" class="btn">
+          View Our Work
+        </a>
+
       </div>
+
     </div>
 
-    <!-- Animated original logo -->
+    <!-- ARTISTIC HERO LOGO -->
 
     <div class="hero-logo-area">
 
-      <div id="heroLogoStage" class="hero-logo-stage">
+      <div
+        id="heroLogoStage"
+        class="hero-logo-stage"
+      >
+
+        <!-- Final original logo -->
 
         <img
           id="mainHeroLogo"
@@ -1043,7 +1241,7 @@ footer {
           alt="ECKIZYANLAB Main Logo"
         >
 
-        <!-- Color-filled artwork masked by strokes -->
+        <!-- Hand-painted fill reveal -->
 
         <svg
           class="hero-pencil-svg"
@@ -1051,6 +1249,7 @@ footer {
           preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
+
           <defs>
             <mask
               id="artisticPaintMask"
@@ -1063,6 +1262,7 @@ footer {
                 width="600" height="600"
                 fill="black"
               />
+
               <g id="paintStrokes"></g>
             </mask>
           </defs>
@@ -1074,9 +1274,10 @@ footer {
             preserveAspectRatio="xMidYMid meet"
             mask="url(#artisticPaintMask)"
           />
+
         </svg>
 
-        <!-- Vector outline -->
+        <!-- SVG neon outline -->
 
         <div
           id="heroVectorOutline"
@@ -1084,7 +1285,7 @@ footer {
           aria-hidden="true"
         ></div>
 
-        <!-- PNG/WebP outline -->
+        <!-- PNG/WebP neon outline -->
 
         <img
           id="heroRasterOutline"
@@ -1092,25 +1293,34 @@ footer {
           alt=""
           aria-hidden="true"
         >
+
       </div>
 
-      <div id="heroLogoFallback" class="logo-placeholder">
+      <div
+        id="heroLogoFallback"
+        class="logo-placeholder"
+      >
         ECKIZYANLAB
         <br>
         ANIMATED LOGO AREA
       </div>
+
     </div>
+
   </div>
 </section>
 
-<!-- =================================
+<!-- ====================================
    SERVICES
-================================= -->
+==================================== -->
 
 <section id="services" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-top-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1120,50 +1330,66 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">What We Do</p>
-    <h2 class="section-title">Our Services</h2>
+
+    <h2 class="section-title">
+      Our Services
+    </h2>
+
     <p class="section-description">
       Creative solutions designed to give
       every brand a distinctive identity.
     </p>
 
     <div class="cards">
+
       <article class="card">
         <h3>Branding</h3>
         <p>Building unique brands from the ground up.</p>
       </article>
+
       <article class="card">
         <h3>Rebranding</h3>
         <p>Transforming existing brands with a fresh identity.</p>
       </article>
+
       <article class="card">
         <h3>Logo Design</h3>
         <p>Creating memorable visual symbols for brands.</p>
       </article>
+
       <article class="card">
         <h3>Graphic Design</h3>
         <p>Creative visual communication for your business.</p>
       </article>
+
       <article class="card">
         <h3>Social Media Design</h3>
         <p>Distinctive visual content for digital platforms.</p>
       </article>
+
       <article class="card">
         <h3>Packaging Design</h3>
         <p>Packaging that expresses brand personality.</p>
       </article>
+
     </div>
+
   </div>
 </section>
 
-<!-- =================================
+<!-- ====================================
    PORTFOLIO
-================================= -->
+==================================== -->
 
 <section id="portfolio" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1173,26 +1399,43 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Selected Work</p>
-    <h2 class="section-title">Our Portfolio</h2>
+
+    <h2 class="section-title">
+      Our Portfolio
+    </h2>
+
     <p class="section-description">
       Explore our creative projects and brand identities.
     </p>
+
     <div class="portfolio-grid">
-      <article class="project"><h3>Project 01</h3></article>
-      <article class="project"><h3>Project 02</h3></article>
+
+      <article class="project">
+        <h3>Project 01</h3>
+      </article>
+
+      <article class="project">
+        <h3>Project 02</h3>
+      </article>
+
     </div>
+
   </div>
 </section>
 
-<!-- =================================
+<!-- ====================================
    SPECIAL OFFERS
-================================= -->
+==================================== -->
 
 <section id="offers" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1202,37 +1445,51 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Special Offers</p>
-    <h2 class="section-title">Our Packages</h2>
+
+    <h2 class="section-title">
+      Our Packages
+    </h2>
+
     <p class="section-description">
       Flexible creative solutions for businesses
       at different stages of development.
     </p>
+
     <div class="cards">
+
       <article class="card">
         <h3>Package 01</h3>
         <p>Details coming soon.</p>
       </article>
+
       <article class="card">
         <h3>Package 02</h3>
         <p>Details coming soon.</p>
       </article>
+
       <article class="card">
         <h3>Package 03</h3>
         <p>Details coming soon.</p>
       </article>
+
     </div>
+
   </div>
 </section>
 
-<!-- =================================
+<!-- ====================================
    ABOUT
-================================= -->
+==================================== -->
 
 <section id="about" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-top-left ribbon-extra-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-left ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1242,24 +1499,33 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Who We Are</p>
-    <h2 class="section-title">About ECKIZYANLAB</h2>
+
+    <h2 class="section-title">
+      About ECKIZYANLAB
+    </h2>
+
     <p class="section-description">
       ECKIZYANLAB is a creative design studio
       focused on branding, visual identity
       and meaningful design experiences.
     </p>
+
   </div>
 </section>
 
-<!-- =================================
+<!-- ====================================
    CALL TO ACTION
-================================= -->
+==================================== -->
 
 <section class="cta decorated-section" id="cta">
 
-  <svg class="bg-ribbon ribbon-top-right ribbon-extra-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-top-right ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1269,29 +1535,41 @@ footer {
   </svg>
 
   <div class="container">
-    <p class="section-label">Let's Work Together</p>
+
+    <p class="section-label">
+      Let's Work Together
+    </p>
+
     <h2 class="section-title">
       HAVE AN IDEA?
       <span class="accent">LET'S CREATE.</span>
     </h2>
+
     <p class="section-description">
       Let's turn your next big idea
       into a memorable visual experience.
     </p>
+
     <div class="button-group">
-      <a href="#contacts" class="btn">Start a Project</a>
+      <a href="#contacts" class="btn">
+        Start a Project
+      </a>
     </div>
+
   </div>
 </section>
 
-<!-- =================================
+<!-- ====================================
    CONTACTS
-================================= -->
+==================================== -->
 
 <section id="contacts" class="decorated-section">
 
-  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440" aria-hidden="true">
+  <svg
+    class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true"
+  >
     <path class="ribbon-aura" pathLength="100"
       d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
     <path class="ribbon-body" pathLength="100"
@@ -1301,39 +1579,62 @@ footer {
   </svg>
 
   <div class="container">
+
     <p class="section-label">Get In Touch</p>
-    <h2 class="section-title">Contacts</h2>
+
+    <h2 class="section-title">
+      Contacts
+    </h2>
+
     <p class="section-description">
       Ready to discuss a creative project?
       Connect with ECKIZYANLAB.
     </p>
+
     <div class="contact-links">
       <span>Instagram — coming soon</span>
       <span>Behance — coming soon</span>
       <span>Email — coming soon</span>
     </div>
+
   </div>
 </section>
 
 </main>
 
+<!-- ====================================
+   FOOTER
+==================================== -->
+
 <footer>
   <div class="container footer-inner">
+
     <strong>ECKIZYANLAB</strong>
+
     <span>
       © <span id="year"></span>
       ECKIZYANLAB. All rights reserved.
     </span>
+
   </div>
 </footer>
 
 <script>
 
-/* =================================
-   IMAGE LOADER
-================================= */
+/* ====================================
+   OFFICIAL BRAND COLOR
+
+   Must match CSS --orange
+==================================== */
+
+const BRAND_ORANGE = "#fc9203";
+
+/* ====================================
+   IMAGE FILE FINDER
+==================================== */
 
 function findImage(name, callback) {
+
   const files = [
     `images/${name}.svg`,
     `images/${name}.png`,
@@ -1346,6 +1647,7 @@ function findImage(name, callback) {
   let index = 0;
 
   function next() {
+
     if (index >= files.length) {
       callback(null);
       return;
@@ -1362,25 +1664,28 @@ function findImage(name, callback) {
   next();
 }
 
-/* =================================
+/* ====================================
    NAVIGATION LOGO
-================================= */
+==================================== */
 
 findImage("text.logo", url => {
+
   if (!url) return;
 
-  const img = document.getElementById("navigationLogo");
+  const img =
+    document.getElementById("navigationLogo");
 
   img.src = url;
   img.classList.add("is-loaded");
 
   document.getElementById("brandFallback")
     .style.display = "none";
+
 });
 
-/* =================================
+/* ====================================
    HERO LOGO REFERENCES
-================================= */
+==================================== */
 
 const stage =
   document.getElementById("heroLogoStage");
@@ -1411,20 +1716,19 @@ const reduceMotion =
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-/* =================================
-   ARTISTIC HAND-PAINTED REVEAL
-
-   Angled, slightly irregular strokes.
-   No particles or outside trails.
-================================= */
+/* ====================================
+   ARTISTIC COLOR REVEAL
+==================================== */
 
 function createPaintAnimation() {
+
   paintGroup.replaceChildren();
 
   const rows = 28;
   const spacing = 600 / rows;
 
   for (let i = 0; i < rows; i++) {
+
     const y = spacing * (i + .5);
     const leftToRight = i % 2 === 0;
 
@@ -1432,8 +1736,6 @@ function createPaintAnimation() {
     const x1 = leftToRight ? 645 : -45;
 
     const sign = leftToRight ? 1 : -1;
-
-    /* Multiple small directional bends */
 
     const d = [
       `M ${x0} ${y + 7}`,
@@ -1449,7 +1751,8 @@ function createPaintAnimation() {
 
     path.setAttribute("d", d);
     path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "#fff");
+    path.setAttribute("stroke", "#ffffff");
+
     path.setAttribute(
       "stroke-width",
       String(spacing + 10)
@@ -1464,20 +1767,29 @@ function createPaintAnimation() {
     );
 
     paintGroup.appendChild(path);
+
   }
+
 }
 
-/* =================================
-   DRAW ACTUAL SVG CONTOURS
-================================= */
+/* ====================================
+   VECTOR OUTLINE
+   OFFICIAL ORANGE #fc9203
+==================================== */
 
 async function createVectorOutline(url) {
+
   const response = await fetch(url);
-  if (!response.ok) throw new Error("SVG loading failed");
+
+  if (!response.ok) {
+    throw new Error("SVG loading failed");
+  }
 
   const source = await response.text();
+
   const doc = new DOMParser().parseFromString(
-    source, "image/svg+xml"
+    source,
+    "image/svg+xml"
   );
 
   if (
@@ -1495,20 +1807,26 @@ async function createVectorOutline(url) {
   ).forEach(node => node.remove());
 
   svg.querySelectorAll("*").forEach(node => {
+
     for (const attr of [...node.attributes]) {
+
       if (attr.name.toLowerCase().startsWith("on")) {
         node.removeAttribute(attr.name);
       }
+
     }
+
   });
 
   if (!svg.hasAttribute("viewBox")) {
+
     const w = parseFloat(svg.getAttribute("width"));
     const h = parseFloat(svg.getAttribute("height"));
 
     if (w > 0 && h > 0) {
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     }
+
   }
 
   const shapes = [
@@ -1524,21 +1842,27 @@ async function createVectorOutline(url) {
   }
 
   const box = svg.viewBox.baseVal;
+
   const size = Math.max(
     box.width || 500,
     box.height || 500
   );
 
   shapes.forEach((shape, index) => {
+
     shape.classList.add("trace-line");
     shape.setAttribute("pathLength", "100");
 
     shape.style.setProperty(
-      "fill", "none", "important"
+      "fill",
+      "none",
+      "important"
     );
 
     shape.style.setProperty(
-      "stroke", "#ff8c30", "important"
+      "stroke",
+      BRAND_ORANGE,
+      "important"
     );
 
     shape.style.setProperty(
@@ -1548,29 +1872,33 @@ async function createVectorOutline(url) {
     );
 
     shape.style.setProperty(
-      "vector-effect", "non-scaling-stroke"
+      "vector-effect",
+      "non-scaling-stroke"
     );
 
     shape.style.setProperty(
       "filter",
-      "drop-shadow(0 0 3px #f74602)"
+      `drop-shadow(0 0 3px ${BRAND_ORANGE})`
     );
 
     shape.style.setProperty(
       "--trace-delay",
       `${.2 + Math.min(index*.022,.45)}s`
     );
+
   });
 
   vectorLayer.replaceChildren(svg);
   rasterLayer.style.display = "none";
+
 }
 
-/* =================================
-   LOAD MAIN LOGO
-================================= */
+/* ====================================
+   MAIN HERO LOGO
+==================================== */
 
 findImage("main.logo", async url => {
+
   if (!url) return;
 
   finalLogo.src = url;
@@ -1582,37 +1910,51 @@ findImage("main.logo", async url => {
   }
 
   colorImage.setAttribute("href", url);
+
   createPaintAnimation();
 
-  const isSvg = url.toLowerCase().endsWith(".svg");
+  const isSvg =
+    url.toLowerCase().endsWith(".svg");
 
   if (isSvg && !reduceMotion) {
+
     try {
       await createVectorOutline(url);
     } catch {
+
       vectorLayer.style.display = "none";
       rasterLayer.src = url;
+
     }
+
   } else {
+
     vectorLayer.style.display = "none";
     rasterLayer.src = url;
+
   }
 
   stage.classList.add("has-logo");
+
   fallback.style.display = "none";
 
   if (reduceMotion) {
+
     finalLogo.style.opacity = "1";
+
   } else {
+
     requestAnimationFrame(() => {
       stage.classList.add("animate");
     });
+
   }
+
 });
 
-/* =================================
+/* ====================================
    MOBILE MENU
-================================= */
+==================================== */
 
 const toggle =
   document.getElementById("menuToggle");
@@ -1621,46 +1963,69 @@ const links =
   document.getElementById("navLinks");
 
 function setMenu(open) {
+
   links.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", String(open));
+
+  toggle.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
   toggle.setAttribute(
     "aria-label",
     open ? "Close navigation" : "Open navigation"
   );
+
   toggle.textContent = open ? "×" : "☰";
+
 }
 
 toggle.addEventListener("click", () => {
+
   setMenu(!links.classList.contains("open"));
+
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => setMenu(false));
-});
+document.querySelectorAll(".nav-links a")
+  .forEach(link => {
 
-/* =================================
-   FOOTER
-================================= */
+    link.addEventListener("click", () => {
+      setMenu(false);
+    });
+
+  });
+
+/* ====================================
+   FOOTER YEAR
+==================================== */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* =================================
+/* ====================================
    BACKGROUND RIBBON ANIMATION
-================================= */
+==================================== */
 
 const ribbons =
   document.querySelectorAll(".bg-ribbon");
 
 if ("IntersectionObserver" in window) {
+
   const observer = new IntersectionObserver(
     (entries, obs) => {
+
       entries.forEach(entry => {
+
         if (entry.isIntersecting) {
+
           entry.target.classList.add("is-visible");
+
           obs.unobserve(entry.target);
+
         }
+
       });
+
     },
     {
       threshold: .05,
@@ -1668,13 +2033,19 @@ if ("IntersectionObserver" in window) {
     }
   );
 
-  ribbons.forEach(ribbon => observer.observe(ribbon));
+  ribbons.forEach(ribbon => {
+    observer.observe(ribbon);
+  });
+
 } else {
+
   ribbons.forEach(ribbon => {
     ribbon.classList.add("is-visible");
   });
+
 }
 
 </script>
+
 </body>
 </html>
