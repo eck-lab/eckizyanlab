@@ -1,1 +1,713 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21034a">
+  <meta name="description" content="ECKIZYANLAB — Creative branding and design studio.">
+
+  <title>ECKIZYANLAB | Creative Studio</title>
+
+  <style>
+    :root {
+      --page-bg: #21034a;
+      --menu-bg: #170037;
+      --orange: #f74602;
+      --white: #ffffff;
+      --muted: #c8b9e0;
+      --card-bg: #2c1057;
+      --border: rgba(255,255,255,0.13);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--page-bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--menu-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--orange);
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--orange);
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.15;
+      margin-bottom: 30px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 650px;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      min-height: calc(100vh - 86px);
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-title {
+      font-size: clamp(44px, 6vw, 88px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .accent {
+      color: var(--orange);
+    }
+
+    .hero-description {
+      max-width: 540px;
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .hero-logo-area {
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo-placeholder {
+      width: min(100%, 360px);
+      aspect-ratio: 1;
+      border: 1px dashed rgba(247,70,2,0.5);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--orange);
+      padding: 30px;
+    }
+
+    /* BUTTONS */
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--orange);
+      color: var(--orange);
+    }
+
+    .btn-outline:hover {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    /* CONTENT CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--orange);
+    }
+
+    .card h3 {
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 45px;
+    }
+
+    .project {
+      min-height: 320px;
+      display: flex;
+      align-items: end;
+      padding: 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .project h3 {
+      font-size: 28px;
+      color: var(--white);
+    }
+
+    /* CTA */
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta .section-description {
+      margin: 0 auto 30px;
+    }
+
+    .cta .button-group {
+      justify-content: center;
+    }
+
+    /* CONTACT / FOOTER */
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .contact-links a {
+      color: var(--orange);
+    }
+
+    footer {
+      padding: 30px 0;
+      background: var(--menu-bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 86px;
+        left: 0;
+        right: 0;
+        padding: 30px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--menu-bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-logo-area {
+        min-height: 280px;
+      }
+
+      .logo-placeholder {
+        max-width: 260px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 75px 0;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .hero-title {
+        letter-spacing: -1px;
+      }
+
+      .cards,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-description,
+      .section-description {
+        font-size: 16px;
+      }
+
+      .button-group .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <nav class="nav container">
+
+      <a href="#home" class="brand">
+        ECKIZYANLAB
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#offers">Special Offers</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contacts">Contacts</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <p class="section-label">
+            Creative Design Studio
+          </p>
+
+          <h1 class="hero-title">
+            WE CREATE
+            <span class="accent">BRANDS</span>
+            THAT STAND OUT.
+          </h1>
+
+          <p class="hero-description">
+            Branding, rebranding and creative design
+            that turn bold ideas into memorable identities.
+          </p>
+
+          <div class="button-group">
+            <a href="#contacts" class="btn btn-primary">
+              Apply Now
+            </a>
+
+            <a href="#portfolio" class="btn btn-outline">
+              View Our Work
+            </a>
+          </div>
+        </div>
+
+        <!-- Future animated logo -->
+        <div class="hero-logo-area" id="heroLogo">
+          <div class="logo-placeholder">
+            ECKIZYANLAB
+            <br>
+            ANIMATED LOGO AREA
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+      <div class="container">
+
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Our Services</h2>
+
+        <p class="section-description">
+          Creative solutions designed to give
+          every brand a distinctive identity.
+        </p>
+
+        <div class="cards">
+
+          <article class="card">
+            <h3>Branding</h3>
+            <p>Building unique brands from the ground up.</p>
+          </article>
+
+          <article class="card">
+            <h3>Rebranding</h3>
+            <p>Transforming existing brands with a fresh identity.</p>
+          </article>
+
+          <article class="card">
+            <h3>Logo Design</h3>
+            <p>Creating memorable visual symbols for brands.</p>
+          </article>
+
+          <article class="card">
+            <h3>Graphic Design</h3>
+            <p>Creative visual communication for your business.</p>
+          </article>
+
+          <article class="card">
+            <h3>Social Media Design</h3>
+            <p>Distinctive visual content for digital platforms.</p>
+          </article>
+
+          <article class="card">
+            <h3>Packaging Design</h3>
+            <p>Packaging that expresses brand personality.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section id="portfolio">
+      <div class="container">
+
+        <p class="section-label">Selected Work</p>
+        <h2 class="section-title">Our Portfolio</h2>
+
+        <p class="section-description">
+          Explore our creative projects and brand identities.
+        </p>
+
+        <div class="portfolio-grid">
+          <article class="project">
+            <h3>Project 01</h3>
+          </article>
+
+          <article class="project">
+            <h3>Project 02</h3>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PACKAGES / SPECIAL OFFERS -->
+
+    <section id="offers">
+      <div class="container">
+
+        <p class="section-label">Special Offers</p>
+        <h2 class="section-title">Our Packages</h2>
+
+        <p class="section-description">
+          Flexible creative solutions for businesses
+          at different stages of development.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Package 01</h3>
+            <p>Details coming soon.</p>
+          </article>
+
+          <article class="card">
+            <h3>Package 02</h3>
+            <p>Details coming soon.</p>
+          </article>
+
+          <article class="card">
+            <h3>Package 03</h3>
+            <p>Details coming soon.</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="container">
+
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">About ECKIZYANLAB</h2>
+
+        <p class="section-description">
+          ECKIZYANLAB is a creative design studio focused
+          on branding, visual identity and meaningful
+          design experiences.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta" id="cta">
+      <div class="container">
+
+        <p class="section-label">Let's Work Together</p>
+
+        <h2 class="section-title">
+          HAVE AN IDEA?
+          <span class="accent">LET'S CREATE.</span>
+        </h2>
+
+        <p class="section-description">
+          Let's turn your next big idea
+          into a memorable visual experience.
+        </p>
+
+        <div class="button-group">
+          <a href="#contacts" class="btn btn-primary">
+            Start a Project
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+
+    <section id="contacts">
+      <div class="container">
+
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Contacts</h2>
+
+        <p class="section-description">
+          Ready to discuss a creative project?
+          Connect with ECKIZYANLAB.
+        </p>
+
+        <!-- Add real contact links later -->
+        <div class="contact-links">
+          <span>Instagram — coming soon</span>
+          <span>Behance — coming soon</span>
+          <span>Email — coming soon</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>ECKIZYANLAB</strong>
+      <span>© <span id="year"></span> ECKIZYANLAB. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
