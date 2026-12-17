@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#21034a">
   <meta name="description" content="ECKIZYANLAB — Creative branding and design studio.">
+
   <title>ECKIZYANLAB | Creative Studio</title>
 
   <style>
@@ -53,14 +54,21 @@
       margin: auto;
     }
 
-    /* HEADER */
+    /* =====================================
+       HEADER WITH ORANGE NEON BOTTOM LINE
+    ===================================== */
 
     .header {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: var(--menu-bg);
-      border-bottom: 1px solid var(--border);
+
+      border-bottom: 1px solid var(--orange);
+
+      box-shadow:
+        0 2px 5px rgba(247, 70, 2, 0.12),
+        0 0 8px rgba(247, 70, 2, 0.06);
     }
 
     .nav {
@@ -106,7 +114,9 @@
       line-height: 1;
     }
 
-    /* GENERAL SECTIONS */
+    /* =====================================
+       GENERAL SECTIONS
+    ===================================== */
 
     section {
       padding: 110px 0;
@@ -137,7 +147,9 @@
       color: var(--orange);
     }
 
-    /* HERO SECTION */
+    /* =====================================
+       HERO SECTION
+    ===================================== */
 
     .hero {
       min-height: calc(100vh - 86px);
@@ -153,14 +165,15 @@
       gap: 50px;
     }
 
-    /* UPDATED MAIN HEADLINE */
-
     .hero-title {
       margin-bottom: 30px;
       line-height: 1.12;
       letter-spacing: -1.5px;
+
       animation: heroFadeDown 1.2s ease-out both;
     }
+
+    /* MAIN HEADLINE */
 
     .hero-title-main {
       display: block;
@@ -170,11 +183,17 @@
       text-transform: uppercase;
     }
 
-    /* UPDATED SMALLER SECOND HEADLINE */
+    /* NEW: IDEAS AND IDENTITY IN ORANGE */
 
-    .hero-title-accent {
-      display: block;
+    .hero-highlight {
       color: var(--orange);
+    }
+
+    /* SECOND HEADLINE — WHITE */
+
+    .hero-title-secondary {
+      display: block;
+      color: var(--white);
       font-size: clamp(28px, 3.1vw, 44px);
       font-weight: 800;
       text-transform: uppercase;
@@ -182,26 +201,32 @@
       margin-top: 16px;
     }
 
-    /* THIN SLOGAN */
+    /* NEW: THIN UPPERCASE SLOGAN */
 
     .hero-slogan {
       color: var(--white);
-      font-size: clamp(18px, 2vw, 25px);
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-family: Arial, Helvetica, sans-serif;
       font-weight: 300;
-      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
       line-height: 1.6;
       max-width: 600px;
       margin-bottom: 38px;
+
       animation: sloganFadeRight 1.2s ease-out 0.5s both;
     }
 
-    /* HERO ANIMATIONS */
+    /* =====================================
+       HERO ANIMATIONS
+    ===================================== */
 
     @keyframes heroFadeDown {
       from {
         opacity: 0;
         transform: translateY(-65px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -213,6 +238,7 @@
         opacity: 0;
         transform: translateX(-70px);
       }
+
       to {
         opacity: 1;
         transform: translateX(0);
@@ -224,13 +250,17 @@
         opacity: 0;
         transform: translateY(18px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    /* FUTURE ANIMATED LOGO */
+    /* =====================================
+       LOGO PLACEHOLDER
+       Animation will be added later
+    ===================================== */
 
     .hero-logo-area {
       min-height: 420px;
@@ -253,7 +283,9 @@
       padding: 30px;
     }
 
-    /* BUTTONS */
+    /* =====================================
+       BUTTONS — SOFT WHITE NEON
+    ===================================== */
 
     .button-group {
       display: flex;
@@ -270,8 +302,10 @@
       position: relative;
       align-items: center;
       justify-content: center;
+
       padding: 16px 32px;
       border-radius: 7px;
+
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.3px;
@@ -279,10 +313,10 @@
       background: var(--orange);
       color: var(--white);
       border: 1px solid var(--orange);
+
       cursor: pointer;
 
-      /* Updated subtle glow */
-      box-shadow: 0 0 0 rgba(247,70,2,0);
+      box-shadow: none;
 
       transition:
         transform 0.3s ease,
@@ -295,14 +329,15 @@
       color: var(--white);
     }
 
-    /* VERY SOFT NEON OUTLINE */
+    /* NEW: SUBTLE WHITE NEON GLOW */
 
     .btn:hover {
-      transform: translateY(-5px) scale(1.025);
+      transform: translateY(-6px) scale(1.035);
+
       box-shadow:
-        0 0 5px rgba(247,70,2,0.35),
-        0 0 10px rgba(247,70,2,0.15),
-        0 4px 12px rgba(0,0,0,0.15);
+        0 0 7px rgba(255,255,255,0.5),
+        0 0 15px rgba(255,255,255,0.22),
+        0 7px 16px rgba(0,0,0,0.16);
     }
 
     .btn:active {
@@ -314,7 +349,9 @@
       outline-offset: 4px;
     }
 
-    /* SERVICE CARDS */
+    /* =====================================
+       SERVICES
+    ===================================== */
 
     .cards {
       display: grid;
@@ -329,6 +366,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--card-bg);
+
       transition:
         transform 0.3s ease,
         border-color 0.3s ease;
@@ -348,7 +386,9 @@
       color: var(--muted);
     }
 
-    /* PORTFOLIO */
+    /* =====================================
+       PORTFOLIO
+    ===================================== */
 
     .portfolio-grid {
       display: grid;
@@ -372,7 +412,9 @@
       color: var(--white);
     }
 
-    /* CALL TO ACTION */
+    /* =====================================
+       CTA
+    ===================================== */
 
     .cta {
       text-align: center;
@@ -386,7 +428,9 @@
       justify-content: center;
     }
 
-    /* CONTACTS / FOOTER */
+    /* =====================================
+       CONTACTS / FOOTER
+    ===================================== */
 
     .contact-links {
       display: flex;
@@ -414,9 +458,12 @@
       font-size: 14px;
     }
 
-    /* TABLET */
+    /* =====================================
+       TABLET
+    ===================================== */
 
     @media (max-width: 900px) {
+
       .menu-toggle {
         display: block;
       }
@@ -455,9 +502,12 @@
       }
     }
 
-    /* MOBILE */
+    /* =====================================
+       MOBILE
+    ===================================== */
 
     @media (max-width: 600px) {
+
       section {
         padding: 75px 0;
       }
@@ -474,14 +524,14 @@
         font-size: clamp(34px, 9vw, 48px);
       }
 
-      .hero-title-accent {
+      .hero-title-secondary {
         font-size: clamp(25px, 6.6vw, 35px);
         margin-top: 13px;
       }
 
       .hero-slogan {
-        font-size: 17px;
-        letter-spacing: 0.5px;
+        font-size: 15px;
+        letter-spacing: 1px;
       }
 
       .cards,
@@ -498,9 +548,12 @@
       }
     }
 
-    /* ACCESSIBILITY */
+    /* =====================================
+       ACCESSIBILITY
+    ===================================== */
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
@@ -521,7 +574,10 @@
 
   <header class="header">
     <nav class="nav container">
-      <a href="#home" class="brand">ECKIZYANLAB</a>
+
+      <a href="#home" class="brand">
+        ECKIZYANLAB
+      </a>
 
       <button
         class="menu-toggle"
@@ -540,6 +596,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#contacts">Contacts</a></li>
       </ul>
+
     </nav>
   </header>
 
@@ -552,21 +609,35 @@
 
         <div class="hero-content">
 
+          <!-- MAIN HEADLINE -->
+
           <h1 class="hero-title">
+
             <span class="hero-title-main">
-              TURNING IDEAS INTO IDENTITY
+              TURNING
+              <span class="hero-highlight">IDEAS</span>
+              INTO
+              <span class="hero-highlight">IDENTITY</span>
             </span>
 
-            <span class="hero-title-accent">
+            <!-- WHITE SECOND HEADLINE -->
+
+            <span class="hero-title-secondary">
               MORE THAN JUST DESIGN
             </span>
+
           </h1>
 
+          <!-- THIN UPPERCASE SLOGAN -->
+
           <p class="hero-slogan">
-            We help, we create, we elevate
+            WE HELP, WE CREATE, WE ELEVATE
           </p>
 
+          <!-- BUTTONS WITH WHITE NEON HOVER -->
+
           <div class="button-group">
+
             <a href="#contacts" class="btn btn-primary">
               Apply Now
             </a>
@@ -574,18 +645,20 @@
             <a href="#portfolio" class="btn btn-outline">
               View Our Work
             </a>
-          </div>
 
+          </div>
         </div>
 
-        <!-- ANIMATED LOGO COMING LATER -->
+        <!-- FUTURE ANIMATED LOGO -->
 
         <div class="hero-logo-area" id="heroLogo">
+
           <div class="logo-placeholder">
             ECKIZYANLAB
             <br>
             ANIMATED LOGO AREA
           </div>
+
         </div>
 
       </div>
@@ -605,6 +678,7 @@
         </p>
 
         <div class="cards">
+
           <article class="card">
             <h3>Branding</h3>
             <p>Building unique brands from the ground up.</p>
@@ -634,6 +708,7 @@
             <h3>Packaging Design</h3>
             <p>Packaging that expresses brand personality.</p>
           </article>
+
         </div>
 
       </div>
@@ -652,6 +727,7 @@
         </p>
 
         <div class="portfolio-grid">
+
           <article class="project">
             <h3>Project 01</h3>
           </article>
@@ -659,8 +735,8 @@
           <article class="project">
             <h3>Project 02</h3>
           </article>
-        </div>
 
+        </div>
       </div>
     </section>
 
@@ -678,6 +754,7 @@
         </p>
 
         <div class="cards">
+
           <article class="card">
             <h3>Package 01</h3>
             <p>Details coming soon.</p>
@@ -692,8 +769,8 @@
             <h3>Package 03</h3>
             <p>Details coming soon.</p>
           </article>
-        </div>
 
+        </div>
       </div>
     </section>
 
@@ -703,7 +780,10 @@
       <div class="container">
 
         <p class="section-label">Who We Are</p>
-        <h2 class="section-title">About ECKIZYANLAB</h2>
+
+        <h2 class="section-title">
+          About ECKIZYANLAB
+        </h2>
 
         <p class="section-description">
           ECKIZYANLAB is a creative design studio focused
@@ -732,11 +812,12 @@
         </p>
 
         <div class="button-group">
+
           <a href="#contacts" class="btn btn-primary">
             Start a Project
           </a>
-        </div>
 
+        </div>
       </div>
     </section>
 
@@ -758,7 +839,6 @@
           <span>Behance — coming soon</span>
           <span>Email — coming soon</span>
         </div>
-
       </div>
     </section>
 
@@ -768,11 +848,14 @@
 
   <footer>
     <div class="container footer-inner">
+
       <strong>ECKIZYANLAB</strong>
+
       <span>
         © <span id="year"></span>
         ECKIZYANLAB. All rights reserved.
       </span>
+
     </div>
   </footer>
 
@@ -802,6 +885,7 @@
     document.querySelectorAll(".nav-links a")
       .forEach(link => {
         link.addEventListener("click", () => {
+
           navLinks.classList.remove("open");
 
           menuToggle.setAttribute(
