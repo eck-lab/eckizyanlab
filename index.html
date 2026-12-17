@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#21034a">
   <meta name="description" content="ECKIZYANLAB — Creative branding and design studio.">
-
   <title>ECKIZYANLAB | Creative Studio</title>
 
   <style>
@@ -135,6 +133,10 @@
       max-width: 650px;
     }
 
+    .accent {
+      color: var(--orange);
+    }
+
     /* HERO SECTION */
 
     .hero {
@@ -151,24 +153,84 @@
       gap: 50px;
     }
 
+    /* UPDATED MAIN HEADLINE */
+
     .hero-title {
-      font-size: clamp(44px, 6vw, 88px);
+      margin-bottom: 30px;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      animation: heroFadeDown 1.2s ease-out both;
+    }
+
+    .hero-title-main {
+      display: block;
+      color: var(--white);
+      font-size: clamp(38px, 4.7vw, 68px);
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -2px;
-      margin-bottom: 25px;
+      text-transform: uppercase;
     }
 
-    .accent {
+    /* UPDATED SMALLER SECOND HEADLINE */
+
+    .hero-title-accent {
+      display: block;
       color: var(--orange);
+      font-size: clamp(28px, 3.1vw, 44px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-top: 16px;
     }
 
-    .hero-description {
-      max-width: 540px;
-      font-size: 18px;
-      color: var(--muted);
-      margin-bottom: 35px;
+    /* THIN SLOGAN */
+
+    .hero-slogan {
+      color: var(--white);
+      font-size: clamp(18px, 2vw, 25px);
+      font-weight: 300;
+      letter-spacing: 1.3px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-bottom: 38px;
+      animation: sloganFadeRight 1.2s ease-out 0.5s both;
     }
+
+    /* HERO ANIMATIONS */
+
+    @keyframes heroFadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-65px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sloganFadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(-70px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes buttonsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* FUTURE ANIMATED LOGO */
 
     .hero-logo-area {
       min-height: 420px;
@@ -199,38 +261,60 @@
       gap: 16px;
     }
 
+    .hero .button-group {
+      animation: buttonsFadeIn 1s ease-out 0.9s both;
+    }
+
     .btn {
       display: inline-flex;
+      position: relative;
       align-items: center;
       justify-content: center;
-      padding: 15px 28px;
-      border-radius: 6px;
+      padding: 16px 32px;
+      border-radius: 7px;
+      font-size: 15px;
       font-weight: 700;
+      letter-spacing: 0.3px;
+
+      background: var(--orange);
+      color: var(--white);
+      border: 1px solid var(--orange);
+      cursor: pointer;
+
+      /* Updated subtle glow */
+      box-shadow: 0 0 0 rgba(247,70,2,0);
+
       transition:
         transform 0.3s ease,
-        background 0.3s ease;
+        box-shadow 0.3s ease;
     }
+
+    .btn-primary,
+    .btn-outline {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    /* VERY SOFT NEON OUTLINE */
 
     .btn:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px) scale(1.025);
+      box-shadow:
+        0 0 5px rgba(247,70,2,0.35),
+        0 0 10px rgba(247,70,2,0.15),
+        0 4px 12px rgba(0,0,0,0.15);
     }
 
-    .btn-primary {
-      background: var(--orange);
-      color: var(--white);
+    .btn:active {
+      transform: translateY(-2px) scale(1.01);
     }
 
-    .btn-outline {
-      border: 1px solid var(--orange);
-      color: var(--orange);
+    .btn:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 4px;
     }
 
-    .btn-outline:hover {
-      background: var(--orange);
-      color: var(--white);
-    }
-
-    /* CONTENT CARDS */
+    /* SERVICE CARDS */
 
     .cards {
       display: grid;
@@ -288,7 +372,7 @@
       color: var(--white);
     }
 
-    /* CTA */
+    /* CALL TO ACTION */
 
     .cta {
       text-align: center;
@@ -302,7 +386,7 @@
       justify-content: center;
     }
 
-    /* CONTACT / FOOTER */
+    /* CONTACTS / FOOTER */
 
     .contact-links {
       display: flex;
@@ -330,7 +414,7 @@
       font-size: 14px;
     }
 
-    /* MOBILE */
+    /* TABLET */
 
     @media (max-width: 900px) {
       .menu-toggle {
@@ -371,6 +455,8 @@
       }
     }
 
+    /* MOBILE */
+
     @media (max-width: 600px) {
       section {
         padding: 75px 0;
@@ -381,7 +467,21 @@
       }
 
       .hero-title {
-        letter-spacing: -1px;
+        letter-spacing: -0.5px;
+      }
+
+      .hero-title-main {
+        font-size: clamp(34px, 9vw, 48px);
+      }
+
+      .hero-title-accent {
+        font-size: clamp(25px, 6.6vw, 35px);
+        margin-top: 13px;
+      }
+
+      .hero-slogan {
+        font-size: 17px;
+        letter-spacing: 0.5px;
       }
 
       .cards,
@@ -389,7 +489,6 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-description,
       .section-description {
         font-size: 16px;
       }
@@ -399,6 +498,8 @@
       }
     }
 
+    /* ACCESSIBILITY */
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -407,8 +508,8 @@
       *,
       *::before,
       *::after {
-        transition: none !important;
         animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -420,10 +521,7 @@
 
   <header class="header">
     <nav class="nav container">
-
-      <a href="#home" class="brand">
-        ECKIZYANLAB
-      </a>
+      <a href="#home" class="brand">ECKIZYANLAB</a>
 
       <button
         class="menu-toggle"
@@ -442,7 +540,6 @@
         <li><a href="#about">About</a></li>
         <li><a href="#contacts">Contacts</a></li>
       </ul>
-
     </nav>
   </header>
 
@@ -454,19 +551,19 @@
       <div class="container hero-grid">
 
         <div class="hero-content">
-          <p class="section-label">
-            Creative Design Studio
-          </p>
 
           <h1 class="hero-title">
-            WE CREATE
-            <span class="accent">BRANDS</span>
-            THAT STAND OUT.
+            <span class="hero-title-main">
+              TURNING IDEAS INTO IDENTITY
+            </span>
+
+            <span class="hero-title-accent">
+              MORE THAN JUST DESIGN
+            </span>
           </h1>
 
-          <p class="hero-description">
-            Branding, rebranding and creative design
-            that turn bold ideas into memorable identities.
+          <p class="hero-slogan">
+            We help, we create, we elevate
           </p>
 
           <div class="button-group">
@@ -478,9 +575,11 @@
               View Our Work
             </a>
           </div>
+
         </div>
 
-        <!-- Future animated logo -->
+        <!-- ANIMATED LOGO COMING LATER -->
+
         <div class="hero-logo-area" id="heroLogo">
           <div class="logo-placeholder">
             ECKIZYANLAB
@@ -506,7 +605,6 @@
         </p>
 
         <div class="cards">
-
           <article class="card">
             <h3>Branding</h3>
             <p>Building unique brands from the ground up.</p>
@@ -536,8 +634,8 @@
             <h3>Packaging Design</h3>
             <p>Packaging that expresses brand personality.</p>
           </article>
-
         </div>
+
       </div>
     </section>
 
@@ -655,7 +753,6 @@
           Connect with ECKIZYANLAB.
         </p>
 
-        <!-- Add real contact links later -->
         <div class="contact-links">
           <span>Instagram — coming soon</span>
           <span>Behance — coming soon</span>
@@ -672,13 +769,19 @@
   <footer>
     <div class="container footer-inner">
       <strong>ECKIZYANLAB</strong>
-      <span>© <span id="year"></span> ECKIZYANLAB. All rights reserved.</span>
+      <span>
+        © <span id="year"></span>
+        ECKIZYANLAB. All rights reserved.
+      </span>
     </div>
   </footer>
 
   <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navLinks =
+      document.getElementById("navLinks");
 
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
@@ -696,14 +799,24 @@
       menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.textContent = "☰";
+    document.querySelectorAll(".nav-links a")
+      .forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+
+          menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+          menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation"
+          );
+
+          menuToggle.textContent = "☰";
+        });
       });
-    });
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
