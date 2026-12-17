@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#21034a">
-<meta name="description" content="ECKIZYANLAB — Creative Design Studio">
+<meta name="description" content="ECKIZYANLAB — Creative Branding and Design Studio">
 <title>ECKIZYANLAB | Creative Studio</title>
 
 <style>
@@ -52,13 +52,13 @@ button {
 }
 
 .container {
-  width: min(1200px, 90%);
+  width: min(1200px,90%);
   margin-inline: auto;
 }
 
-/* ===========================
-   MAIN MENU
-=========================== */
+/* ==========================
+   NAVIGATION
+========================== */
 
 .header {
   position: sticky;
@@ -75,15 +75,15 @@ button {
 .nav {
   min-height: 86px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 24px;
 }
 
 .brand {
-  color: white;
   font-size: 22px;
   font-weight: 800;
+  color: white;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -93,8 +93,8 @@ button {
   align-items: center;
   gap: 30px;
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
 }
 
 .nav-links a {
@@ -111,26 +111,26 @@ button {
 .menu-toggle {
   display: none;
   background: transparent;
-  border: 0;
+  border: none;
   color: var(--orange);
   font-size: 30px;
   line-height: 1;
 }
 
-/* ===========================
+/* ==========================
    GENERAL SECTIONS
-=========================== */
+========================== */
 
 section {
   padding: 110px 0;
 }
 
 .section-label {
-  font-size: 13px;
-  letter-spacing: 3px;
   color: var(--orange);
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 3px;
   margin-bottom: 15px;
 }
 
@@ -142,88 +142,160 @@ section {
 
 .section-description {
   max-width: 650px;
-  color: var(--muted);
   font-size: 18px;
+  color: var(--muted);
 }
 
 .accent {
   color: var(--orange);
 }
 
-/* ===========================
-   HERO SECTION
-=========================== */
+/* =====================================
+   GLOBAL ANIMATED BACKGROUND RIBBONS
+===================================== */
 
-.hero {
+/* Every section preserves the same
+   purple background color. */
+
+.decorated-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  background: var(--page-bg);
+}
 
-  background: #21034a;
+/* Decorative layer always stays
+   behind headings, text and buttons. */
 
+.decorated-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.bg-ribbon {
+  position: absolute;
+  z-index: 0;
+  width: min(43vw, 590px);
+  height: auto;
+  pointer-events: none;
+  opacity: .68;
+}
+
+/* Different corners */
+
+.ribbon-top-left {
+  top: -45px;
+  left: -55px;
+}
+
+.ribbon-top-right {
+  top: -45px;
+  right: -55px;
+  transform: scaleX(-1);
+}
+
+.ribbon-bottom-left {
+  bottom: -70px;
+  left: -55px;
+  transform: scaleY(-1);
+}
+
+.ribbon-bottom-right {
+  bottom: -70px;
+  right: -55px;
+  transform: scale(-1,-1);
+}
+
+/* Ribbon design:
+   wide soft light + thin colored body
+   + bright delicate central highlight. */
+
+.bg-ribbon .ribbon-aura {
+  fill: none;
+  stroke: #ff771e;
+  stroke-width: 24;
+  opacity: .18;
+  filter: url(#ribbonSoftBlur);
+}
+
+.bg-ribbon .ribbon-body {
+  fill: none;
+  stroke: url(#ribbonColor);
+  stroke-width: 10;
+  opacity: .48;
+}
+
+.bg-ribbon .ribbon-edge {
+  fill: none;
+  stroke: url(#ribbonHighlight);
+  stroke-width: 1.6;
+  opacity: .82;
+}
+
+/* All layers draw along exactly
+   the same smooth organic curve. */
+
+.bg-ribbon path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+/* Draw only when section enters
+   the visitor's screen. */
+
+.bg-ribbon.is-visible path {
+  animation: ribbonDraw 3.7s
+    cubic-bezier(.23,.65,.26,1)
+    forwards;
+}
+
+.bg-ribbon.is-visible .ribbon-body {
+  animation-delay: .12s;
+}
+
+.bg-ribbon.is-visible .ribbon-edge {
+  animation-delay: .22s;
+}
+
+@keyframes ribbonDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Some ribbons are intentionally
+   more discreet than others. */
+
+.ribbon-soft {
+  opacity: .42;
+}
+
+.ribbon-extra-soft {
+  opacity: .33;
+}
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero {
   min-height: calc(100vh - 86px);
   display: flex;
   align-items: center;
   padding: 90px 0;
 }
 
-/* ===========================
-   CINEMATIC NEON RIBBONS
-=========================== */
-
-.hero-ribbons {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-ribbons svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Ribbon revealing animation */
-
-.ribbon-reveal {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-
-  animation:
-    traceRibbon 4.3s
-    cubic-bezier(.23,.65,.26,1)
-    forwards;
-}
-
-.ribbon-reveal.right {
-  animation-delay: .35s;
-  animation-duration: 4.8s;
-}
-
-.ribbon-reveal.bottom {
-  animation-delay: .85s;
-  animation-duration: 4.5s;
-}
-
-@keyframes traceRibbon {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* ===========================
-   HERO TEXT
-=========================== */
-
 .hero-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: 1.2fr .8fr;
-  gap: 50px;
   align-items: center;
+  gap: 50px;
 }
 
 .hero-content {
@@ -234,9 +306,7 @@ section {
   margin-bottom: 30px;
   line-height: 1.12;
   letter-spacing: -1.5px;
-
-  animation:
-    heroFadeDown 1.2s ease-out both;
+  animation: heroFadeDown 1.2s ease-out both;
 }
 
 .hero-title-main {
@@ -252,12 +322,12 @@ section {
 
 .hero-title-secondary {
   display: block;
+  color: white;
   font-size: clamp(28px,3.1vw,44px);
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1.2;
   margin-top: 16px;
-  color: white;
 }
 
 .hero-slogan {
@@ -265,13 +335,12 @@ section {
   font-size: clamp(16px,1.8vw,22px);
   font-weight: 300;
   letter-spacing: 2px;
+  text-transform: uppercase;
   line-height: 1.6;
   margin-bottom: 38px;
-  text-transform: uppercase;
 
-  animation:
-    sloganFadeRight 1.2s
-    ease-out .5s both;
+  animation: sloganFadeRight
+    1.2s ease-out .5s both;
 }
 
 @keyframes heroFadeDown {
@@ -310,10 +379,9 @@ section {
   }
 }
 
-/* ===========================
-   HERO LOGO
-   Animation coming later
-=========================== */
+/* ==========================
+   HERO LOGO PLACEHOLDER
+========================== */
 
 .hero-logo-area {
   min-height: 420px;
@@ -334,13 +402,14 @@ section {
   justify-content: center;
   text-align: center;
 
-  color: var(--orange);
   padding: 30px;
+  color: var(--orange);
 }
 
-/* ===========================
-   BUTTONS - WHITE NEON
-=========================== */
+/* ==========================
+   ORANGE BUTTONS
+   SOFT WHITE NEON
+========================== */
 
 .button-group {
   display: flex;
@@ -349,9 +418,8 @@ section {
 }
 
 .hero .button-group {
-  animation:
-    buttonsFadeIn 1s
-    ease-out .9s both;
+  animation: buttonsFadeIn
+    1s ease-out .9s both;
 }
 
 .btn {
@@ -362,13 +430,13 @@ section {
   padding: 16px 32px;
   border-radius: 7px;
 
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .3px;
-
   background: var(--orange);
   color: white;
   border: 1px solid var(--orange);
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
 
   cursor: pointer;
 
@@ -378,8 +446,7 @@ section {
 }
 
 .btn:hover {
-  transform:
-    translateY(-6px) scale(1.035);
+  transform: translateY(-6px) scale(1.035);
 
   box-shadow:
     0 0 7px rgba(255,255,255,.5),
@@ -397,9 +464,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* ===========================
-   SERVICES
-=========================== */
+/* ==========================
+   SERVICES / PACKAGES
+========================== */
 
 .cards {
   display: grid;
@@ -411,9 +478,10 @@ button:focus-visible {
 .card {
   min-height: 210px;
   padding: 30px;
+
+  background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--card-bg);
 
   transition:
     transform .3s ease,
@@ -435,9 +503,9 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-/* ===========================
+/* ==========================
    PORTFOLIO
-=========================== */
+========================== */
 
 .portfolio-grid {
   display: grid;
@@ -462,9 +530,9 @@ button:focus-visible {
   margin: 0;
 }
 
-/* ===========================
+/* ==========================
    CALL TO ACTION
-=========================== */
+========================== */
 
 .cta {
   text-align: center;
@@ -478,9 +546,9 @@ button:focus-visible {
   justify-content: center;
 }
 
-/* ===========================
+/* ==========================
    CONTACTS
-=========================== */
+========================== */
 
 .contact-links {
   display: flex;
@@ -493,9 +561,9 @@ button:focus-visible {
   color: var(--orange);
 }
 
-/* ===========================
+/* ==========================
    FOOTER
-=========================== */
+========================== */
 
 footer {
   padding: 30px 0;
@@ -512,11 +580,12 @@ footer {
   font-size: 14px;
 }
 
-/* ===========================
+/* ==========================
    TABLET
-=========================== */
+========================== */
 
 @media (max-width: 900px) {
+
   .menu-toggle {
     display: block;
   }
@@ -529,11 +598,11 @@ footer {
     right: 0;
 
     padding: 30px 5%;
-    background: var(--menu-bg);
-    border-bottom: 1px solid var(--orange);
-
     flex-direction: column;
     align-items: flex-start;
+
+    background: var(--menu-bg);
+    border-bottom: 1px solid var(--orange);
   }
 
   .nav-links.open {
@@ -555,13 +624,19 @@ footer {
   .cards {
     grid-template-columns: repeat(2,1fr);
   }
+
+  .bg-ribbon {
+    width: min(60vw,450px);
+    opacity: .45;
+  }
 }
 
-/* ===========================
+/* ==========================
    MOBILE
-=========================== */
+========================== */
 
 @media (max-width: 600px) {
+
   section {
     padding: 75px 0;
   }
@@ -601,16 +676,31 @@ footer {
     width: 100%;
   }
 
-  .hero-ribbons {
-    opacity: .7;
+  /* Light ribbons stay near edges,
+     away from mobile text. */
+
+  .bg-ribbon {
+    width: 70vw;
+    opacity: .35;
+  }
+
+  .ribbon-top-left,
+  .ribbon-bottom-left {
+    left: -28vw;
+  }
+
+  .ribbon-top-right,
+  .ribbon-bottom-right {
+    right: -28vw;
   }
 }
 
-/* ===========================
+/* ==========================
    REDUCED MOTION
-=========================== */
+========================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
@@ -622,7 +712,7 @@ footer {
     transition: none !important;
   }
 
-  .ribbon-reveal {
+  .bg-ribbon path {
     stroke-dashoffset: 0;
   }
 }
@@ -631,7 +721,58 @@ footer {
 
 <body>
 
-<!-- MAIN MENU -->
+<!-- ==========================
+     REUSABLE SVG EFFECTS
+========================== -->
+
+<svg
+  width="0"
+  height="0"
+  aria-hidden="true"
+  style="position:absolute;overflow:hidden"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+
+    <linearGradient id="ribbonColor"
+      x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"
+        stop-color="#ffce72"
+        stop-opacity=".7"/>
+      <stop offset="35%"
+        stop-color="#ff8b24"
+        stop-opacity=".85"/>
+      <stop offset="75%"
+        stop-color="#f74602"
+        stop-opacity=".55"/>
+      <stop offset="100%"
+        stop-color="#f74602"
+        stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="ribbonHighlight"
+      x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"
+        stop-color="#ffe2a0"/>
+      <stop offset="50%"
+        stop-color="#ff9b3e"/>
+      <stop offset="100%"
+        stop-color="#f74602"
+        stop-opacity=".15"/>
+    </linearGradient>
+
+    <filter id="ribbonSoftBlur"
+      x="-100%" y="-100%"
+      width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+  </defs>
+</svg>
+
+<!-- ==========================
+     MAIN MENU
+========================== -->
 
 <header class="header">
   <nav class="nav container" aria-label="Main navigation">
@@ -661,357 +802,55 @@ footer {
 
 <main>
 
-<!-- ===========================
+<!-- ==========================
      HERO SECTION
-=========================== -->
+========================== -->
 
-<section class="hero" id="home">
+<section class="hero decorated-section" id="home">
 
-  <!-- ANIMATED LIGHT RIBBONS -->
+  <!-- TOP LEFT RIBBON -->
 
-  <div class="hero-ribbons" aria-hidden="true">
+  <svg class="bg-ribbon ribbon-top-left"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
 
-    <svg
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
 
-      <defs>
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
 
-        <!-- WARM ORANGE RIBBON -->
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
 
-        <linearGradient
-          id="warmRibbon"
-          x1="0%" y1="0%"
-          x2="100%" y2="100%"
-        >
-          <stop
-            offset="0%"
-            stop-color="#ffe1a0"
-            stop-opacity=".92"
-          />
-          <stop
-            offset="30%"
-            stop-color="#ff9a2e"
-            stop-opacity=".78"
-          />
-          <stop
-            offset="65%"
-            stop-color="#f74602"
-            stop-opacity=".38"
-          />
-          <stop
-            offset="100%"
-            stop-color="#7e2295"
-            stop-opacity="0"
-          />
-        </linearGradient>
+  <!-- BOTTOM RIGHT RIBBON -->
 
-        <!-- SOFT LIGHT FILL -->
+  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
 
-        <linearGradient
-          id="subtleRibbon"
-          x1="0%" y1="0%"
-          x2="100%" y2="100%"
-        >
-          <stop
-            offset="0%"
-            stop-color="#f74602"
-            stop-opacity=".10"
-          />
-          <stop
-            offset="55%"
-            stop-color="#ff9d38"
-            stop-opacity=".47"
-          />
-          <stop
-            offset="100%"
-            stop-color="#f74602"
-            stop-opacity=".06"
-          />
-        </linearGradient>
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
 
-        <!-- BRIGHT EDGE -->
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
 
-        <linearGradient
-          id="brightEdge"
-          x1="0%" y1="0%"
-          x2="100%" y2="0%"
-        >
-          <stop
-            offset="0%"
-            stop-color="#ffd98a"
-          />
-          <stop
-            offset="50%"
-            stop-color="#ff8b20"
-          />
-          <stop
-            offset="100%"
-            stop-color="#f74602"
-            stop-opacity=".06"
-          />
-        </linearGradient>
-
-        <!-- BLUR FILTERS -->
-
-        <filter
-          id="largeBlur"
-          x="-50%" y="-100%"
-          width="200%" height="300%"
-        >
-          <feGaussianBlur stdDeviation="24"/>
-        </filter>
-
-        <filter
-          id="edgeBlur"
-          x="-50%" y="-100%"
-          width="200%" height="300%"
-        >
-          <feGaussianBlur stdDeviation="8"/>
-        </filter>
-
-        <!-- TOP LEFT REVEAL -->
-
-        <mask
-          id="topMask"
-          maskUnits="userSpaceOnUse"
-          x="-300" y="-250"
-          width="1200" height="900"
-        >
-          <path
-            class="ribbon-reveal"
-            pathLength="100"
-            d="
-              M -230 155
-              C 20 75, 180 75, 360 175
-              S 560 315, 690 280
-            "
-            stroke="white"
-            stroke-width="420"
-            stroke-linecap="round"
-            fill="none"
-          />
-        </mask>
-
-        <!-- RIGHT REVEAL -->
-
-        <mask
-          id="rightMask"
-          maskUnits="userSpaceOnUse"
-          x="720" y="-150"
-          width="1050" height="1200"
-        >
-          <path
-            class="ribbon-reveal right"
-            pathLength="100"
-            d="
-              M 1600 90
-              C 1400 140, 1320 240, 1310 365
-              S 1170 600, 1030 715
-              S 890 850, 865 1020
-            "
-            stroke="white"
-            stroke-width="420"
-            stroke-linecap="round"
-            fill="none"
-          />
-        </mask>
-
-        <!-- BOTTOM RIGHT REVEAL -->
-
-        <mask
-          id="bottomMask"
-          maskUnits="userSpaceOnUse"
-          x="650" y="570"
-          width="1100" height="650"
-        >
-          <path
-            class="ribbon-reveal bottom"
-            pathLength="100"
-            d="
-              M 1690 980
-              C 1520 815, 1350 815, 1170 895
-              S 940 1045, 820 1030
-            "
-            stroke="white"
-            stroke-width="300"
-            stroke-linecap="round"
-            fill="none"
-          />
-        </mask>
-
-      </defs>
-
-      <!-- TOP LEFT FLOWING RIBBON -->
-
-      <g mask="url(#topMask)">
-
-        <path
-          d="
-            M -250 -160
-            L 670 -160
-            C 515 20, 438 72, 332 107
-            C 205 148, 90 198, -200 440
-            Z
-          "
-          fill="url(#warmRibbon)"
-          opacity=".52"
-          filter="url(#largeBlur)"
-        />
-
-        <path
-          d="
-            M -250 -120
-            L 595 -120
-            C 475 -7, 422 76, 322 113
-            C 165 170, 45 208, -215 360
-            Z
-          "
-          fill="url(#warmRibbon)"
-          opacity=".45"
-        />
-
-        <path
-          d="
-            M -225 310
-            C 30 195, 146 146, 322 113
-            S 530 5, 650 -155
-          "
-          stroke="#ff8220"
-          stroke-width="17"
-          opacity=".38"
-          fill="none"
-          filter="url(#edgeBlur)"
-        />
-
-        <path
-          d="
-            M -225 310
-            C 30 195, 146 146, 322 113
-            S 530 5, 650 -155
-          "
-          stroke="url(#brightEdge)"
-          stroke-width="2.6"
-          fill="none"
-          opacity=".76"
-        />
-
-      </g>
-
-      <!-- RIGHT SIDE FLOWING RIBBON -->
-
-      <g mask="url(#rightMask)">
-
-        <path
-          d="
-            M 1590 -170
-            L 1700 -170
-            L 1700 890
-            C 1480 795, 1320 775, 1155 890
-            C 1020 975, 895 1010, 815 1020
-            C 1040 790, 1130 650, 1220 460
-            C 1310 260, 1350 100, 1590 -170
-            Z
-          "
-          fill="url(#warmRibbon)"
-          opacity=".43"
-          filter="url(#largeBlur)"
-        />
-
-        <path
-          d="
-            M 1560 -145
-            L 1680 -145
-            L 1680 740
-            C 1480 716, 1340 720, 1155 890
-            C 1030 968, 920 1005, 830 1035
-            C 1065 800, 1160 625, 1244 449
-            C 1340 235, 1382 85, 1560 -145
-            Z
-          "
-          fill="url(#subtleRibbon)"
-          opacity=".65"
-        />
-
-        <path
-          d="
-            M 1585 -150
-            C 1390 100, 1332 250, 1250 445
-            C 1160 660, 1075 790, 840 1025
-          "
-          stroke="#ff741b"
-          stroke-width="23"
-          opacity=".43"
-          filter="url(#edgeBlur)"
-          fill="none"
-        />
-
-        <path
-          d="
-            M 1585 -150
-            C 1390 100, 1332 250, 1250 445
-            C 1160 660, 1075 790, 840 1025
-          "
-          stroke="url(#brightEdge)"
-          stroke-width="3.2"
-          opacity=".83"
-          fill="none"
-        />
-
-      </g>
-
-      <!-- BOTTOM RIGHT SOFT LIGHT -->
-
-      <g
-        mask="url(#bottomMask)"
-        opacity=".44"
-      >
-
-        <path
-          d="
-            M 1730 670
-            L 1730 1160
-            L 760 1160
-            C 990 975, 1200 830, 1450 820
-            Z
-          "
-          fill="url(#warmRibbon)"
-          opacity=".65"
-          filter="url(#largeBlur)"
-        />
-
-        <path
-          d="
-            M 1720 780
-            C 1470 735, 1290 795, 1110 940
-            S 910 1030, 800 1050
-          "
-          stroke="#ff8727"
-          stroke-width="11"
-          fill="none"
-          filter="url(#edgeBlur)"
-        />
-
-        <path
-          d="
-            M 1720 780
-            C 1470 735, 1290 795, 1110 940
-            S 910 1030, 800 1050
-          "
-          stroke="#ffc36b"
-          stroke-width="1.5"
-          fill="none"
-          opacity=".7"
-        />
-
-      </g>
-
-    </svg>
-  </div>
-
-  <!-- HERO CONTENT -->
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
 
   <div class="container hero-grid">
 
@@ -1050,8 +889,6 @@ footer {
 
     </div>
 
-    <!-- FUTURE ANIMATED LOGO -->
-
     <div class="hero-logo-area" id="heroLogo">
 
       <div class="logo-placeholder">
@@ -1066,11 +903,34 @@ footer {
 
 </section>
 
-<!-- ===========================
+<!-- ==========================
      SERVICES
-=========================== -->
+========================== -->
 
-<section id="services">
+<section id="services" class="decorated-section">
+
+  <!-- RIGHT TOP RIBBON -->
+
+  <svg class="bg-ribbon ribbon-top-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
+
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
+
   <div class="container">
 
     <p class="section-label">What We Do</p>
@@ -1114,14 +974,39 @@ footer {
       </article>
 
     </div>
+
   </div>
+
 </section>
 
-<!-- ===========================
+<!-- ==========================
      PORTFOLIO
-=========================== -->
+========================== -->
 
-<section id="portfolio">
+<section id="portfolio" class="decorated-section">
+
+  <!-- BOTTOM LEFT RIBBON -->
+
+  <svg class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
+
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
+
   <div class="container">
 
     <p class="section-label">Selected Work</p>
@@ -1142,14 +1027,39 @@ footer {
       </article>
 
     </div>
+
   </div>
+
 </section>
 
-<!-- ===========================
+<!-- ==========================
      SPECIAL OFFERS
-=========================== -->
+========================== -->
 
-<section id="offers">
+<section id="offers" class="decorated-section">
+
+  <!-- RIGHT BOTTOM RIBBON -->
+
+  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
+
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
+
   <div class="container">
 
     <p class="section-label">Special Offers</p>
@@ -1178,14 +1088,39 @@ footer {
       </article>
 
     </div>
+
   </div>
+
 </section>
 
-<!-- ===========================
+<!-- ==========================
      ABOUT
-=========================== -->
+========================== -->
 
-<section id="about">
+<section id="about" class="decorated-section">
+
+  <!-- TOP LEFT RIBBON -->
+
+  <svg class="bg-ribbon ribbon-top-left ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
+
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
+
   <div class="container">
 
     <p class="section-label">Who We Are</p>
@@ -1195,19 +1130,43 @@ footer {
     </h2>
 
     <p class="section-description">
-      ECKIZYANLAB is a creative design studio focused
-      on branding, visual identity and meaningful
-      design experiences.
+      ECKIZYANLAB is a creative design studio
+      focused on branding, visual identity
+      and meaningful design experiences.
     </p>
 
   </div>
+
 </section>
 
-<!-- ===========================
+<!-- ==========================
      CALL TO ACTION
-=========================== -->
+========================== -->
 
-<section class="cta" id="cta">
+<section class="cta decorated-section" id="cta">
+
+  <!-- RIGHT TOP RIBBON -->
+
+  <svg class="bg-ribbon ribbon-top-right ribbon-extra-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
+
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
+
   <div class="container">
 
     <p class="section-label">Let's Work Together</p>
@@ -1229,14 +1188,39 @@ footer {
       </a>
 
     </div>
+
   </div>
+
 </section>
 
-<!-- ===========================
+<!-- ==========================
      CONTACTS
-=========================== -->
+========================== -->
 
-<section id="contacts">
+<section id="contacts" class="decorated-section">
+
+  <!-- BOTTOM RIGHT RIBBON -->
+
+  <svg class="bg-ribbon ribbon-bottom-right ribbon-soft"
+    viewBox="0 0 700 440"
+    aria-hidden="true">
+
+    <path class="ribbon-aura" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-body" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+
+    <path class="ribbon-edge" pathLength="100"
+      d="M -70 230
+         C 100 90, 200 40, 350 90
+         S 510 225, 730 30"/>
+  </svg>
+
   <div class="container">
 
     <p class="section-label">Get In Touch</p>
@@ -1254,11 +1238,14 @@ footer {
     </div>
 
   </div>
+
 </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- ==========================
+     FOOTER
+========================== -->
 
 <footer>
   <div class="container footer-inner">
@@ -1273,42 +1260,97 @@ footer {
   </div>
 </footer>
 
+<!-- ==========================
+     JAVASCRIPT
+========================== -->
+
 <script>
-  const menuToggle =
-    document.getElementById("menuToggle");
 
-  const navLinks =
-    document.getElementById("navLinks");
+/* Mobile navigation */
 
-  function setMenu(open) {
-    navLinks.classList.toggle("open", open);
+const menuToggle =
+  document.getElementById("menuToggle");
 
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(open)
-    );
+const navLinks =
+  document.getElementById("navLinks");
 
-    menuToggle.setAttribute(
-      "aria-label",
-      open ? "Close navigation" : "Open navigation"
-    );
+function setMenu(open) {
 
-    menuToggle.textContent = open ? "×" : "☰";
-  }
+  navLinks.classList.toggle("open", open);
 
-  menuToggle.addEventListener("click", () => {
-    setMenu(!navLinks.classList.contains("open"));
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
+  menuToggle.setAttribute(
+    "aria-label",
+    open ? "Close navigation" : "Open navigation"
+  );
+
+  menuToggle.textContent = open ? "×" : "☰";
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenu(!navLinks.classList.contains("open"));
+});
+
+document.querySelectorAll(".nav-links a")
+  .forEach(link => {
+    link.addEventListener("click", () => {
+      setMenu(false);
+    });
   });
 
-  document.querySelectorAll(".nav-links a")
-    .forEach(link => {
-      link.addEventListener("click", () => {
-        setMenu(false);
-      });
-    });
+/* Footer year */
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* ======================================
+   REVEAL BACKGROUND RIBBONS ON SCROLL
+====================================== */
+
+const ribbons =
+  document.querySelectorAll(".bg-ribbon");
+
+if ("IntersectionObserver" in window) {
+
+  const ribbonObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("is-visible");
+
+          observer.unobserve(entry.target);
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.05,
+      rootMargin: "0px 0px 80px 0px"
+    }
+  );
+
+  ribbons.forEach(ribbon => {
+    ribbonObserver.observe(ribbon);
+  });
+
+} else {
+
+  /* Fallback for older browsers */
+
+  ribbons.forEach(ribbon => {
+    ribbon.classList.add("is-visible");
+  });
+
+}
+
 </script>
 
 </body>
