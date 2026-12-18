@@ -2,961 +2,983 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#170037">
-<meta name="description" content="ECKIZYANLAB Creative Design Studio">
-<title>ECKIZYANLAB | Creative Studio</title>
-
-<style>
-:root {
-  /* UPDATED PURPLE COLORS */
-  --page-bg: #170037;
-  --menu-bg: #0b001b;
-
-  /* OFFICIAL ORANGE */
-  --orange: #fc9203;
-
-  --white: #ffffff;
-  --muted: #c8b9e0;
-  --card-bg: #2c1057;
-  --border: rgba(255,255,255,.13);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
-
-body {
-  margin: 0;
-  background: var(--page-bg);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, p {
-  margin-top: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.container {
-  width: min(1200px, 90%);
-  margin-inline: auto;
-}
-
-/* ====================================
-   NAVIGATION
-==================================== */
-
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: var(--menu-bg);
-  border-bottom: 1px solid var(--orange);
-
-  box-shadow:
-    0 2px 5px rgba(252,146,3,.12),
-    0 0 8px rgba(252,146,3,.06);
-}
-
-.nav {
-  min-height: 86px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 255px;
-  flex: 0 0 255px;
-  min-height: 72px;
-}
-
-/*
-   Navigation logo: text.logo.new
-
-   No fallback text.
-   No extra scaling.
-*/
-
-.nav-logo {
-  display: block;
-  width: 225px;
-  height: 72px;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: left center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .3s ease;
-}
-
-.nav-logo.is-loaded {
-  opacity: 1;
-  visibility: visible;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  list-style: none;
-  margin: 0 0 0 auto;
-  padding: 0;
-}
-
-.nav-links a {
-  color: var(--orange);
-  font-size: 15px;
-  font-weight: 600;
-  transition: color .3s ease;
-}
-
-.nav-links a:hover {
-  color: white;
-}
-
-.menu-toggle {
-  display: none;
-  background: transparent;
-  border: 0;
-  color: var(--orange);
-  font-size: 30px;
-  line-height: 1;
-}
-
-/* ====================================
-   GENERAL SECTIONS
-==================================== */
-
-section {
-  padding: 110px 0;
-}
-
-.section-label {
-  color: var(--orange);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-
-.section-title {
-  font-size: clamp(34px,5vw,64px);
-  line-height: 1.15;
-  margin-bottom: 30px;
-}
-
-.section-description {
-  max-width: 650px;
-  color: var(--muted);
-  font-size: 18px;
-}
-
-.accent {
-  color: var(--orange);
-}
-
-/* ====================================
-   NEON BACKGROUND RIBBONS
-==================================== */
-
-.decorated-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--page-bg);
-}
-
-.decorated-section > .container {
-  position: relative;
-  z-index: 2;
-}
-
-.bg-ribbon {
-  position: absolute;
-  z-index: 0;
-  width: min(38vw,490px);
-  height: auto;
-  pointer-events: none;
-  opacity: .68;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 16%,
-    black 84%,
-    transparent 100%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 16%,
-    black 84%,
-    transparent 100%
-  );
-}
-
-.ribbon-top-left {
-  top: 65px;
-  left: -45px;
-}
-
-.ribbon-top-right {
-  top: 65px;
-  right: -45px;
-  transform: scaleX(-1);
-}
-
-.ribbon-bottom-left {
-  bottom: 75px;
-  left: -45px;
-  transform: scaleY(-1);
-}
-
-.ribbon-bottom-right {
-  bottom: 75px;
-  right: -45px;
-  transform: scale(-1,-1);
-}
-
-#about .bg-ribbon,
-#cta .bg-ribbon,
-#contacts .bg-ribbon {
-  width: min(30vw,360px);
-}
-
-.bg-ribbon .ribbon-aura {
-  fill: none;
-  stroke: var(--orange);
-  stroke-width: 24;
-  opacity: .18;
-  filter: url(#ribbonSoftBlur);
-}
-
-.bg-ribbon .ribbon-body {
-  fill: none;
-  stroke: url(#ribbonColor);
-  stroke-width: 10;
-  opacity: .48;
-}
-
-.bg-ribbon .ribbon-edge {
-  fill: none;
-  stroke: url(#ribbonHighlight);
-  stroke-width: 1.6;
-  opacity: .82;
-}
-
-.bg-ribbon path {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-}
-
-.bg-ribbon.is-visible path {
-  animation: ribbonDraw 3.7s
-    cubic-bezier(.23,.65,.26,1)
-    forwards;
-}
-
-.bg-ribbon.is-visible .ribbon-body {
-  animation-delay: .12s;
-}
-
-.bg-ribbon.is-visible .ribbon-edge {
-  animation-delay: .22s;
-}
-
-@keyframes ribbonDraw {
-  from {
-    stroke-dashoffset: 100;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.ribbon-soft {
-  opacity: .42;
-}
-
-.ribbon-extra-soft {
-  opacity: .33;
-}
-
-/* ====================================
-   HERO
-==================================== */
-
-.hero {
-  min-height: calc(100vh - 86px);
-  display: flex;
-  align-items: center;
-  padding: 90px 0;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 50px;
-}
-
-.hero-content {
-  min-width: 0;
-}
-
-.hero-title {
-  margin: 0 0 30px;
-  line-height: 1.08;
-  letter-spacing: -1.5px;
-  animation: heroFadeDown 1.2s ease-out both;
-}
-
-.hero-title-main {
-  display: block;
-  font-size: clamp(44px,5.5vw,82px);
-  line-height: 1.08;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.hero-highlight {
-  color: var(--orange);
-}
-
-.hero-title-secondary {
-  display: block;
-  color: white;
-  font-size: clamp(17px,1.8vw,25px);
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1.3;
-  margin-top: 16px;
-}
-
-.hero-slogan {
-  color: rgba(255,255,255,.70);
-  font-size: clamp(11px,1.1vw,14px);
-  font-weight: 300;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  line-height: 1.6;
-  margin-bottom: 38px;
-
-  animation: sloganFadeRight
-    1.2s ease-out .5s both;
-}
-
-@keyframes heroFadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-65px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes sloganFadeRight {
-  from {
-    opacity: 0;
-    transform: translateX(-70px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes buttonsFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ====================================
-   HERO LOGO
-==================================== */
-
-.hero-logo-area {
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-logo-stage {
-  position: relative;
-  width: min(100%,420px);
-  aspect-ratio: 1;
-  visibility: hidden;
-  opacity: 0;
-  isolation: isolate;
-}
-
-.hero-logo-stage.has-logo {
-  visibility: visible;
-  opacity: 1;
-}
-
-/* Original logo remains unchanged */
-
-.hero-main-logo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  z-index: 2;
-}
-
-/* Neon outline */
-
-.hero-vector-outline {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.hero-vector-outline svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.trace-line {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hero-raster-outline {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  z-index: 4;
-  pointer-events: none;
-  filter: url(#neonLogoOutline);
-}
-
-/* ====================================
-   28 STRAIGHT GRADIENT FILL LINES
-
-   Thickened version retained.
-==================================== */
-
-.hero-pencil-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.pencil-stroke {
-  fill: none;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
-  stroke-miterlimit: 2;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-}
-
-/* ====================================
-   ANIMATION TIMELINE
-==================================== */
-
-.hero-logo-stage.animate {
-  animation: cinematicLogoScale 4.9s
-    cubic-bezier(.22,.65,.26,1) both;
-}
-
-.hero-logo-stage.animate .hero-vector-outline {
-  animation: contourVisibility 3.6s
-    ease-in-out both;
-}
-
-.hero-logo-stage.animate .trace-line {
-  animation: drawContour 2.15s
-    cubic-bezier(.4,.05,.2,1)
-    var(--trace-delay,.2s)
-    forwards;
-}
-
-.hero-logo-stage.animate .hero-raster-outline {
-  animation: rasterContour 3.6s
-    ease-in-out both;
-}
-
-.hero-logo-stage.animate .pencil-stroke {
-  animation: paintByHand .72s
-    cubic-bezier(.32,.12,.64,.88)
-    var(--paint-delay,2s)
-    forwards;
-}
-
-.hero-logo-stage.animate .hero-main-logo {
-  animation: finishLogo 1s ease 3.72s both;
-}
-
-@keyframes cinematicLogoScale {
-  0% {
-    transform: scale(1.01);
-  }
-
-  40% {
-    transform: scale(1.105);
-  }
-
-  65% {
-    transform: scale(1.105);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes drawContour {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes contourVisibility {
-  0% { opacity: 0; }
-  9% { opacity: 1; }
-  67% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes rasterContour {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-
-  12% {
-    opacity: 1;
-  }
-
-  61% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-
-  78% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes paintByHand {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes finishLogo {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* ====================================
-   BUTTONS
-==================================== */
-
-.button-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.hero .button-group {
-  animation: buttonsFadeIn
-    1s ease-out .9s both;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 32px;
-  border-radius: 7px;
-
-  background: var(--orange);
-  border: 1px solid var(--orange);
-  color: white;
-
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-
-  transition:
-    transform .3s ease,
-    box-shadow .3s ease;
-}
-
-.btn:hover {
-  transform: translateY(-6px) scale(1.035);
-
-  box-shadow:
-    0 0 7px rgba(255,255,255,.5),
-    0 0 15px rgba(255,255,255,.22),
-    0 7px 16px rgba(0,0,0,.16);
-}
-
-.btn:active {
-  transform: translateY(-2px) scale(1.01);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 4px;
-}
-
-/* ====================================
-   CARDS
-==================================== */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-  margin-top: 45px;
-}
-
-.card {
-  min-height: 210px;
-  padding: 30px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-
-  transition:
-    transform .3s ease,
-    border-color .3s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--orange);
-}
-
-.card h3 {
-  font-size: 23px;
-  margin-bottom: 15px;
-}
-
-.card p {
-  color: var(--muted);
-  margin-bottom: 0;
-}
-
-/* ====================================
-   PORTFOLIO
-==================================== */
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 25px;
-  margin-top: 45px;
-}
-
-.project {
-  min-height: 320px;
-  display: flex;
-  align-items: end;
-  padding: 30px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.project h3 {
-  font-size: 28px;
-  margin: 0;
-}
-
-/* ====================================
-   CTA / CONTACTS / FOOTER
-==================================== */
-
-.cta {
-  text-align: center;
-}
-
-.cta .section-description {
-  margin: 0 auto 30px;
-}
-
-.cta .button-group {
-  justify-content: center;
-}
-
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-top: 30px;
-  color: var(--orange);
-}
-
-footer {
-  padding: 30px 0;
-  background: var(--menu-bg);
-  border-top: 1px solid var(--border);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* ====================================
-   TABLET
-==================================== */
-
-@media (max-width:900px) {
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: 30px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-    background: var(--menu-bg);
-    border-bottom: 1px solid var(--orange);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-logo-area {
-    min-height: 300px;
-  }
-
-  .hero-logo-stage {
-    width: min(100%,320px);
-  }
-
-  .cards {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .bg-ribbon {
-    width: min(52vw,400px);
-    opacity: .45;
-  }
-}
-
-/* ====================================
-   MOBILE
-==================================== */
-
-@media (max-width:600px) {
-
-  section {
-    padding: 75px 0;
-  }
-
-  .brand {
-    width: 150px;
-    flex-basis: 150px;
-    min-height: 52px;
-  }
-
-  .nav-logo {
-    width: 145px;
-    height: 52px;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: left center;
-    transform: none;
-  }
-
-  .hero-title {
-    letter-spacing: -.5px;
-  }
-
-  .hero-title-main {
-    font-size: clamp(38px,10vw,54px);
-  }
-
-  .hero-title-secondary {
-    font-size: clamp(16px,4.3vw,21px);
-    margin-top: 13px;
-  }
-
-  .hero-slogan {
-    font-size: 11px;
-    letter-spacing: 1.2px;
-  }
-
-  .hero-logo-area {
-    min-height: 260px;
-  }
-
-  .hero-logo-stage {
-    width: min(75vw,290px);
-  }
-
-  .cards,
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-description {
-    font-size: 16px;
-  }
-
-  .button-group .btn {
-    width: 100%;
-  }
-
-  .bg-ribbon {
-    width: 58vw;
-    opacity: .35;
-  }
-
-  .ribbon-top-left,
-  .ribbon-bottom-left {
-    left: -20vw;
-  }
-
-  .ribbon-top-right,
-  .ribbon-bottom-right {
-    right: -20vw;
-  }
-
-  .ribbon-top-left,
-  .ribbon-top-right {
-    top: 45px;
-  }
-
-  .ribbon-bottom-left,
-  .ribbon-bottom-right {
-    bottom: 45px;
-  }
-
-  #about .bg-ribbon,
-  #cta .bg-ribbon,
-  #contacts .bg-ribbon {
-    width: 55vw;
-  }
-}
-
-/* ====================================
-   REDUCED MOTION
-==================================== */
-
-@media (prefers-reduced-motion:reduce) {
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .bg-ribbon path {
-    stroke-dashoffset: 0;
-  }
-
-  .hero-logo-stage.has-logo .hero-main-logo {
-    opacity: 1 !important;
-  }
-
-  .hero-vector-outline,
-  .hero-raster-outline,
-  .hero-pencil-svg {
-    display: none !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170037">
+  <meta name="description" content="ECKIZYANLAB Creative Design Studio">
+  <title>ECKIZYANLAB | Creative Studio</title>
+
+  <style>
+    /* ====================================
+       BRAND COLORS
+    ==================================== */
+
+    :root {
+      --page-bg: #170037;
+      --menu-bg: #0b001b;
+      --orange: #fc9203;
+      --white: #ffffff;
+      --muted: #c8b9e0;
+      --card-bg: #2c1057;
+      --border: rgba(255,255,255,.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin-inline: auto;
+    }
+
+    /* ====================================
+       NAVIGATION
+    ==================================== */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--menu-bg);
+      border-bottom: 1px solid var(--orange);
+
+      box-shadow:
+        0 2px 5px rgba(252,146,3,.12),
+        0 0 8px rgba(252,146,3,.06);
+    }
+
+    .nav {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 255px;
+      flex: 0 0 255px;
+      min-height: 72px;
+    }
+
+    /* NEW NAVIGATION LOGO: text.logo.new */
+
+    .nav-logo {
+      display: block;
+      width: 225px;
+      height: 72px;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease;
+    }
+
+    .nav-logo.is-loaded {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--orange);
+      font-size: 15px;
+      font-weight: 600;
+      transition: color .3s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--orange);
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    /* ====================================
+       GENERAL SECTIONS
+    ==================================== */
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      color: var(--white);
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.15;
+      margin-bottom: 30px;
+    }
+
+    .section-description {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .accent {
+      color: var(--orange);
+    }
+
+    /* ====================================
+       SERVICES TITLE — WHITE
+    ==================================== */
+
+    #services .section-title {
+      color: #ffffff;
+    }
+
+    /* ====================================
+       NEON BACKGROUND RIBBONS
+    ==================================== */
+
+    .decorated-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--page-bg);
+    }
+
+    .decorated-section > .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bg-ribbon {
+      position: absolute;
+      z-index: 0;
+      width: min(38vw, 490px);
+      height: auto;
+      pointer-events: none;
+      opacity: .68;
+
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 16%,
+        black 84%,
+        transparent 100%
+      );
+
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 16%,
+        black 84%,
+        transparent 100%
+      );
+    }
+
+    .ribbon-top-left {
+      top: 65px;
+      left: -45px;
+    }
+
+    .ribbon-top-right {
+      top: 65px;
+      right: -45px;
+      transform: scaleX(-1);
+    }
+
+    .ribbon-bottom-left {
+      bottom: 75px;
+      left: -45px;
+      transform: scaleY(-1);
+    }
+
+    .ribbon-bottom-right {
+      bottom: 75px;
+      right: -45px;
+      transform: scale(-1, -1);
+    }
+
+    #about .bg-ribbon,
+    #cta .bg-ribbon,
+    #contacts .bg-ribbon {
+      width: min(30vw, 360px);
+    }
+
+    .bg-ribbon .ribbon-aura {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 24;
+      opacity: .18;
+      filter: url(#ribbonSoftBlur);
+    }
+
+    .bg-ribbon .ribbon-body {
+      fill: none;
+      stroke: url(#ribbonColor);
+      stroke-width: 10;
+      opacity: .48;
+    }
+
+    .bg-ribbon .ribbon-edge {
+      fill: none;
+      stroke: url(#ribbonHighlight);
+      stroke-width: 1.6;
+      opacity: .82;
+    }
+
+    .bg-ribbon path {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+
+    .bg-ribbon.is-visible path {
+      animation: ribbonDraw 3.7s
+        cubic-bezier(.23, .65, .26, 1)
+        forwards;
+    }
+
+    .bg-ribbon.is-visible .ribbon-body {
+      animation-delay: .12s;
+    }
+
+    .bg-ribbon.is-visible .ribbon-edge {
+      animation-delay: .22s;
+    }
+
+    @keyframes ribbonDraw {
+      from {
+        stroke-dashoffset: 100;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .ribbon-soft {
+      opacity: .42;
+    }
+
+    .ribbon-extra-soft {
+      opacity: .33;
+    }
+
+    /* ====================================
+       HERO
+    ==================================== */
+
+    .hero {
+      min-height: calc(100vh - 86px);
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 30px;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      animation: heroFadeDown 1.2s ease-out both;
+    }
+
+    .hero-title-main {
+      display: block;
+      font-size: clamp(44px, 5.5vw, 82px);
+      line-height: 1.08;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero-highlight {
+      color: var(--orange);
+    }
+
+    .hero-title-secondary {
+      display: block;
+      color: white;
+      font-size: clamp(17px, 1.8vw, 25px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.3;
+      margin-top: 16px;
+    }
+
+    .hero-slogan {
+      color: rgba(255,255,255,.70);
+      font-size: clamp(11px, 1.1vw, 14px);
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.6;
+      margin-bottom: 38px;
+
+      animation: sloganFadeRight
+        1.2s ease-out .5s both;
+    }
+
+    @keyframes heroFadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-65px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sloganFadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(-70px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes buttonsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ====================================
+       HERO MAIN LOGO
+    ==================================== */
+
+    .hero-logo-area {
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-stage {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      visibility: hidden;
+      opacity: 0;
+      isolation: isolate;
+    }
+
+    .hero-logo-stage.has-logo {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .hero-main-logo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      z-index: 2;
+    }
+
+    /* Neon outline */
+
+    .hero-vector-outline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero-vector-outline svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .trace-line {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-raster-outline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+      filter: url(#neonLogoOutline);
+    }
+
+    /* ====================================
+       28 THICK STRAIGHT GRADIENT LINES
+    ==================================== */
+
+    .hero-pencil-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .pencil-stroke {
+      fill: none;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+      stroke-miterlimit: 2;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+
+    /* Original animation timeline */
+
+    .hero-logo-stage.animate {
+      animation: cinematicLogoScale 4.9s
+        cubic-bezier(.22, .65, .26, 1) both;
+    }
+
+    .hero-logo-stage.animate .hero-vector-outline {
+      animation: contourVisibility 3.6s
+        ease-in-out both;
+    }
+
+    .hero-logo-stage.animate .trace-line {
+      animation: drawContour 2.15s
+        cubic-bezier(.4, .05, .2, 1)
+        var(--trace-delay, .2s)
+        forwards;
+    }
+
+    .hero-logo-stage.animate .hero-raster-outline {
+      animation: rasterContour 3.6s
+        ease-in-out both;
+    }
+
+    .hero-logo-stage.animate .pencil-stroke {
+      animation: paintByHand .72s
+        cubic-bezier(.32, .12, .64, .88)
+        var(--paint-delay, 2s)
+        forwards;
+    }
+
+    .hero-logo-stage.animate .hero-main-logo {
+      animation: finishLogo 1s ease 3.72s both;
+    }
+
+    @keyframes cinematicLogoScale {
+      0% {
+        transform: scale(1.01);
+      }
+      40% {
+        transform: scale(1.105);
+      }
+      65% {
+        transform: scale(1.105);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes drawContour {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes contourVisibility {
+      0% { opacity: 0; }
+      9% { opacity: 1; }
+      67% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes rasterContour {
+      0% {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+      }
+      12% {
+        opacity: 1;
+      }
+      61% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+      78% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes paintByHand {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes finishLogo {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ====================================
+       BUTTONS
+    ==================================== */
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero .button-group {
+      animation: buttonsFadeIn
+        1s ease-out .9s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      border-radius: 7px;
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px) scale(1.035);
+
+      box-shadow:
+        0 0 7px rgba(255,255,255,.5),
+        0 0 15px rgba(255,255,255,.22),
+        0 7px 16px rgba(0,0,0,.16);
+    }
+
+    .btn:active {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    /* ====================================
+       CARDS — ORIGINAL APPEARANCE
+    ==================================== */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+
+      transition:
+        transform .3s ease,
+        border-color .3s ease;
+    }
+
+    .card h3 {
+      font-size: 23px;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* ====================================
+       NEW SERVICES HOVER EFFECT
+
+       Orange background: #fc9203
+       Thin white neon outline
+       Same motion as Hero buttons
+
+       Only the Services cards are changed.
+    ==================================== */
+
+    #services .card {
+      position: relative;
+      z-index: 0;
+      cursor: pointer;
+
+      transition:
+        transform .3s ease,
+        background-color .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    #services .card p {
+      transition: color .3s ease;
+    }
+
+    #services .card:hover {
+      background: var(--orange);
+      border-color: #ffffff;
+
+      transform: translateY(-6px) scale(1.035);
+
+      z-index: 3;
+
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.85),
+        0 0 7px rgba(255,255,255,.65),
+        0 0 16px rgba(255,255,255,.27),
+        0 12px 25px rgba(0,0,0,.20);
+    }
+
+    #services .card:hover h3,
+    #services .card:hover p {
+      color: #ffffff;
+    }
+
+    /* ====================================
+       PORTFOLIO
+    ==================================== */
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 45px;
+    }
+
+    .project {
+      min-height: 320px;
+      display: flex;
+      align-items: end;
+      padding: 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .project h3 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    /* ====================================
+       CTA / CONTACTS / FOOTER
+    ==================================== */
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta .section-description {
+      margin: 0 auto 30px;
+    }
+
+    .cta .button-group {
+      justify-content: center;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 30px;
+      color: var(--orange);
+    }
+
+    footer {
+      padding: 30px 0;
+      background: var(--menu-bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ====================================
+       TABLET
+    ==================================== */
+
+    @media (max-width: 900px) {
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 30px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--menu-bg);
+        border-bottom: 1px solid var(--orange);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-logo-area {
+        min-height: 300px;
+      }
+
+      .hero-logo-stage {
+        width: min(100%, 320px);
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bg-ribbon {
+        width: min(52vw, 400px);
+        opacity: .45;
+      }
+    }
+
+    /* ====================================
+       MOBILE
+    ==================================== */
+
+    @media (max-width: 600px) {
+
+      section {
+        padding: 75px 0;
+      }
+
+      .brand {
+        width: 150px;
+        flex-basis: 150px;
+        min-height: 52px;
+      }
+
+      .nav-logo {
+        width: 145px;
+        height: 52px;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: left center;
+        transform: none;
+      }
+
+      .hero-title {
+        letter-spacing: -.5px;
+      }
+
+      .hero-title-main {
+        font-size: clamp(38px, 10vw, 54px);
+      }
+
+      .hero-title-secondary {
+        font-size: clamp(16px, 4.3vw, 21px);
+        margin-top: 13px;
+      }
+
+      .hero-slogan {
+        font-size: 11px;
+        letter-spacing: 1.2px;
+      }
+
+      .hero-logo-area {
+        min-height: 260px;
+      }
+
+      .hero-logo-stage {
+        width: min(75vw, 290px);
+      }
+
+      .cards,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-description {
+        font-size: 16px;
+      }
+
+      .button-group .btn {
+        width: 100%;
+      }
+
+      .bg-ribbon {
+        width: 58vw;
+        opacity: .35;
+      }
+
+      .ribbon-top-left,
+      .ribbon-bottom-left {
+        left: -20vw;
+      }
+
+      .ribbon-top-right,
+      .ribbon-bottom-right {
+        right: -20vw;
+      }
+
+      .ribbon-top-left,
+      .ribbon-top-right {
+        top: 45px;
+      }
+
+      .ribbon-bottom-left,
+      .ribbon-bottom-right {
+        bottom: 45px;
+      }
+
+      #about .bg-ribbon,
+      #cta .bg-ribbon,
+      #contacts .bg-ribbon {
+        width: 55vw;
+      }
+    }
+
+    /* ====================================
+       REDUCED MOTION
+    ==================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .bg-ribbon path {
+        stroke-dashoffset: 0;
+      }
+
+      .hero-logo-stage.has-logo .hero-main-logo {
+        opacity: 1 !important;
+      }
+
+      .hero-vector-outline,
+      .hero-raster-outline,
+      .hero-pencil-svg {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <!-- ====================================
-   SVG FILTERS AND GRADIENTS
+     SVG EFFECTS AND GRADIENTS
 ==================================== -->
 
 <svg
@@ -966,86 +988,86 @@ footer {
   xmlns="http://www.w3.org/2000/svg"
   style="position:absolute;overflow:hidden"
 >
-<defs>
+  <defs>
 
-  <linearGradient
-    id="ribbonColor"
-    x1="0%" y1="0%"
-    x2="100%" y2="100%"
-  >
-    <stop offset="0%" stop-color="#fc9203" stop-opacity=".7"/>
-    <stop offset="35%" stop-color="#fc9203" stop-opacity=".85"/>
-    <stop offset="75%" stop-color="#fc9203" stop-opacity=".55"/>
-    <stop offset="100%" stop-color="#fc9203" stop-opacity="0"/>
-  </linearGradient>
+    <linearGradient
+      id="ribbonColor"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
+      <stop offset="0%" stop-color="#fc9203" stop-opacity=".7"/>
+      <stop offset="35%" stop-color="#fc9203" stop-opacity=".85"/>
+      <stop offset="75%" stop-color="#fc9203" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#fc9203" stop-opacity="0"/>
+    </linearGradient>
 
-  <linearGradient
-    id="ribbonHighlight"
-    x1="0%" y1="0%"
-    x2="100%" y2="100%"
-  >
-    <stop offset="0%" stop-color="#fc9203"/>
-    <stop offset="50%" stop-color="#fc9203" stop-opacity=".8"/>
-    <stop offset="100%" stop-color="#fc9203" stop-opacity=".15"/>
-  </linearGradient>
+    <linearGradient
+      id="ribbonHighlight"
+      x1="0%" y1="0%"
+      x2="100%" y2="100%"
+    >
+      <stop offset="0%" stop-color="#fc9203"/>
+      <stop offset="50%" stop-color="#fc9203" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#fc9203" stop-opacity=".15"/>
+    </linearGradient>
 
-  <filter
-    id="ribbonSoftBlur"
-    x="-100%" y="-100%"
-    width="300%" height="300%"
-  >
-    <feGaussianBlur stdDeviation="9"/>
-  </filter>
+    <filter
+      id="ribbonSoftBlur"
+      x="-100%" y="-100%"
+      width="300%" height="300%"
+    >
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
 
-  <filter
-    id="neonLogoOutline"
-    x="-35%" y="-35%"
-    width="170%" height="170%"
-    color-interpolation-filters="sRGB"
-  >
-    <feMorphology
-      in="SourceAlpha"
-      operator="dilate"
-      radius="2.2"
-      result="expanded"
-    />
+    <filter
+      id="neonLogoOutline"
+      x="-35%" y="-35%"
+      width="170%" height="170%"
+      color-interpolation-filters="sRGB"
+    >
+      <feMorphology
+        in="SourceAlpha"
+        operator="dilate"
+        radius="2.2"
+        result="expanded"
+      />
 
-    <feComposite
-      in="expanded"
-      in2="SourceAlpha"
-      operator="out"
-      result="edge"
-    />
+      <feComposite
+        in="expanded"
+        in2="SourceAlpha"
+        operator="out"
+        result="edge"
+      />
 
-    <feFlood
-      flood-color="#fc9203"
-      result="orange"
-    />
+      <feFlood
+        flood-color="#fc9203"
+        result="orange"
+      />
 
-    <feComposite
-      in="orange"
-      in2="edge"
-      operator="in"
-      result="outline"
-    />
+      <feComposite
+        in="orange"
+        in2="edge"
+        operator="in"
+        result="outline"
+      />
 
-    <feGaussianBlur
-      in="outline"
-      stdDeviation="2"
-      result="softGlow"
-    />
+      <feGaussianBlur
+        in="outline"
+        stdDeviation="2"
+        result="softGlow"
+      />
 
-    <feMerge>
-      <feMergeNode in="softGlow"/>
-      <feMergeNode in="outline"/>
-    </feMerge>
-  </filter>
+      <feMerge>
+        <feMergeNode in="softGlow"/>
+        <feMergeNode in="outline"/>
+      </feMerge>
+    </filter>
 
-</defs>
+  </defs>
 </svg>
 
 <!-- ====================================
-   HEADER
+     HEADER
 ==================================== -->
 
 <header class="header">
@@ -1089,7 +1111,7 @@ footer {
 <main>
 
 <!-- ====================================
-   HERO
+     HERO
 ==================================== -->
 
 <section class="hero decorated-section" id="home">
@@ -1159,8 +1181,6 @@ footer {
         class="hero-logo-stage"
       >
 
-        <!-- Original main.logo -->
-
         <img
           id="mainHeroLogo"
           class="hero-main-logo"
@@ -1169,7 +1189,7 @@ footer {
           fetchpriority="high"
         >
 
-        <!-- 28 straight gradient lines -->
+        <!-- 28 straight gradient reveal lines -->
 
         <svg
           class="hero-pencil-svg"
@@ -1189,19 +1209,16 @@ footer {
                 stop-color="#ffffff"
                 stop-opacity=".78"
               />
-
               <stop
                 offset="18%"
                 stop-color="#ffffff"
                 stop-opacity="1"
               />
-
               <stop
                 offset="82%"
                 stop-color="#ffffff"
                 stop-opacity="1"
               />
-
               <stop
                 offset="100%"
                 stop-color="#ffffff"
@@ -1239,6 +1256,7 @@ footer {
             preserveAspectRatio="xMidYMid meet"
             mask="url(#artisticPaintMask)"
           />
+
         </svg>
 
         <!-- SVG neon outline -->
@@ -1249,7 +1267,7 @@ footer {
           aria-hidden="true"
         ></div>
 
-        <!-- PNG/WebP neon outline -->
+        <!-- Raster neon outline -->
 
         <img
           id="heroRasterOutline"
@@ -1267,7 +1285,7 @@ footer {
 </section>
 
 <!-- ====================================
-   SERVICES
+     SERVICES — NEW HOVER EFFECT
 ==================================== -->
 
 <section id="services" class="decorated-section">
@@ -1288,7 +1306,12 @@ footer {
   <div class="container">
 
     <p class="section-label">What We Do</p>
-    <h2 class="section-title">Our Services</h2>
+
+    <!-- WHITE HEADING -->
+
+    <h2 class="section-title">
+      Our Services
+    </h2>
 
     <p class="section-description">
       Creative solutions designed to give
@@ -1334,7 +1357,7 @@ footer {
 </section>
 
 <!-- ====================================
-   PORTFOLIO
+     PORTFOLIO
 ==================================== -->
 
 <section id="portfolio" class="decorated-section">
@@ -1378,7 +1401,7 @@ footer {
 </section>
 
 <!-- ====================================
-   SPECIAL OFFERS
+     SPECIAL OFFERS
 ==================================== -->
 
 <section id="offers" class="decorated-section">
@@ -1430,7 +1453,7 @@ footer {
 </section>
 
 <!-- ====================================
-   ABOUT
+     ABOUT
 ==================================== -->
 
 <section id="about" class="decorated-section">
@@ -1464,7 +1487,7 @@ footer {
 </section>
 
 <!-- ====================================
-   CALL TO ACTION
+     CALL TO ACTION
 ==================================== -->
 
 <section class="cta decorated-section" id="cta">
@@ -1497,7 +1520,9 @@ footer {
     </p>
 
     <div class="button-group">
-      <a href="#contacts" class="btn">Start a Project</a>
+      <a href="#contacts" class="btn">
+        Start a Project
+      </a>
     </div>
 
   </div>
@@ -1505,7 +1530,7 @@ footer {
 </section>
 
 <!-- ====================================
-   CONTACTS
+     CONTACTS
 ==================================== -->
 
 <section id="contacts" class="decorated-section">
@@ -1546,7 +1571,7 @@ footer {
 </main>
 
 <!-- ====================================
-   FOOTER
+     FOOTER
 ==================================== -->
 
 <footer>
@@ -1565,469 +1590,449 @@ footer {
 </footer>
 
 <script>
+  /* ====================================
+     BRAND COLOR
+  ==================================== */
 
-/* ====================================
-   BRAND COLOR
-==================================== */
+  const BRAND_ORANGE = "#fc9203";
 
-const BRAND_ORANGE = "#fc9203";
+  /* ====================================
+     IMAGE FILE FINDER
+  ==================================== */
 
-/* ====================================
-   IMAGE FILE FINDER
-==================================== */
+  function findImage(name, callback) {
 
-function findImage(name, callback) {
+    const candidates = [
+      `images/${name}.svg`,
+      `images/${name}.png`,
+      `images/${name}.webp`,
+      `images/${name}.jpg`,
+      `images/${name}.jpeg`,
+      `images/${name}`
+    ];
 
-  const candidates = [
-    `images/${name}.svg`,
-    `images/${name}.png`,
-    `images/${name}.webp`,
-    `images/${name}.jpg`,
-    `images/${name}.jpeg`,
-    `images/${name}`
-  ];
+    let index = 0;
 
-  let index = 0;
+    function tryNext() {
 
-  function tryNext() {
+      if (index >= candidates.length) {
+        callback(null);
+        return;
+      }
 
-    if (index >= candidates.length) {
-      callback(null);
+      const url = candidates[index++];
+      const probe = new Image();
+
+      probe.onload = () => callback(url);
+      probe.onerror = tryNext;
+      probe.src = url;
+    }
+
+    tryNext();
+  }
+
+  /* ====================================
+     NAVIGATION LOGO
+     text.logo.new
+  ==================================== */
+
+  const navigationLogo =
+    document.getElementById("navigationLogo");
+
+  findImage("text.logo.new", async url => {
+
+    if (!url) {
+      console.warn("Navigation logo not found.");
       return;
     }
 
-    const url = candidates[index++];
-    const probe = new Image();
-
-    probe.onload = () => callback(url);
-    probe.onerror = tryNext;
-    probe.src = url;
-  }
-
-  tryNext();
-}
-
-/* ====================================
-   NAVIGATION LOGO
-
-   text.logo.new
-==================================== */
-
-const navigationLogo =
-  document.getElementById("navigationLogo");
-
-findImage("text.logo.new", async url => {
-
-  if (!url) {
-    console.warn("Navigation logo not found.");
-    return;
-  }
-
-  navigationLogo.src = url;
-
-  try {
-    await navigationLogo.decode();
-  } catch {
-    return;
-  }
-
-  navigationLogo.classList.add("is-loaded");
-
-});
-
-/* ====================================
-   HERO LOGO ELEMENTS
-==================================== */
-
-const stage =
-  document.getElementById("heroLogoStage");
-
-const finalLogo =
-  document.getElementById("mainHeroLogo");
-
-const vectorLayer =
-  document.getElementById("heroVectorOutline");
-
-const rasterLayer =
-  document.getElementById("heroRasterOutline");
-
-const colorImage =
-  document.getElementById("paintedLogoImage");
-
-const paintGroup =
-  document.getElementById("paintStrokes");
-
-const svgNS =
-  "http://www.w3.org/2000/svg";
-
-const reduceMotion =
-  window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-/* ====================================
-   28 STRAIGHT GRADIENT LINES
-
-   THICKENED VERSION RETAINED:
-
-   [34, 27, 36, 29, 38, 26, 35]
-==================================== */
-
-function createPaintAnimation() {
-
-  paintGroup.replaceChildren();
-
-  const rows = 28;
-  const spacing = 600 / rows;
-
-  const thicknessPattern = [
-    34, 27, 36, 29, 38, 26, 35
-  ];
-
-  for (let i = 0; i < rows; i++) {
-
-    const centerY = spacing * (i + .5);
-    const leftToRight = i % 2 === 0;
-
-    const startX = leftToRight ? -40 : 640;
-    const endX = leftToRight ? 640 : -40;
-
-    const direction = leftToRight ? 1 : -1;
-
-    const corner1X = startX + direction * 175;
-    const corner2X = startX + direction * 355;
-    const corner3X = startX + direction * 510;
-
-    const offset1 = ((i % 4) - 1.5) * 2.5;
-    const offset2 = ((i % 3) - 1) * 3.5;
-
-    const points = [
-      `${startX},${centerY}`,
-      `${corner1X},${centerY + offset1}`,
-      `${corner2X},${centerY + offset2}`,
-      `${corner3X},${centerY - offset1}`,
-      `${endX},${centerY}`
-    ].join(" ");
-
-    const line =
-      document.createElementNS(svgNS, "polyline");
-
-    line.setAttribute("points", points);
-    line.setAttribute("fill", "none");
-
-    line.setAttribute(
-      "stroke",
-      "url(#straightPaintGradient)"
-    );
-
-    const thickness =
-      thicknessPattern[i % thicknessPattern.length];
-
-    line.setAttribute(
-      "stroke-width",
-      String(thickness)
-    );
-
-    line.setAttribute("pathLength", "100");
-    line.setAttribute("stroke-linecap", "butt");
-    line.setAttribute("stroke-linejoin", "miter");
-
-    line.classList.add("pencil-stroke");
-
-    line.style.setProperty(
-      "--paint-delay",
-      `${1.83 + i * .067}s`
-    );
-
-    paintGroup.appendChild(line);
-
-  }
-}
-
-/* ====================================
-   SVG VECTOR NEON OUTLINE
-==================================== */
-
-async function createVectorOutline(url) {
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("SVG loading failed");
-  }
-
-  const source = await response.text();
-
-  const doc = new DOMParser().parseFromString(
-    source,
-    "image/svg+xml"
-  );
-
-  if (
-    doc.documentElement.localName !== "svg" ||
-    doc.querySelector("parsererror")
-  ) {
-    throw new Error("Invalid SVG");
-  }
-
-  const svg =
-    document.importNode(doc.documentElement, true);
-
-  svg.querySelectorAll(
-    "script,foreignObject,image,style"
-  ).forEach(node => node.remove());
-
-  svg.querySelectorAll("*").forEach(node => {
-
-    for (const attr of [...node.attributes]) {
-
-      if (attr.name.toLowerCase().startsWith("on")) {
-        node.removeAttribute(attr.name);
-      }
-
-    }
-
-  });
-
-  if (!svg.hasAttribute("viewBox")) {
-
-    const w = parseFloat(svg.getAttribute("width"));
-    const h = parseFloat(svg.getAttribute("height"));
-
-    if (w > 0 && h > 0) {
-
-      svg.setAttribute(
-        "viewBox",
-        `0 0 ${w} ${h}`
-      );
-
-    }
-
-  }
-
-  const shapes = [
-    ...svg.querySelectorAll(
-      "path,rect,circle,ellipse,line,polyline,polygon"
-    )
-  ].filter(el => !el.closest(
-    "defs,mask,clipPath,pattern,symbol,marker"
-  ));
-
-  if (!shapes.length) {
-    throw new Error("No vector shapes");
-  }
-
-  const box = svg.viewBox.baseVal;
-
-  const size = Math.max(
-    box.width || 500,
-    box.height || 500
-  );
-
-  shapes.forEach((shape, index) => {
-
-    shape.classList.add("trace-line");
-
-    shape.setAttribute("pathLength", "100");
-
-    shape.style.setProperty(
-      "fill",
-      "none",
-      "important"
-    );
-
-    shape.style.setProperty(
-      "stroke",
-      BRAND_ORANGE,
-      "important"
-    );
-
-    shape.style.setProperty(
-      "stroke-width",
-      String(Math.max(size*.0025,.8)),
-      "important"
-    );
-
-    shape.style.setProperty(
-      "vector-effect",
-      "non-scaling-stroke"
-    );
-
-    shape.style.setProperty(
-      "filter",
-      `drop-shadow(0 0 3px ${BRAND_ORANGE})`
-    );
-
-    shape.style.setProperty(
-      "--trace-delay",
-      `${.2 + Math.min(index*.022,.45)}s`
-    );
-
-  });
-
-  vectorLayer.replaceChildren(svg);
-  rasterLayer.style.display = "none";
-
-}
-
-/* ====================================
-   LOAD HERO LOGO
-
-   main.logo
-==================================== */
-
-findImage("main.logo", async url => {
-
-  if (!url) {
-    console.warn("Main hero logo not found.");
-    return;
-  }
-
-  finalLogo.src = url;
-
-  try {
-    await finalLogo.decode();
-  } catch {
-    return;
-  }
-
-  colorImage.setAttribute("href", url);
-
-  createPaintAnimation();
-
-  const isSvg =
-    url.toLowerCase().endsWith(".svg");
-
-  if (isSvg && !reduceMotion) {
+    navigationLogo.src = url;
 
     try {
-
-      await createVectorOutline(url);
-
+      await navigationLogo.decode();
     } catch {
+      return;
+    }
 
+    navigationLogo.classList.add("is-loaded");
+
+  });
+
+  /* ====================================
+     HERO LOGO ELEMENTS
+  ==================================== */
+
+  const stage =
+    document.getElementById("heroLogoStage");
+
+  const finalLogo =
+    document.getElementById("mainHeroLogo");
+
+  const vectorLayer =
+    document.getElementById("heroVectorOutline");
+
+  const rasterLayer =
+    document.getElementById("heroRasterOutline");
+
+  const colorImage =
+    document.getElementById("paintedLogoImage");
+
+  const paintGroup =
+    document.getElementById("paintStrokes");
+
+  const svgNS =
+    "http://www.w3.org/2000/svg";
+
+  const reduceMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  /* ====================================
+     28 STRAIGHT GRADIENT LINES
+
+     THICKENED VERSION:
+     [34, 27, 36, 29, 38, 26, 35]
+  ==================================== */
+
+  function createPaintAnimation() {
+
+    paintGroup.replaceChildren();
+
+    const rows = 28;
+    const spacing = 600 / rows;
+
+    const thicknessPattern = [
+      34, 27, 36, 29, 38, 26, 35
+    ];
+
+    for (let i = 0; i < rows; i++) {
+
+      const centerY = spacing * (i + .5);
+      const leftToRight = i % 2 === 0;
+
+      const startX = leftToRight ? -40 : 640;
+      const endX = leftToRight ? 640 : -40;
+
+      const direction = leftToRight ? 1 : -1;
+
+      const corner1X = startX + direction * 175;
+      const corner2X = startX + direction * 355;
+      const corner3X = startX + direction * 510;
+
+      const offset1 = ((i % 4) - 1.5) * 2.5;
+      const offset2 = ((i % 3) - 1) * 3.5;
+
+      const points = [
+        `${startX},${centerY}`,
+        `${corner1X},${centerY + offset1}`,
+        `${corner2X},${centerY + offset2}`,
+        `${corner3X},${centerY - offset1}`,
+        `${endX},${centerY}`
+      ].join(" ");
+
+      const line =
+        document.createElementNS(svgNS, "polyline");
+
+      line.setAttribute("points", points);
+      line.setAttribute("fill", "none");
+
+      line.setAttribute(
+        "stroke",
+        "url(#straightPaintGradient)"
+      );
+
+      const thickness =
+        thicknessPattern[i % thicknessPattern.length];
+
+      line.setAttribute(
+        "stroke-width",
+        String(thickness)
+      );
+
+      line.setAttribute("pathLength", "100");
+      line.setAttribute("stroke-linecap", "butt");
+      line.setAttribute("stroke-linejoin", "miter");
+
+      line.classList.add("pencil-stroke");
+
+      line.style.setProperty(
+        "--paint-delay",
+        `${1.83 + i * .067}s`
+      );
+
+      paintGroup.appendChild(line);
+    }
+  }
+
+  /* ====================================
+     SVG VECTOR NEON OUTLINE
+  ==================================== */
+
+  async function createVectorOutline(url) {
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("SVG loading failed");
+    }
+
+    const source = await response.text();
+
+    const doc = new DOMParser().parseFromString(
+      source,
+      "image/svg+xml"
+    );
+
+    if (
+      doc.documentElement.localName !== "svg" ||
+      doc.querySelector("parsererror")
+    ) {
+      throw new Error("Invalid SVG");
+    }
+
+    const svg =
+      document.importNode(doc.documentElement, true);
+
+    svg.querySelectorAll(
+      "script,foreignObject,image,style"
+    ).forEach(node => node.remove());
+
+    svg.querySelectorAll("*").forEach(node => {
+
+      for (const attr of [...node.attributes]) {
+
+        if (attr.name.toLowerCase().startsWith("on")) {
+          node.removeAttribute(attr.name);
+        }
+      }
+    });
+
+    if (!svg.hasAttribute("viewBox")) {
+
+      const w = parseFloat(svg.getAttribute("width"));
+      const h = parseFloat(svg.getAttribute("height"));
+
+      if (w > 0 && h > 0) {
+
+        svg.setAttribute(
+          "viewBox",
+          `0 0 ${w} ${h}`
+        );
+      }
+    }
+
+    const shapes = [
+      ...svg.querySelectorAll(
+        "path,rect,circle,ellipse,line,polyline,polygon"
+      )
+    ].filter(el => !el.closest(
+      "defs,mask,clipPath,pattern,symbol,marker"
+    ));
+
+    if (!shapes.length) {
+      throw new Error("No vector shapes");
+    }
+
+    const box = svg.viewBox.baseVal;
+
+    const size = Math.max(
+      box.width || 500,
+      box.height || 500
+    );
+
+    shapes.forEach((shape, index) => {
+
+      shape.classList.add("trace-line");
+
+      shape.setAttribute("pathLength", "100");
+
+      shape.style.setProperty(
+        "fill",
+        "none",
+        "important"
+      );
+
+      shape.style.setProperty(
+        "stroke",
+        BRAND_ORANGE,
+        "important"
+      );
+
+      shape.style.setProperty(
+        "stroke-width",
+        String(Math.max(size * .0025, .8)),
+        "important"
+      );
+
+      shape.style.setProperty(
+        "vector-effect",
+        "non-scaling-stroke"
+      );
+
+      shape.style.setProperty(
+        "filter",
+        `drop-shadow(0 0 3px ${BRAND_ORANGE})`
+      );
+
+      shape.style.setProperty(
+        "--trace-delay",
+        `${.2 + Math.min(index * .022, .45)}s`
+      );
+
+    });
+
+    vectorLayer.replaceChildren(svg);
+    rasterLayer.style.display = "none";
+  }
+
+  /* ====================================
+     LOAD HERO LOGO
+     main.logo
+  ==================================== */
+
+  findImage("main.logo", async url => {
+
+    if (!url) {
+      console.warn("Main hero logo not found.");
+      return;
+    }
+
+    finalLogo.src = url;
+
+    try {
+      await finalLogo.decode();
+    } catch {
+      return;
+    }
+
+    colorImage.setAttribute("href", url);
+
+    createPaintAnimation();
+
+    const isSvg =
+      url.toLowerCase().endsWith(".svg");
+
+    if (isSvg && !reduceMotion) {
+
+      try {
+        await createVectorOutline(url);
+      } catch {
+        vectorLayer.style.display = "none";
+        rasterLayer.src = url;
+      }
+
+    } else {
       vectorLayer.style.display = "none";
       rasterLayer.src = url;
-
     }
 
-  } else {
+    stage.classList.add("has-logo");
 
-    vectorLayer.style.display = "none";
-    rasterLayer.src = url;
+    if (reduceMotion) {
 
-  }
+      finalLogo.style.opacity = "1";
 
-  stage.classList.add("has-logo");
+    } else {
 
-  if (reduceMotion) {
-
-    finalLogo.style.opacity = "1";
-
-  } else {
-
-    requestAnimationFrame(() => {
-      stage.classList.add("animate");
-    });
-
-  }
-
-});
-
-/* ====================================
-   MOBILE MENU
-==================================== */
-
-const toggle =
-  document.getElementById("menuToggle");
-
-const links =
-  document.getElementById("navLinks");
-
-function setMenu(open) {
-
-  links.classList.toggle("open", open);
-
-  toggle.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
-
-  toggle.setAttribute(
-    "aria-label",
-    open ? "Close navigation" : "Open navigation"
-  );
-
-  toggle.textContent = open ? "×" : "☰";
-}
-
-toggle.addEventListener("click", () => {
-
-  setMenu(!links.classList.contains("open"));
-
-});
-
-document.querySelectorAll(".nav-links a")
-  .forEach(link => {
-
-    link.addEventListener("click", () => {
-      setMenu(false);
-    });
+      requestAnimationFrame(() => {
+        stage.classList.add("animate");
+      });
+    }
 
   });
 
-/* ====================================
-   FOOTER YEAR
-==================================== */
+  /* ====================================
+     MOBILE MENU
+  ==================================== */
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+  const toggle =
+    document.getElementById("menuToggle");
 
-/* ====================================
-   RIBBONS ON SCROLL
-==================================== */
+  const links =
+    document.getElementById("navLinks");
 
-const ribbons =
-  document.querySelectorAll(".bg-ribbon");
+  function setMenu(open) {
 
-if ("IntersectionObserver" in window) {
+    links.classList.toggle("open", open);
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
+    toggle.setAttribute(
+      "aria-expanded",
+      String(open)
+    );
 
-      entries.forEach(entry => {
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation"
+    );
 
-        if (entry.isIntersecting) {
+    toggle.textContent = open ? "×" : "☰";
+  }
 
-          entry.target.classList.add(
-            "is-visible"
-          );
+  toggle.addEventListener("click", () => {
+    setMenu(!links.classList.contains("open"));
+  });
 
-          obs.unobserve(entry.target);
+  document.querySelectorAll(".nav-links a")
+    .forEach(link => {
 
-        }
-
+      link.addEventListener("click", () => {
+        setMenu(false);
       });
 
-    },
-    {
-      threshold: .05,
-      rootMargin: "0px 0px 80px 0px"
-    }
-  );
+    });
 
-  ribbons.forEach(ribbon => {
-    observer.observe(ribbon);
-  });
+  /* ====================================
+     FOOTER YEAR
+  ==================================== */
 
-} else {
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-  ribbons.forEach(ribbon => {
-    ribbon.classList.add("is-visible");
-  });
+  /* ====================================
+     RIBBONS ON SCROLL
+  ==================================== */
 
-}
+  const ribbons =
+    document.querySelectorAll(".bg-ribbon");
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add(
+              "is-visible"
+            );
+
+            obs.unobserve(entry.target);
+          }
+
+        });
+
+      },
+      {
+        threshold: .05,
+        rootMargin: "0px 0px 80px 0px"
+      }
+    );
+
+    ribbons.forEach(ribbon => {
+      observer.observe(ribbon);
+    });
+
+  } else {
+
+    ribbons.forEach(ribbon => {
+      ribbon.classList.add("is-visible");
+    });
+  }
 
 </script>
+
 </body>
 </html>
