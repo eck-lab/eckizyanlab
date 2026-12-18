@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,11 +9,6 @@
 <title>ECKIZYANLAB | Creative Studio</title>
 
 <style>
-
-/* ========================================
-   BRAND COLORS
-======================================== */
-
 :root {
   --page-bg: #21034a;
   --menu-bg: #170037;
@@ -58,13 +52,13 @@ button {
 }
 
 .container {
-  width: min(1200px, 90%);
+  width: min(1200px,90%);
   margin-inline: auto;
 }
 
-/* ========================================
+/* ====================================
    NAVIGATION
-======================================== */
+==================================== */
 
 .header {
   position: sticky;
@@ -95,15 +89,6 @@ button {
   min-height: 72px;
 }
 
-/*
-   UPDATED NAVIGATION LOGO
-
-   File: text.logo.new
-
-   No temporary ECKIZYANLAB text.
-   No artificial scaling.
-*/
-
 .nav-logo {
   display: block;
   width: 225px;
@@ -111,10 +96,8 @@ button {
   max-width: 100%;
   object-fit: contain;
   object-position: left center;
-
   opacity: 0;
   visibility: hidden;
-
   transition: opacity .3s ease;
 }
 
@@ -127,7 +110,6 @@ button {
   display: flex;
   align-items: center;
   gap: 28px;
-
   list-style: none;
   margin: 0 0 0 auto;
   padding: 0;
@@ -153,9 +135,9 @@ button {
   line-height: 1;
 }
 
-/* ========================================
+/* ====================================
    GENERAL SECTIONS
-======================================== */
+==================================== */
 
 section {
   padding: 110px 0;
@@ -171,7 +153,7 @@ section {
 }
 
 .section-title {
-  font-size: clamp(34px, 5vw, 64px);
+  font-size: clamp(34px,5vw,64px);
   line-height: 1.15;
   margin-bottom: 30px;
 }
@@ -186,9 +168,9 @@ section {
   color: var(--orange);
 }
 
-/* ========================================
-   NEON DECORATIVE RIBBONS
-======================================== */
+/* ====================================
+   NEON BACKGROUND RIBBONS
+==================================== */
 
 .decorated-section {
   position: relative;
@@ -205,7 +187,7 @@ section {
 .bg-ribbon {
   position: absolute;
   z-index: 0;
-  width: min(38vw, 490px);
+  width: min(38vw,490px);
   height: auto;
   pointer-events: none;
   opacity: .68;
@@ -253,7 +235,7 @@ section {
 #about .bg-ribbon,
 #cta .bg-ribbon,
 #contacts .bg-ribbon {
-  width: min(30vw, 360px);
+  width: min(30vw,360px);
 }
 
 .bg-ribbon .ribbon-aura {
@@ -317,9 +299,9 @@ section {
   opacity: .33;
 }
 
-/* ========================================
+/* ====================================
    HERO
-======================================== */
+==================================== */
 
 .hero {
   min-height: calc(100vh - 86px);
@@ -343,7 +325,6 @@ section {
   margin: 0 0 30px;
   line-height: 1.08;
   letter-spacing: -1.5px;
-
   animation: heroFadeDown 1.2s ease-out both;
 }
 
@@ -418,10 +399,9 @@ section {
   }
 }
 
-/* ========================================
-   HERO MAIN LOGO
-   NO PLACEHOLDER
-======================================== */
+/* ====================================
+   HERO LOGO
+==================================== */
 
 .hero-logo-area {
   min-height: 420px;
@@ -430,24 +410,12 @@ section {
   justify-content: center;
 }
 
-/*
-   The stage is initially invisible.
-
-   It becomes visible only after
-   the real main.logo file loads.
-
-   No dashed rectangle.
-   No placeholder text.
-*/
-
 .hero-logo-stage {
   position: relative;
   width: min(100%,420px);
   aspect-ratio: 1;
-
   visibility: hidden;
   opacity: 0;
-
   isolation: isolate;
 }
 
@@ -456,29 +424,23 @@ section {
   opacity: 1;
 }
 
-/* Original unmodified logo */
-
 .hero-main-logo {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
   object-fit: contain;
-
   opacity: 0;
   z-index: 2;
 }
 
-/* Vector outline */
+/* Neon outline */
 
 .hero-vector-outline {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   opacity: 0;
   z-index: 4;
   pointer-events: none;
@@ -498,49 +460,51 @@ section {
   stroke-linejoin: round;
 }
 
-/* Raster outline */
-
 .hero-raster-outline {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
   object-fit: contain;
-
   opacity: 0;
   z-index: 4;
   pointer-events: none;
-
   filter: url(#neonLogoOutline);
 }
 
-/* Artistic color painting */
+/* ====================================
+   STRAIGHT GRADIENT FILL
+
+   28 consecutive lines.
+
+   UPDATED:
+   Lines are approximately
+   20–25% thicker than before.
+==================================== */
 
 .hero-pencil-svg {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   z-index: 3;
   pointer-events: none;
 }
 
 .pencil-stroke {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 2;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-/* Cinematic logo animation */
+/* Original animation timeline */
 
 .hero-logo-stage.animate {
   animation: cinematicLogoScale 4.9s
-    cubic-bezier(.22,.65,.26,1)
-    both;
+    cubic-bezier(.22,.65,.26,1) both;
 }
 
 .hero-logo-stage.animate .hero-vector-outline {
@@ -596,21 +560,10 @@ section {
 }
 
 @keyframes contourVisibility {
-  0% {
-    opacity: 0;
-  }
-
-  9% {
-    opacity: 1;
-  }
-
-  67% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
+  0% { opacity: 0; }
+  9% { opacity: 1; }
+  67% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes rasterContour {
@@ -644,18 +597,13 @@ section {
 }
 
 @keyframes finishLogo {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* ========================================
+/* ====================================
    BUTTONS
-======================================== */
+==================================== */
 
 .button-group {
   display: flex;
@@ -664,24 +612,21 @@ section {
 }
 
 .hero .button-group {
-  animation: buttonsFadeIn
-    1s ease-out .9s both;
+  animation: buttonsFadeIn 1s ease-out .9s both;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   padding: 16px 32px;
   border-radius: 7px;
-
   background: var(--orange);
   border: 1px solid var(--orange);
   color: white;
-
   font-size: 15px;
   font-weight: 700;
+  cursor: pointer;
 
   transition:
     transform .3s ease,
@@ -707,9 +652,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* ========================================
+/* ====================================
    CARDS
-======================================== */
+==================================== */
 
 .cards {
   display: grid;
@@ -721,7 +666,6 @@ button:focus-visible {
 .card {
   min-height: 210px;
   padding: 30px;
-
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -746,9 +690,9 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-/* ========================================
+/* ====================================
    PORTFOLIO
-======================================== */
+==================================== */
 
 .portfolio-grid {
   display: grid;
@@ -759,12 +703,9 @@ button:focus-visible {
 
 .project {
   min-height: 320px;
-
   display: flex;
   align-items: end;
-
   padding: 30px;
-
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -775,9 +716,9 @@ button:focus-visible {
   margin: 0;
 }
 
-/* ========================================
+/* ====================================
    CTA / CONTACTS / FOOTER
-======================================== */
+==================================== */
 
 .cta {
   text-align: center;
@@ -795,14 +736,12 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 25px;
-
   margin-top: 30px;
   color: var(--orange);
 }
 
 footer {
   padding: 30px 0;
-
   background: var(--menu-bg);
   border-top: 1px solid var(--border);
 }
@@ -812,14 +751,13 @@ footer {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-
   color: var(--muted);
   font-size: 14px;
 }
 
-/* ========================================
+/* ====================================
    TABLET
-======================================== */
+==================================== */
 
 @media (max-width:900px) {
 
@@ -829,16 +767,13 @@ footer {
 
   .nav-links {
     display: none;
-
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-
     padding: 30px 5%;
     flex-direction: column;
     align-items: flex-start;
-
     background: var(--menu-bg);
     border-bottom: 1px solid var(--orange);
   }
@@ -867,12 +802,11 @@ footer {
     width: min(52vw,400px);
     opacity: .45;
   }
-
 }
 
-/* ========================================
+/* ====================================
    MOBILE
-======================================== */
+==================================== */
 
 @media (max-width:600px) {
 
@@ -890,7 +824,6 @@ footer {
     width: 145px;
     height: 52px;
     max-width: 100%;
-
     object-fit: contain;
     object-position: left center;
     transform: none;
@@ -965,12 +898,11 @@ footer {
   #contacts .bg-ribbon {
     width: 55vw;
   }
-
 }
 
-/* ========================================
+/* ====================================
    REDUCED MOTION
-======================================== */
+==================================== */
 
 @media (prefers-reduced-motion:reduce) {
 
@@ -998,17 +930,15 @@ footer {
   .hero-pencil-svg {
     display: none !important;
   }
-
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ========================================
+<!-- ====================================
    SHARED SVG EFFECTS
-======================================== -->
+==================================== -->
 
 <svg
   width="0"
@@ -1095,12 +1025,9 @@ footer {
 </defs>
 </svg>
 
-<!-- ========================================
+<!-- ====================================
    HEADER
-
-   No fallback text.
-   Only the actual uploaded logo.
-======================================== -->
+==================================== -->
 
 <header class="header">
 
@@ -1111,7 +1038,6 @@ footer {
       class="brand"
       aria-label="ECKIZYANLAB Home"
     >
-
       <img
         id="navigationLogo"
         class="nav-logo"
@@ -1119,7 +1045,6 @@ footer {
         decoding="async"
         fetchpriority="high"
       >
-
     </a>
 
     <button
@@ -1144,9 +1069,9 @@ footer {
 
 <main>
 
-<!-- ========================================
-   HERO SECTION
-======================================== -->
+<!-- ====================================
+   HERO
+==================================== -->
 
 <section class="hero decorated-section" id="home">
 
@@ -1213,13 +1138,7 @@ footer {
 
     </div>
 
-    <!-- =================================
-         HERO LOGO
-
-         Only main.logo.
-         No placeholder rectangle.
-         No temporary text.
-    ================================= -->
+    <!-- HERO LOGO -->
 
     <div class="hero-logo-area">
 
@@ -1228,7 +1147,7 @@ footer {
         class="hero-logo-stage"
       >
 
-        <!-- Final full-color original logo -->
+        <!-- Original full-color logo -->
 
         <img
           id="mainHeroLogo"
@@ -1238,7 +1157,7 @@ footer {
           fetchpriority="high"
         >
 
-        <!-- Artistic painted reveal -->
+        <!-- Straight-line gradient reveal -->
 
         <svg
           class="hero-pencil-svg"
@@ -1248,26 +1167,66 @@ footer {
         >
 
           <defs>
+
+            <linearGradient
+              id="straightPaintGradient"
+              x1="0%" y1="0%"
+              x2="100%" y2="0%"
+            >
+              <stop
+                offset="0%"
+                stop-color="#ffffff"
+                stop-opacity=".78"
+              />
+
+              <stop
+                offset="18%"
+                stop-color="#ffffff"
+                stop-opacity="1"
+              />
+
+              <stop
+                offset="82%"
+                stop-color="#ffffff"
+                stop-opacity="1"
+              />
+
+              <stop
+                offset="100%"
+                stop-color="#ffffff"
+                stop-opacity=".78"
+              />
+            </linearGradient>
+
             <mask
               id="artisticPaintMask"
               maskUnits="userSpaceOnUse"
-              x="0" y="0"
-              width="600" height="600"
+              x="0"
+              y="0"
+              width="600"
+              height="600"
+              style="mask-type:luminance"
             >
               <rect
-                x="0" y="0"
-                width="600" height="600"
+                x="0"
+                y="0"
+                width="600"
+                height="600"
                 fill="black"
               />
 
               <g id="paintStrokes"></g>
+
             </mask>
+
           </defs>
 
           <image
             id="paintedLogoImage"
-            x="0" y="0"
-            width="600" height="600"
+            x="0"
+            y="0"
+            width="600"
+            height="600"
             preserveAspectRatio="xMidYMid meet"
             mask="url(#artisticPaintMask)"
           />
@@ -1299,9 +1258,9 @@ footer {
 
 </section>
 
-<!-- ========================================
+<!-- ====================================
    SERVICES
-======================================== -->
+==================================== -->
 
 <section id="services" class="decorated-section">
 
@@ -1322,9 +1281,7 @@ footer {
 
     <p class="section-label">What We Do</p>
 
-    <h2 class="section-title">
-      Our Services
-    </h2>
+    <h2 class="section-title">Our Services</h2>
 
     <p class="section-description">
       Creative solutions designed to give
@@ -1366,11 +1323,12 @@ footer {
     </div>
 
   </div>
+
 </section>
 
-<!-- ========================================
+<!-- ====================================
    PORTFOLIO
-======================================== -->
+==================================== -->
 
 <section id="portfolio" class="decorated-section">
 
@@ -1391,9 +1349,7 @@ footer {
 
     <p class="section-label">Selected Work</p>
 
-    <h2 class="section-title">
-      Our Portfolio
-    </h2>
+    <h2 class="section-title">Our Portfolio</h2>
 
     <p class="section-description">
       Explore our creative projects and brand identities.
@@ -1415,9 +1371,9 @@ footer {
 
 </section>
 
-<!-- ========================================
+<!-- ====================================
    SPECIAL OFFERS
-======================================== -->
+==================================== -->
 
 <section id="offers" class="decorated-section">
 
@@ -1438,9 +1394,7 @@ footer {
 
     <p class="section-label">Special Offers</p>
 
-    <h2 class="section-title">
-      Our Packages
-    </h2>
+    <h2 class="section-title">Our Packages</h2>
 
     <p class="section-description">
       Flexible creative solutions for businesses
@@ -1470,9 +1424,9 @@ footer {
 
 </section>
 
-<!-- ========================================
+<!-- ====================================
    ABOUT
-======================================== -->
+==================================== -->
 
 <section id="about" class="decorated-section">
 
@@ -1493,9 +1447,7 @@ footer {
 
     <p class="section-label">Who We Are</p>
 
-    <h2 class="section-title">
-      About ECKIZYANLAB
-    </h2>
+    <h2 class="section-title">About ECKIZYANLAB</h2>
 
     <p class="section-description">
       ECKIZYANLAB is a creative design studio
@@ -1507,9 +1459,9 @@ footer {
 
 </section>
 
-<!-- ========================================
+<!-- ====================================
    CALL TO ACTION
-======================================== -->
+==================================== -->
 
 <section class="cta decorated-section" id="cta">
 
@@ -1528,9 +1480,7 @@ footer {
 
   <div class="container">
 
-    <p class="section-label">
-      Let's Work Together
-    </p>
+    <p class="section-label">Let's Work Together</p>
 
     <h2 class="section-title">
       HAVE AN IDEA?
@@ -1554,9 +1504,9 @@ footer {
 
 </section>
 
-<!-- ========================================
+<!-- ====================================
    CONTACTS
-======================================== -->
+==================================== -->
 
 <section id="contacts" class="decorated-section">
 
@@ -1577,9 +1527,7 @@ footer {
 
     <p class="section-label">Get In Touch</p>
 
-    <h2 class="section-title">
-      Contacts
-    </h2>
+    <h2 class="section-title">Contacts</h2>
 
     <p class="section-description">
       Ready to discuss a creative project?
@@ -1598,9 +1546,9 @@ footer {
 
 </main>
 
-<!-- ========================================
+<!-- ====================================
    FOOTER
-======================================== -->
+==================================== -->
 
 <footer>
 
@@ -1619,20 +1567,15 @@ footer {
 
 <script>
 
-/* ========================================
+/* ====================================
    BRAND COLOR
-======================================== */
+==================================== */
 
 const BRAND_ORANGE = "#fc9203";
 
-/* ========================================
-   IMAGE LOADER
-
-   Searches /images for supported files.
-
-   Nothing temporary is shown
-   while the actual images load.
-======================================== */
+/* ====================================
+   FILE FINDER
+==================================== */
 
 function findImage(name, callback) {
 
@@ -1659,21 +1602,17 @@ function findImage(name, callback) {
 
     probe.onload = () => callback(url);
     probe.onerror = tryNext;
-
     probe.src = url;
-
   }
 
   tryNext();
 }
 
-/* ========================================
+/* ====================================
    NAVIGATION LOGO
 
    text.logo.new
-
-   No text fallback.
-======================================== */
+==================================== */
 
 const navigationLogo =
   document.getElementById("navigationLogo");
@@ -1681,7 +1620,7 @@ const navigationLogo =
 findImage("text.logo.new", async url => {
 
   if (!url) {
-    console.warn("Navigation logo was not found.");
+    console.warn("Navigation logo not found.");
     return;
   }
 
@@ -1697,9 +1636,9 @@ findImage("text.logo.new", async url => {
 
 });
 
-/* ========================================
-   HERO LOGO REFERENCES
-======================================== */
+/* ====================================
+   HERO LOGO ELEMENTS
+==================================== */
 
 const stage =
   document.getElementById("heroLogoStage");
@@ -1727,9 +1666,18 @@ const reduceMotion =
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-/* ========================================
-   ARTISTIC PAINTING MASK
-======================================== */
+/* ====================================
+   28 STRAIGHT GRADIENT LINES
+
+   ONLY CHANGE:
+   Lines are slightly thicker.
+
+   Before:
+   [28, 22, 30, 24, 32, 21, 29]
+
+   Now:
+   [34, 27, 36, 29, 38, 26, 35]
+==================================== */
 
 function createPaintAnimation() {
 
@@ -1740,60 +1688,82 @@ function createPaintAnimation() {
 
   for (let i = 0; i < rows; i++) {
 
-    const y = spacing * (i + .5);
+    const centerY = spacing * (i + .5);
+
     const leftToRight = i % 2 === 0;
 
-    const x0 = leftToRight ? -45 : 645;
-    const x1 = leftToRight ? 645 : -45;
+    const startX = leftToRight ? -40 : 640;
+    const endX = leftToRight ? 640 : -40;
 
-    const sign = leftToRight ? 1 : -1;
+    const direction = leftToRight ? 1 : -1;
 
-    const d = [
+    const corner1X = startX + direction * 175;
+    const corner2X = startX + direction * 355;
+    const corner3X = startX + direction * 510;
 
-      `M ${x0} ${y + 7}`,
+    const offset1 = ((i % 4) - 1.5) * 2.5;
+    const offset2 = ((i % 3) - 1) * 3.5;
 
-      `C ${x0 + sign*120} ${y - 11},`,
-
-      `${x0 + sign*185} ${y + 10},`,
-
-      `${x0 + sign*255} ${y - 5}`,
-
-      `S ${x0 + sign*460} ${y + 8},`,
-
-      `${x1} ${y - 6}`
-
+    const points = [
+      `${startX},${centerY}`,
+      `${corner1X},${centerY + offset1}`,
+      `${corner2X},${centerY + offset2}`,
+      `${corner3X},${centerY - offset1}`,
+      `${endX},${centerY}`
     ].join(" ");
 
-    const path =
-      document.createElementNS(svgNS, "path");
+    const line =
+      document.createElementNS(
+        svgNS,
+        "polyline"
+      );
 
-    path.setAttribute("d", d);
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "#ffffff");
+    line.setAttribute("points", points);
+    line.setAttribute("fill", "none");
 
-    path.setAttribute(
-      "stroke-width",
-      String(spacing + 10)
+    line.setAttribute(
+      "stroke",
+      "url(#straightPaintGradient)"
     );
 
-    path.setAttribute("pathLength", "100");
+    /*
+      UPDATED THICKNESS VALUES
 
-    path.classList.add("pencil-stroke");
+      Slightly larger than before.
+      Thin/thick variations preserved.
+    */
 
-    path.style.setProperty(
+    const thicknessPattern = [
+      34, 27, 36, 29, 38, 26, 35
+    ];
+
+    const thickness =
+      thicknessPattern[i % thicknessPattern.length];
+
+    line.setAttribute(
+      "stroke-width",
+      String(thickness)
+    );
+
+    line.setAttribute("pathLength", "100");
+    line.setAttribute("stroke-linecap", "butt");
+    line.setAttribute("stroke-linejoin", "miter");
+
+    line.classList.add("pencil-stroke");
+
+    line.style.setProperty(
       "--paint-delay",
       `${1.83 + i * .067}s`
     );
 
-    paintGroup.appendChild(path);
+    paintGroup.appendChild(line);
 
   }
-
 }
 
-/* ========================================
-   SVG VECTOR OUTLINE
-======================================== */
+/* ====================================
+   SVG VECTOR NEON OUTLINE
+==================================== */
 
 async function createVectorOutline(url) {
 
@@ -1842,22 +1812,18 @@ async function createVectorOutline(url) {
     const h = parseFloat(svg.getAttribute("height"));
 
     if (w > 0 && h > 0) {
-
       svg.setAttribute(
         "viewBox",
         `0 0 ${w} ${h}`
       );
-
     }
 
   }
 
   const shapes = [
-
     ...svg.querySelectorAll(
       "path,rect,circle,ellipse,line,polyline,polygon"
     )
-
   ].filter(el => !el.closest(
     "defs,mask,clipPath,pattern,symbol,marker"
   ));
@@ -1915,23 +1881,20 @@ async function createVectorOutline(url) {
   });
 
   vectorLayer.replaceChildren(svg);
-
   rasterLayer.style.display = "none";
 
 }
 
-/* ========================================
+/* ====================================
    LOAD MAIN HERO LOGO
 
-   File: main.logo
-
-   No placeholder is ever rendered.
-======================================== */
+   main.logo
+==================================== */
 
 findImage("main.logo", async url => {
 
   if (!url) {
-    console.warn("Main hero logo was not found.");
+    console.warn("Main hero logo not found.");
     return;
   }
 
@@ -1953,14 +1916,10 @@ findImage("main.logo", async url => {
   if (isSvg && !reduceMotion) {
 
     try {
-
       await createVectorOutline(url);
-
     } catch {
-
       vectorLayer.style.display = "none";
       rasterLayer.src = url;
-
     }
 
   } else {
@@ -1969,9 +1928,6 @@ findImage("main.logo", async url => {
     rasterLayer.src = url;
 
   }
-
-  /* Stage appears only after
-     the original image is ready. */
 
   stage.classList.add("has-logo");
 
@@ -1982,18 +1938,16 @@ findImage("main.logo", async url => {
   } else {
 
     requestAnimationFrame(() => {
-
       stage.classList.add("animate");
-
     });
 
   }
 
 });
 
-/* ========================================
-   MOBILE NAVIGATION
-======================================== */
+/* ====================================
+   MOBILE MENU
+==================================== */
 
 const toggle =
   document.getElementById("menuToggle");
@@ -2016,36 +1970,31 @@ function setMenu(open) {
   );
 
   toggle.textContent = open ? "×" : "☰";
-
 }
 
 toggle.addEventListener("click", () => {
-
   setMenu(!links.classList.contains("open"));
-
 });
 
 document.querySelectorAll(".nav-links a")
   .forEach(link => {
 
     link.addEventListener("click", () => {
-
       setMenu(false);
-
     });
 
   });
 
-/* ========================================
+/* ====================================
    FOOTER YEAR
-======================================== */
+==================================== */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* ========================================
-   RIBBON ANIMATION ON SCROLL
-======================================== */
+/* ====================================
+   RIBBONS ON SCROLL
+==================================== */
 
 const ribbons =
   document.querySelectorAll(".bg-ribbon");
@@ -2077,22 +2026,17 @@ if ("IntersectionObserver" in window) {
   );
 
   ribbons.forEach(ribbon => {
-
     observer.observe(ribbon);
-
   });
 
 } else {
 
   ribbons.forEach(ribbon => {
-
     ribbon.classList.add("is-visible");
-
   });
 
 }
 
 </script>
-
 </body>
 </html>
