@@ -4,15 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#21034a">
+<meta name="theme-color" content="#170037">
 <meta name="description" content="ECKIZYANLAB Creative Design Studio">
 <title>ECKIZYANLAB | Creative Studio</title>
 
 <style>
 :root {
-  --page-bg: #21034a;
-  --menu-bg: #170037;
+  /* UPDATED PURPLE COLORS */
+  --page-bg: #170037;
+  --menu-bg: #0b001b;
+
+  /* OFFICIAL ORANGE */
   --orange: #fc9203;
+
   --white: #ffffff;
   --muted: #c8b9e0;
   --card-bg: #2c1057;
@@ -52,7 +56,7 @@ button {
 }
 
 .container {
-  width: min(1200px,90%);
+  width: min(1200px, 90%);
   margin-inline: auto;
 }
 
@@ -88,6 +92,13 @@ button {
   flex: 0 0 255px;
   min-height: 72px;
 }
+
+/*
+   Navigation logo: text.logo.new
+
+   No fallback text.
+   No extra scaling.
+*/
 
 .nav-logo {
   display: block;
@@ -424,6 +435,8 @@ section {
   opacity: 1;
 }
 
+/* Original logo remains unchanged */
+
 .hero-main-logo {
   position: absolute;
   inset: 0;
@@ -473,13 +486,9 @@ section {
 }
 
 /* ====================================
-   STRAIGHT GRADIENT FILL
+   28 STRAIGHT GRADIENT FILL LINES
 
-   28 consecutive lines.
-
-   UPDATED:
-   Lines are approximately
-   20–25% thicker than before.
+   Thickened version retained.
 ==================================== */
 
 .hero-pencil-svg {
@@ -500,7 +509,9 @@ section {
   stroke-dashoffset: 100;
 }
 
-/* Original animation timeline */
+/* ====================================
+   ANIMATION TIMELINE
+==================================== */
 
 .hero-logo-stage.animate {
   animation: cinematicLogoScale 4.9s
@@ -597,8 +608,13 @@ section {
 }
 
 @keyframes finishLogo {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ====================================
@@ -612,7 +628,8 @@ section {
 }
 
 .hero .button-group {
-  animation: buttonsFadeIn 1s ease-out .9s both;
+  animation: buttonsFadeIn
+    1s ease-out .9s both;
 }
 
 .btn {
@@ -621,9 +638,11 @@ section {
   justify-content: center;
   padding: 16px 32px;
   border-radius: 7px;
+
   background: var(--orange);
   border: 1px solid var(--orange);
   color: white;
+
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -937,7 +956,7 @@ footer {
 <body>
 
 <!-- ====================================
-   SHARED SVG EFFECTS
+   SVG FILTERS AND GRADIENTS
 ==================================== -->
 
 <svg
@@ -1125,15 +1144,8 @@ footer {
       </p>
 
       <div class="button-group">
-
-        <a href="#contacts" class="btn">
-          Apply Now
-        </a>
-
-        <a href="#portfolio" class="btn">
-          View Our Work
-        </a>
-
+        <a href="#contacts" class="btn">Apply Now</a>
+        <a href="#portfolio" class="btn">View Our Work</a>
       </div>
 
     </div>
@@ -1147,7 +1159,7 @@ footer {
         class="hero-logo-stage"
       >
 
-        <!-- Original full-color logo -->
+        <!-- Original main.logo -->
 
         <img
           id="mainHeroLogo"
@@ -1157,7 +1169,7 @@ footer {
           fetchpriority="high"
         >
 
-        <!-- Straight-line gradient reveal -->
+        <!-- 28 straight gradient lines -->
 
         <svg
           class="hero-pencil-svg"
@@ -1165,7 +1177,6 @@ footer {
           preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
-
           <defs>
 
             <linearGradient
@@ -1214,9 +1225,7 @@ footer {
                 height="600"
                 fill="black"
               />
-
               <g id="paintStrokes"></g>
-
             </mask>
 
           </defs>
@@ -1230,7 +1239,6 @@ footer {
             preserveAspectRatio="xMidYMid meet"
             mask="url(#artisticPaintMask)"
           />
-
         </svg>
 
         <!-- SVG neon outline -->
@@ -1280,7 +1288,6 @@ footer {
   <div class="container">
 
     <p class="section-label">What We Do</p>
-
     <h2 class="section-title">Our Services</h2>
 
     <p class="section-description">
@@ -1348,7 +1355,6 @@ footer {
   <div class="container">
 
     <p class="section-label">Selected Work</p>
-
     <h2 class="section-title">Our Portfolio</h2>
 
     <p class="section-description">
@@ -1393,7 +1399,6 @@ footer {
   <div class="container">
 
     <p class="section-label">Special Offers</p>
-
     <h2 class="section-title">Our Packages</h2>
 
     <p class="section-description">
@@ -1446,7 +1451,6 @@ footer {
   <div class="container">
 
     <p class="section-label">Who We Are</p>
-
     <h2 class="section-title">About ECKIZYANLAB</h2>
 
     <p class="section-description">
@@ -1493,11 +1497,7 @@ footer {
     </p>
 
     <div class="button-group">
-
-      <a href="#contacts" class="btn">
-        Start a Project
-      </a>
-
+      <a href="#contacts" class="btn">Start a Project</a>
     </div>
 
   </div>
@@ -1526,7 +1526,6 @@ footer {
   <div class="container">
 
     <p class="section-label">Get In Touch</p>
-
     <h2 class="section-title">Contacts</h2>
 
     <p class="section-description">
@@ -1574,7 +1573,7 @@ footer {
 const BRAND_ORANGE = "#fc9203";
 
 /* ====================================
-   FILE FINDER
+   IMAGE FILE FINDER
 ==================================== */
 
 function findImage(name, callback) {
@@ -1669,13 +1668,8 @@ const reduceMotion =
 /* ====================================
    28 STRAIGHT GRADIENT LINES
 
-   ONLY CHANGE:
-   Lines are slightly thicker.
+   THICKENED VERSION RETAINED:
 
-   Before:
-   [28, 22, 30, 24, 32, 21, 29]
-
-   Now:
    [34, 27, 36, 29, 38, 26, 35]
 ==================================== */
 
@@ -1686,10 +1680,13 @@ function createPaintAnimation() {
   const rows = 28;
   const spacing = 600 / rows;
 
+  const thicknessPattern = [
+    34, 27, 36, 29, 38, 26, 35
+  ];
+
   for (let i = 0; i < rows; i++) {
 
     const centerY = spacing * (i + .5);
-
     const leftToRight = i % 2 === 0;
 
     const startX = leftToRight ? -40 : 640;
@@ -1713,10 +1710,7 @@ function createPaintAnimation() {
     ].join(" ");
 
     const line =
-      document.createElementNS(
-        svgNS,
-        "polyline"
-      );
+      document.createElementNS(svgNS, "polyline");
 
     line.setAttribute("points", points);
     line.setAttribute("fill", "none");
@@ -1725,17 +1719,6 @@ function createPaintAnimation() {
       "stroke",
       "url(#straightPaintGradient)"
     );
-
-    /*
-      UPDATED THICKNESS VALUES
-
-      Slightly larger than before.
-      Thin/thick variations preserved.
-    */
-
-    const thicknessPattern = [
-      34, 27, 36, 29, 38, 26, 35
-    ];
 
     const thickness =
       thicknessPattern[i % thicknessPattern.length];
@@ -1812,10 +1795,12 @@ async function createVectorOutline(url) {
     const h = parseFloat(svg.getAttribute("height"));
 
     if (w > 0 && h > 0) {
+
       svg.setAttribute(
         "viewBox",
         `0 0 ${w} ${h}`
       );
+
     }
 
   }
@@ -1886,7 +1871,7 @@ async function createVectorOutline(url) {
 }
 
 /* ====================================
-   LOAD MAIN HERO LOGO
+   LOAD HERO LOGO
 
    main.logo
 ==================================== */
@@ -1916,10 +1901,14 @@ findImage("main.logo", async url => {
   if (isSvg && !reduceMotion) {
 
     try {
+
       await createVectorOutline(url);
+
     } catch {
+
       vectorLayer.style.display = "none";
       rasterLayer.src = url;
+
     }
 
   } else {
@@ -1973,7 +1962,9 @@ function setMenu(open) {
 }
 
 toggle.addEventListener("click", () => {
+
   setMenu(!links.classList.contains("open"));
+
 });
 
 document.querySelectorAll(".nav-links a")
