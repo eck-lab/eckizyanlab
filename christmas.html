@@ -1,1 +1,1176 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170037">
+
+<title>Christmas Tree | ECKIZYANLAB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --purple: #170037;
+  --dark: #0b001b;
+  --orange: #fc9203;
+  --muted: #c8b9e0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: white;
+  background: var(--dark);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.christmas-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 65% 45%,
+      #371459 0%,
+      #170037 48%,
+      #0b001b 100%
+    );
+  overflow: hidden;
+}
+
+.christmas-header {
+  width: min(1200px, 92%);
+  margin: auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(252,146,3,.3);
+}
+
+.christmas-header a {
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.christmas-header strong {
+  color: white;
+  font-size: 20px;
+}
+
+.christmas-header strong span {
+  color: var(--orange);
+}
+
+.christmas-layout {
+  width: min(1200px,92%);
+  min-height: 720px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.christmas-content {
+  position: relative;
+  z-index: 2;
+}
+
+.christmas-label {
+  color: var(--orange);
+  letter-spacing: 2.5px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.christmas-title {
+  font-size: clamp(43px,5.8vw,80px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+.christmas-title span {
+  color: var(--orange);
+}
+
+.christmas-description {
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.star-counter {
+  color: var(--muted);
+  margin: 25px 0;
+}
+
+.star-counter strong {
+  color: var(--orange);
+  font-size: 30px;
+  margin-right: 8px;
+}
+
+.christmas-btn {
+  padding: 16px 27px;
+  background: var(--orange);
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.christmas-btn:hover:not(:disabled) {
+  transform: translateY(-6px) scale(1.035);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.85),
+    0 0 7px rgba(255,255,255,.65),
+    0 0 16px rgba(255,255,255,.27);
+}
+
+.christmas-btn:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.status {
+  color: #ffd392;
+  font-size: 14px;
+  min-height: 22px;
+  margin-top: 20px;
+}
+
+.prototype-note {
+  color: #afa1c4;
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.tree-area {
+  height: 760px;
+  position: relative;
+}
+
+#treeCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.tree-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+}
+
+.christmas-footer {
+  border-top: 1px solid rgba(252,146,3,.3);
+  padding: 24px;
+  text-align: center;
+  color: var(--orange);
+  font-size: 13px;
+}
+
+/* WISH MODAL */
+
+.wish-modal[hidden] {
+  display: none;
+}
+
+.wish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5,0,18,.85);
+  backdrop-filter: blur(9px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.wish-dialog {
+  width: min(470px,100%);
+  padding: 30px;
+  border-radius: 18px;
+  background: #29104d;
+  border: 1px solid rgba(252,146,3,.55);
+}
+
+.wish-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 29px;
+}
+
+.wish-dialog p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.wish-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.wish-option {
+  padding: 14px 10px;
+  min-height: 65px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  background: #3b1760;
+  color: white;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wish-option.selected {
+  border-color: var(--orange);
+  background: #5e2d4a;
+}
+
+.wish-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.wish-actions button {
+  flex: 1;
+}
+
+.cancel-btn {
+  background: #3b1760;
+  border-color: #73518d;
+}
+
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  background: #321750;
+  border: 1px solid var(--orange);
+  color: white;
+  border-radius: 10px;
+  padding: 13px 20px;
+  text-align: center;
+  max-width: 90vw;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .christmas-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .christmas-content {
+    padding-top: 65px;
+    text-align: center;
+  }
+
+  .christmas-description,
+  .prototype-note {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tree-area {
+    height: 630px;
+  }
+}
+
+@media(max-width:520px) {
+  .christmas-title {
+    font-size: clamp(40px,10vw,57px);
+  }
+
+  .tree-area {
+    height: 480px;
+  }
+
+  .christmas-description {
+    font-size: 15px;
+  }
+
+  .wish-dialog {
+    padding: 20px;
+  }
+
+  .wish-option {
+    font-size: 12px;
+  }
+}
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div class="christmas-page">
+
+  <header class="christmas-header">
+    <a href="index.html">
+      <strong>ECKIZYAN<span>LAB</span></strong>
+    </a>
+
+    <a href="index.html">
+      ← Back to website
+    </a>
+  </header>
+
+  <main class="christmas-layout">
+
+    <div class="christmas-content">
+
+      <p class="christmas-label">
+        ECKIZYANLAB / CHRISTMAS EXPERIENCE
+      </p>
+
+      <h1 class="christmas-title">
+        ONE TREE.<br>
+        <span>THOUSANDS</span><br>
+        OF WISHES.
+      </h1>
+
+      <p class="christmas-description">
+        A little wish from you.
+        A brighter tree for everyone.
+        Choose your wish and hang a glowing star
+        on our Christmas tree.
+      </p>
+
+      <div class="star-counter">
+        <strong id="starCount">0</strong>
+        stars on this tree
+      </div>
+
+      <button
+        class="christmas-btn"
+        id="hangButton"
+        type="button"
+      >
+        ✦ Hang Your Star
+      </button>
+
+      <p class="status" id="status"></p>
+
+      <p class="prototype-note">
+        Prototype: stars are saved in your browser.
+        A shared worldwide tree will require
+        a database connection.
+      </p>
+
+    </div>
+
+    <div class="tree-area" id="treeArea">
+      <canvas id="treeCanvas"></canvas>
+
+      <p class="tree-hint" id="treeHint">
+        Drag to rotate · Scroll to zoom
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="christmas-footer">
+    © ECKIZYANLAB · Made brighter together ✦
+  </footer>
+
+</div>
+
+<!-- WISH SELECTION -->
+
+<div class="wish-modal" id="wishModal" hidden>
+
+  <div
+    class="wish-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishTitle"
+  >
+
+    <h2 id="wishTitle">
+      Choose your wish ✨
+    </h2>
+
+    <p>
+      Choose a wish, then click the tree
+      where you'd like to hang your star.
+    </p>
+
+    <div class="wish-options">
+
+      <button class="wish-option selected"
+        data-wish="Peace for everyone">
+        🕊 Peace for everyone
+      </button>
+
+      <button class="wish-option"
+        data-wish="Love and kindness">
+        💜 Love and kindness
+      </button>
+
+      <button class="wish-option"
+        data-wish="Dreams coming true">
+        🌟 Dreams coming true
+      </button>
+
+      <button class="wish-option"
+        data-wish="Health and happiness">
+        ✨ Health and happiness
+      </button>
+
+      <button class="wish-option"
+        data-wish="New beginnings">
+        🎁 New beginnings
+      </button>
+
+      <button class="wish-option"
+        data-wish="A brighter world">
+        🌍 A brighter world
+      </button>
+
+    </div>
+
+    <div class="wish-actions">
+
+      <button
+        class="christmas-btn cancel-btn"
+        id="cancelWish"
+        type="button"
+      >
+        Cancel
+      </button>
+
+      <button
+        class="christmas-btn"
+        id="chooseSpot"
+        type="button"
+      >
+        Choose a Spot
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+
+import * as THREE from "three";
+
+import {
+  OrbitControls
+} from "three/addons/controls/OrbitControls.js";
+
+/* ====================================
+   SCENE
+==================================== */
+
+const canvas =
+  document.getElementById("treeCanvas");
+
+const area =
+  document.getElementById("treeArea");
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  38, 1, 0.1, 100
+);
+
+camera.position.set(0, 4, 15);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true
+});
+
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.outputColorSpace =
+  THREE.SRGBColorSpace;
+
+const controls =
+  new OrbitControls(camera, canvas);
+
+controls.target.set(0, 3.8, 0);
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.minDistance = 9;
+controls.maxDistance = 22;
+controls.minPolarAngle = 0.5;
+controls.maxPolarAngle = Math.PI - 0.5;
+
+/* LIGHTING */
+
+scene.add(
+  new THREE.HemisphereLight(
+    0xeaffde,
+    0x25122d,
+    2.2
+  )
+);
+
+const mainLight =
+  new THREE.DirectionalLight(0xffedc6, 3.5);
+
+mainLight.position.set(5, 9, 6);
+scene.add(mainLight);
+
+const fillLight =
+  new THREE.DirectionalLight(0x976aff, 2);
+
+fillLight.position.set(-5, 5, -4);
+scene.add(fillLight);
+
+/* ====================================
+   TALL AND FULL TREE
+==================================== */
+
+const tree = new THREE.Group();
+scene.add(tree);
+
+const TREE_HEIGHT = 7.4;
+const BASE_RADIUS = 2.6;
+
+function getRadius(y) {
+  return BASE_RADIUS * Math.pow(
+    Math.max(0, (TREE_HEIGHT - y) / TREE_HEIGHT),
+    0.93
+  );
+}
+
+/* INNER TREE BODY */
+
+const core = new THREE.Mesh(
+  new THREE.ConeGeometry(
+    BASE_RADIUS * 0.9,
+    TREE_HEIGHT,
+    56
+  ),
+  new THREE.MeshStandardMaterial({
+    color: 0x135126,
+    roughness: 1
+  })
+);
+
+core.position.y = TREE_HEIGHT / 2;
+tree.add(core);
+
+/* GREEN BRANCH MATERIALS */
+
+const greenColors = [
+  0x287b32,
+  0x278132,
+  0x338d3d,
+  0x246d2b,
+  0x398d3b,
+  0x21682a
+];
+
+const greenMaterials = greenColors.map(
+  color => new THREE.MeshStandardMaterial({
+    color,
+    roughness: 1,
+    side: THREE.DoubleSide
+  })
+);
+
+/* ROUNDED DROOPING FOLIAGE */
+
+function leafGeometry(width, length) {
+
+  const shape = new THREE.Shape();
+
+  shape.moveTo(
+    -width * .43,
+    length * .11
+  );
+
+  shape.bezierCurveTo(
+    -width * .8,
+    -length * .18,
+    -width * .63,
+    -length * .75,
+    0,
+    -length
+  );
+
+  shape.bezierCurveTo(
+    width * .63,
+    -length * .75,
+    width * .8,
+    -length * .18,
+    width * .43,
+    length * .11
+  );
+
+  shape.quadraticCurveTo(
+    0,
+    length * .24,
+    -width * .43,
+    length * .11
+  );
+
+  return new THREE.ExtrudeGeometry(
+    shape,
+    {
+      depth: .065,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      bevelSize: .035,
+      bevelThickness: .025,
+      curveSegments: 7
+    }
+  );
+}
+
+const branches = [];
+
+/* 17 LAYERS OF BRANCHES */
+
+for (let level = 0; level < 17; level++) {
+
+  const y = .66 + level * .39;
+  const radius = getRadius(y);
+
+  const branchCount =
+    Math.round(31 - level * .95);
+
+  const width =
+    .49 * (.6 + .4 * radius / BASE_RADIUS);
+
+  const length =
+    .74 * (.65 + .35 * radius / BASE_RADIUS);
+
+  const geometry =
+    leafGeometry(width, length);
+
+  for (let i = 0; i < branchCount; i++) {
+
+    const angle =
+      2 * Math.PI *
+      (i + (level % 2) * .5) /
+      branchCount;
+
+    const material =
+      greenMaterials[
+        (i + level) % greenMaterials.length
+      ];
+
+    const branch =
+      new THREE.Mesh(geometry, material);
+
+    branch.position.set(
+      Math.sin(angle) * radius * .88,
+      y,
+      Math.cos(angle) * radius * .88
+    );
+
+    branch.rotation.order = "YXZ";
+    branch.rotation.y = angle;
+    branch.rotation.x = .54;
+
+    branch.scale.setScalar(
+      .88 + Math.random() * .26
+    );
+
+    tree.add(branch);
+    branches.push(branch);
+  }
+}
+
+/* ====================================
+   STAR SHAPE
+==================================== */
+
+function createStarGeometry(size) {
+
+  const shape = new THREE.Shape();
+
+  for (let i = 0; i < 10; i++) {
+
+    const angle =
+      Math.PI / 2 + i * Math.PI / 5;
+
+    const radius =
+      i % 2 === 0 ? size : size * .47;
+
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    if (i === 0) {
+      shape.moveTo(x, y);
+    } else {
+      shape.lineTo(x, y);
+    }
+  }
+
+  shape.closePath();
+
+  return new THREE.ExtrudeGeometry(
+    shape,
+    {
+      depth: .095,
+      bevelEnabled: true,
+      bevelSize: .02,
+      bevelThickness: .022,
+      bevelSegments: 2
+    }
+  );
+}
+
+function createStar(size, color) {
+
+  const material =
+    new THREE.MeshStandardMaterial({
+      color,
+      metalness: .48,
+      roughness: .27,
+      emissive: color,
+      emissiveIntensity: .22
+    });
+
+  const star = new THREE.Mesh(
+    createStarGeometry(size),
+    material
+  );
+
+  return star;
+}
+
+/* GOLDEN TOP STAR */
+
+const topStar =
+  createStar(.38, 0xffca41);
+
+topStar.position.set(0, 7.58, 0);
+
+tree.add(topStar);
+
+/* ====================================
+   PURPLE AND ORANGE WISH STARS
+==================================== */
+
+const PURPLE_STAR = 0xac63ff;
+const ORANGE_STAR = 0xfc9203;
+
+const STORAGE_KEY =
+  "eckizyanlab-christmas-stars-v2";
+
+const MY_STAR_KEY =
+  "eckizyanlab-christmas-my-star-v2";
+
+const starCount =
+  document.getElementById("starCount");
+
+const hangButton =
+  document.getElementById("hangButton");
+
+const status =
+  document.getElementById("status");
+
+const treeHint =
+  document.getElementById("treeHint");
+
+const toast =
+  document.getElementById("toast");
+
+const stars = [];
+const animations = [];
+
+let savedStars = [];
+
+try {
+
+  savedStars = JSON.parse(
+    localStorage.getItem(STORAGE_KEY) || "[]"
+  );
+
+  if (!Array.isArray(savedStars)) {
+    savedStars = [];
+  }
+
+} catch {
+  savedStars = [];
+}
+
+/* CREATE VISITOR STAR */
+
+function addVisitorStar(data, animated = false) {
+
+  const color =
+    data.color === "purple"
+      ? PURPLE_STAR
+      : ORANGE_STAR;
+
+  const star = createStar(.18, color);
+
+  const y = Math.max(
+    .7,
+    Math.min(6.65, Number(data.y) || 2)
+  );
+
+  const angle = Number(data.angle) || 0;
+
+  const radius = getRadius(y) + .2;
+
+  const target = new THREE.Vector3(
+    Math.sin(angle) * radius,
+    y,
+    Math.cos(angle) * radius
+  );
+
+  star.position.copy(target);
+  star.rotation.y = angle;
+  star.userData.wish = data.wish;
+
+  tree.add(star);
+  stars.push(star);
+
+  if (animated) {
+
+    const start = new THREE.Vector3(
+      target.x * .55,
+      7.95,
+      target.z * .55
+    );
+
+    star.position.copy(start);
+    star.scale.setScalar(.01);
+
+    animations.push({
+      star,
+      start,
+      target,
+      startTime: performance.now()
+    });
+  }
+
+  starCount.textContent = stars.length;
+}
+
+/* RESTORE SAVED STARS */
+
+savedStars.forEach(data => {
+  addVisitorStar(data);
+});
+
+let hasPlacedStar = false;
+
+try {
+  hasPlacedStar =
+    localStorage.getItem(MY_STAR_KEY) === "yes";
+} catch {}
+
+if (hasPlacedStar) {
+  hangButton.disabled = true;
+  hangButton.textContent =
+    "✦ Your Star Is On The Tree";
+}
+
+/* ====================================
+   WISH SELECTION
+==================================== */
+
+const modal =
+  document.getElementById("wishModal");
+
+const wishOptions = [
+  ...document.querySelectorAll(".wish-option")
+];
+
+let selectedWish = "Peace for everyone";
+let placementMode = false;
+
+hangButton.addEventListener("click", () => {
+  if (!hasPlacedStar) {
+    modal.hidden = false;
+  }
+});
+
+document.getElementById("cancelWish")
+  .addEventListener("click", () => {
+    modal.hidden = true;
+  });
+
+wishOptions.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    selectedWish = button.dataset.wish;
+
+    wishOptions.forEach(option => {
+      option.classList.toggle(
+        "selected",
+        option === button
+      );
+    });
+
+  });
+});
+
+/* SELECT TREE POSITION */
+
+document.getElementById("chooseSpot")
+  .addEventListener("click", () => {
+
+    modal.hidden = true;
+    placementMode = true;
+
+    status.textContent =
+      "Choose a spot on the tree.";
+
+    treeHint.textContent =
+      "✨ Click the tree to hang your star";
+
+    canvas.style.cursor = "crosshair";
+  });
+
+/* ====================================
+   MOUSE / TOUCH INTERACTION
+==================================== */
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+let pointerStart = null;
+
+canvas.addEventListener("pointerdown", event => {
+
+  pointerStart = {
+    x: event.clientX,
+    y: event.clientY
+  };
+
+});
+
+canvas.addEventListener("pointerup", event => {
+
+  if (!pointerStart) return;
+
+  const moved = Math.hypot(
+    event.clientX - pointerStart.x,
+    event.clientY - pointerStart.y
+  );
+
+  if (moved > 8) return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  pointer.x =
+    ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+  pointer.y =
+    -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+  raycaster.setFromCamera(pointer, camera);
+
+  /* HANG NEW STAR */
+
+  if (placementMode) {
+
+    const intersections =
+      raycaster.intersectObjects(
+        [core, ...branches],
+        false
+      );
+
+    if (!intersections.length) {
+      status.textContent =
+        "Click on the green part of the tree.";
+      return;
+    }
+
+    const hit = intersections[0].point;
+
+    const y = Math.max(
+      .7,
+      Math.min(6.65, hit.y)
+    );
+
+    const angle = Math.atan2(hit.x, hit.z);
+
+    const data = {
+      y,
+      angle,
+      wish: selectedWish,
+      color:
+        Math.random() < .5
+          ? "purple"
+          : "orange"
+    };
+
+    addVisitorStar(data, true);
+
+    savedStars.push(data);
+
+    try {
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(savedStars)
+      );
+
+      localStorage.setItem(
+        MY_STAR_KEY,
+        "yes"
+      );
+
+    } catch {}
+
+    hasPlacedStar = true;
+    placementMode = false;
+
+    hangButton.disabled = true;
+    hangButton.textContent =
+      "✦ Your Star Is On The Tree";
+
+    canvas.style.cursor = "grab";
+
+    status.textContent =
+      "Your wish is now part of our tree! ✨";
+
+    treeHint.textContent =
+      "Drag to rotate · Click a star to read its wish";
+
+    return;
+  }
+
+  /* READ EXISTING WISH */
+
+  const starHits =
+    raycaster.intersectObjects(stars, false);
+
+  if (starHits.length) {
+
+    showToast(
+      "✦ " + starHits[0].object.userData.wish
+    );
+
+  }
+});
+
+/* WISH POPUP */
+
+let toastTimeout;
+
+function showToast(text) {
+
+  toast.textContent = text;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3500);
+}
+
+/* ====================================
+   RESIZE
+==================================== */
+
+function resizeScene() {
+
+  const width = area.clientWidth;
+  const height = area.clientHeight;
+
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width, height, false);
+}
+
+window.addEventListener("resize", resizeScene);
+
+resizeScene();
+
+/* ====================================
+   RENDER AND STAR ANIMATION
+==================================== */
+
+function animate(now) {
+
+  requestAnimationFrame(animate);
+
+  for (let i = animations.length - 1; i >= 0; i--) {
+
+    const item = animations[i];
+
+    const t = Math.min(
+      1,
+      (now - item.startTime) / 1250
+    );
+
+    const eased =
+      1 - Math.pow(1 - t, 3);
+
+    item.star.position.lerpVectors(
+      item.start,
+      item.target,
+      eased
+    );
+
+    item.star.scale.setScalar(
+      .01 + .99 * eased
+    );
+
+    if (t >= 1) {
+      animations.splice(i, 1);
+    }
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>
+
