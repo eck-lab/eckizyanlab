@@ -20,8 +20,8 @@
 
 body {
   margin: 0;
-  background: var(--dark);
   color: white;
+  background: var(--dark);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -37,12 +37,12 @@ body {
 }
 
 .christmas-header {
-  width: min(1200px, 92%);
+  width: min(1200px,92%);
   margin: auto;
   min-height: 80px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
   border-bottom: 1px solid rgba(252,146,3,.3);
 }
@@ -145,6 +145,7 @@ body {
   font-size: 14px;
   min-height: 22px;
   margin-top: 20px;
+  line-height: 1.6;
 }
 
 .prototype-note {
@@ -155,15 +156,15 @@ body {
 }
 
 .tree-area {
-  height: 800px;
   position: relative;
+  height: 800px;
   min-width: 0;
 }
 
 #treeCanvas {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
   touch-action: none;
   cursor: grab;
 }
@@ -175,9 +176,9 @@ body {
   transform: translateX(-50%);
   color: var(--muted);
   font-size: 12px;
+  text-align: center;
   white-space: nowrap;
   pointer-events: none;
-  text-align: center;
 }
 
 .christmas-footer {
@@ -188,7 +189,7 @@ body {
   font-size: 13px;
 }
 
-/* WISH SELECTION */
+/* WISH MODAL */
 
 .wish-modal[hidden] {
   display: none;
@@ -198,12 +199,12 @@ body {
   position: fixed;
   inset: 0;
   z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
   background: rgba(5,0,18,.86);
   backdrop-filter: blur(9px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
 }
 
 .wish-dialog {
@@ -279,7 +280,6 @@ body {
 .wish-star svg {
   width: 38px;
   height: 38px;
-  overflow: visible;
 }
 
 .wish-star path {
@@ -288,32 +288,21 @@ body {
   stroke-linejoin: round;
 }
 
-.wish-option:hover .wish-star {
-  transform: scale(1.08);
-}
-
-/* SIX BRAND COLORS */
-
 .wish-option[data-color="orange-deep"] .wish-star {
   color: #c65b09;
 }
-
 .wish-option[data-color="orange-brand"] .wish-star {
   color: #fc9203;
 }
-
 .wish-option[data-color="orange-light"] .wish-star {
   color: #ffc16a;
 }
-
 .wish-option[data-color="purple-deep"] .wish-star {
   color: #6512a3;
 }
-
 .wish-option[data-color="purple-brand"] .wish-star {
   color: #8e40db;
 }
-
 .wish-option[data-color="purple-light"] .wish-star {
   color: #bf8dff;
 }
@@ -338,13 +327,13 @@ body {
   left: 50%;
   transform: translateX(-50%);
   z-index: 3000;
+  padding: 13px 20px;
+  max-width: 90vw;
+  border-radius: 10px;
   background: #321750;
   border: 1px solid var(--orange);
   color: white;
-  border-radius: 10px;
-  padding: 13px 20px;
   text-align: center;
-  max-width: 90vw;
   display: none;
 }
 
@@ -357,18 +346,15 @@ body {
     grid-template-columns: 1fr;
     gap: 0;
   }
-
   .christmas-content {
     padding-top: 60px;
     text-align: center;
   }
-
   .christmas-description,
   .prototype-note {
     margin-left: auto;
     margin-right: auto;
   }
-
   .tree-area {
     height: 660px;
   }
@@ -378,38 +364,35 @@ body {
   .christmas-header strong {
     font-size: 16px;
   }
-
   .christmas-title {
     font-size: clamp(40px,10vw,57px);
   }
-
   .tree-area {
     height: 510px;
   }
-
   .christmas-description {
     font-size: 15px;
   }
-
   .wish-dialog {
     padding: 19px;
   }
-
   .wish-option {
     font-size: 12px;
     padding: 9px;
     gap: 8px;
   }
-
   .wish-star {
     flex-basis: 34px;
     width: 34px;
     height: 34px;
   }
-
   .wish-star svg {
     width: 32px;
     height: 32px;
+  }
+  .tree-hint {
+    white-space: normal;
+    width: 90%;
   }
 }
 </style>
@@ -429,15 +412,10 @@ body {
 <div class="christmas-page">
 
   <header class="christmas-header">
-
     <a href="index.html">
       <strong>ECKIZYAN<span>LAB</span></strong>
     </a>
-
-    <a href="index.html">
-      ← Back to website
-    </a>
-
+    <a href="index.html">← Back to website</a>
   </header>
 
   <main class="christmas-layout">
@@ -470,8 +448,9 @@ body {
         class="christmas-btn"
         id="hangButton"
         type="button"
+        disabled
       >
-        Hang Your Star
+        Connecting...
       </button>
 
       <p
@@ -481,9 +460,8 @@ body {
       ></p>
 
       <p class="prototype-note">
-        Prototype: stars are saved in your browser.
-        The shared worldwide tree will be enabled
-        after connecting a database.
+        One tree. Shared wishes from around the world.
+        One star per visitor account.
       </p>
 
     </div>
@@ -509,8 +487,6 @@ body {
 
 </div>
 
-<!-- WISH WINDOW -->
-
 <div class="wish-modal" id="wishModal" hidden>
 
   <div
@@ -520,9 +496,7 @@ body {
     aria-labelledby="wishTitle"
   >
 
-    <h2 id="wishTitle">
-      Choose your wish
-    </h2>
+    <h2 id="wishTitle">Choose your wish</h2>
 
     <p>
       Each wish has its own ECKIZYANLAB
@@ -623,39 +597,22 @@ body {
   </div>
 </div>
 
-<div
-  class="toast"
-  id="toast"
-  role="status"
-></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* INSERT MATCHING BRAND STARS IN ALL SIX OPTIONS */
-
 document.querySelectorAll(".wish-star")
   .forEach(element => {
-
     element.setAttribute("aria-hidden", "true");
-
     element.innerHTML = `
       <svg viewBox="0 0 50 50"
-           xmlns="http://www.w3.org/2000/svg">
-        <path
-          fill="currentColor"
-          d="M25 3
-             L31.6 17.3
-             L47 19.2
-             L35.6 29.8
-             L38.7 45
-             L25 37.5
-             L11.3 45
-             L14.4 29.8
-             L3 19.2
-             L18.4 17.3
-             Z"/>
+        xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor"
+          d="M25 3 L31.6 17.3 L47 19.2
+          L35.6 29.8 L38.7 45 L25 37.5
+          L11.3 45 L14.4 29.8 L3 19.2
+          L18.4 17.3 Z"/>
       </svg>
     `;
-
   });
 </script>
 
@@ -667,8 +624,34 @@ import {
   OrbitControls
 } from "three/addons/controls/OrbitControls.js";
 
+import {
+  createClient
+} from "https://esm.sh/@supabase/supabase-js@2";
+
 /* =========================================
-   THREE.JS SCENE
+   SUPABASE CONNECTION
+========================================= */
+
+const SUPABASE_URL =
+  "https://emjjsothcplvhxbbirpl.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_ObqKtg9ssxmbhbctIkOpOw_WYtjhYJ1";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false
+    }
+  }
+);
+
+/* =========================================
+   SCENE
 ========================================= */
 
 const canvas =
@@ -703,23 +686,18 @@ renderer.toneMapping =
 
 renderer.toneMappingExposure = 1.38;
 
-/* CAMERA CONTROLS */
-
 const controls =
   new OrbitControls(camera, canvas);
 
 controls.target.set(0, 3.9, 0);
-
 controls.enableDamping = true;
 controls.enablePan = false;
-
 controls.minDistance = 9;
 controls.maxDistance = 22;
-
 controls.minPolarAngle = .55;
 controls.maxPolarAngle = 2.25;
 
-/* LIGHTS */
+/* LIGHTING */
 
 scene.add(
   new THREE.HemisphereLight(
@@ -752,7 +730,6 @@ const TREE_HEIGHT = 7.65;
 const BASE_RADIUS = 2.65;
 
 function getRadius(y) {
-
   return BASE_RADIUS * Math.pow(
     Math.max(
       0,
@@ -760,30 +737,26 @@ function getRadius(y) {
     ),
     .92
   );
-
 }
 
-/* DARK INNER BODY */
+/* INNER BODY */
 
 const core = new THREE.Mesh(
-
   new THREE.ConeGeometry(
     BASE_RADIUS * .66,
     TREE_HEIGHT,
     40
   ),
-
   new THREE.MeshStandardMaterial({
     color: 0x102f20,
     roughness: 1
   })
-
 );
 
 core.position.y = TREE_HEIGHT / 2;
 tree.add(core);
 
-/* NATURAL GREEN COLORS */
+/* FOLIAGE MATERIALS */
 
 const greenColors = [
   0x123c25,
@@ -801,8 +774,6 @@ const greenMaterials = greenColors.map(
   })
 );
 
-/* NEEDLE GEOMETRY */
-
 const needleGeometry =
   new THREE.ConeGeometry(.072, .37, 5);
 
@@ -812,80 +783,58 @@ const MAX_NEEDLES = 18000;
 
 const needleMeshes = greenMaterials.map(
   material => {
-
     const mesh = new THREE.InstancedMesh(
       needleGeometry,
       material,
       MAX_NEEDLES
     );
-
     mesh.count = 0;
-
     mesh.instanceMatrix.setUsage(
       THREE.StaticDrawUsage
     );
-
     mesh.frustumCulled = false;
-
     tree.add(mesh);
-
     return mesh;
-
   }
 );
 
-const counters =
-  needleMeshes.map(() => 0);
-
+const counters = needleMeshes.map(() => 0);
 const dummy = new THREE.Object3D();
-
 const up = new THREE.Vector3(0, 1, 0);
 
-function addNeedle(
-  point,
-  direction,
-  scale,
-  shade
-) {
+function addNeedle(point, direction, scale, shade) {
+  const index =
+    ((shade % needleMeshes.length) +
+      needleMeshes.length) %
+    needleMeshes.length;
 
-  const index = shade % needleMeshes.length;
-
-  if (counters[index] >= MAX_NEEDLES) {
-    return;
-  }
+  if (counters[index] >= MAX_NEEDLES) return;
 
   dummy.position.copy(point);
-
   dummy.quaternion.setFromUnitVectors(
     up,
     direction.clone().normalize()
   );
-
-  dummy.scale.set(scale, scale, scale);
-
+  dummy.scale.setScalar(scale);
   dummy.updateMatrix();
 
   needleMeshes[index].setMatrixAt(
     counters[index]++,
     dummy.matrix
   );
-
 }
 
-/* CONSISTENT RANDOM VALUES */
+/* REPEATABLE FOLIAGE */
 
 let seed = 32917;
 
 function rnd() {
-
   seed =
     (1664525 * seed + 1013904223) >>> 0;
-
   return seed / 4294967296;
-
 }
 
-/* BRANCHES */
+/* BRANCH SUPPORTS */
 
 const limbMaterial =
   new THREE.MeshStandardMaterial({
@@ -893,27 +842,18 @@ const limbMaterial =
     roughness: 1
   });
 
-const raycastBranches = [];
-
 function createBough(start, end, radius) {
-
   const direction =
-    new THREE.Vector3().subVectors(
-      end,
-      start
-    );
+    new THREE.Vector3().subVectors(end, start);
 
   const mesh = new THREE.Mesh(
-
     new THREE.CylinderGeometry(
       radius * .22,
       radius,
       direction.length(),
       5
     ),
-
     limbMaterial
-
   );
 
   mesh.position.copy(start)
@@ -926,16 +866,12 @@ function createBough(start, end, radius) {
   );
 
   tree.add(mesh);
-  raycastBranches.push(mesh);
-
 }
 
-/* GENERATE FULL BRANCH LAYERS */
+/* 19 LAYERS OF GREEN BRANCHES */
 
 for (let level = 0; level < 19; level++) {
-
   const baseY = .42 + level * .375;
-
   const radius = getRadius(baseY);
 
   const count = Math.max(
@@ -944,82 +880,56 @@ for (let level = 0; level < 19; level++) {
   );
 
   for (let j = 0; j < count; j++) {
-
     const angle =
       2 * Math.PI *
       (j + (level % 2) * .5) / count +
       (rnd() - .5) * .14;
 
     const radial = new THREE.Vector3(
-      Math.sin(angle),
-      0,
-      Math.cos(angle)
+      Math.sin(angle), 0, Math.cos(angle)
     );
 
     const side = new THREE.Vector3(
-      Math.cos(angle),
-      0,
-      -Math.sin(angle)
+      Math.cos(angle), 0, -Math.sin(angle)
     );
 
     const start = radial.clone()
       .multiplyScalar(.11)
-      .add(
-        new THREE.Vector3(
-          0,
-          baseY + .22,
-          0
-        )
-      );
+      .add(new THREE.Vector3(
+        0, baseY + .22, 0
+      ));
 
     const end = radial.clone()
       .multiplyScalar(
         radius * (.94 + rnd() * .13)
       )
-      .add(
-        new THREE.Vector3(
-          0,
-          baseY - .21 - rnd() * .11,
-          0
-        )
-      );
+      .add(new THREE.Vector3(
+        0,
+        baseY - .21 - rnd() * .11,
+        0
+      ));
 
     createBough(start, end, .047);
 
     const twigs = 12;
 
     for (let t = 1; t <= twigs; t++) {
-
       const f = t / (twigs + 1);
-
-      const anchor =
-        start.clone().lerp(end, f);
+      const anchor = start.clone().lerp(end, f);
 
       const span =
         (.32 + .25 * (1 - f)) *
         (.52 + .48 * radius / BASE_RADIUS);
 
       for (let k = -3; k <= 3; k++) {
-
-        const outward =
-          radial.clone().multiplyScalar(
-            .33 + f * .2
-          );
-
-        const lateral =
-          side.clone().multiplyScalar(
-            k * .21
-          );
-
-        const aim = outward
-          .add(lateral)
-          .add(
-            new THREE.Vector3(
-              0,
-              -.20 - Math.abs(k) * .035,
-              0
-            )
-          )
+        const aim = radial.clone()
+          .multiplyScalar(.33 + f * .2)
+          .addScaledVector(side, k * .21)
+          .add(new THREE.Vector3(
+            0,
+            -.20 - Math.abs(k) * .035,
+            0
+          ))
           .normalize();
 
         const scale =
@@ -1027,53 +937,58 @@ for (let level = 0; level < 19; level++) {
           (.8 + rnd() * .33);
 
         const origin = anchor.clone()
-          .addScaledVector(
-            side,
-            k * .023
-          );
+          .addScaledVector(side, k * .023);
 
         addNeedle(
           origin,
           aim,
           scale,
-          (
-            level + j + t + k +
-            greenMaterials.length
-          ) % greenMaterials.length
+          level + j + t + k
         );
-
       }
-
     }
-
   }
-
 }
 
 needleMeshes.forEach((mesh, i) => {
-
   mesh.count = counters[i];
-
   mesh.instanceMatrix.needsUpdate = true;
-
 });
 
+/* INVISIBLE CLICK SURFACE
+   Keeps placement reliable even when
+   thin needles are difficult to click. */
+
+const placementSurface = new THREE.Mesh(
+  new THREE.ConeGeometry(
+    BASE_RADIUS * 1.035,
+    TREE_HEIGHT,
+    72
+  ),
+  new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  })
+);
+
+placementSurface.position.y = TREE_HEIGHT / 2;
+tree.add(placementSurface);
+
 /* =========================================
-   ORANGE AND PURPLE TREE LIGHTS
+   TREE FAIRY LIGHTS
 ========================================= */
 
 const lightsGroup = new THREE.Group();
-
 tree.add(lightsGroup);
 
 const spiralPoints = [];
-
 const turns = 7.1;
 
 for (let i = 0; i <= 600; i++) {
-
   const t = i / 600;
-
   const y = .43 + t * 6.88;
 
   const angle =
@@ -1089,42 +1004,26 @@ for (let i = 0; i <= 600; i++) {
       Math.cos(angle) * radius
     )
   );
-
 }
 
-/* THIN LIGHT WIRE */
-
 const wireCurve =
-  new THREE.CatmullRomCurve3(
-    spiralPoints
-  );
+  new THREE.CatmullRomCurve3(spiralPoints);
 
 const wire = new THREE.Mesh(
-
   new THREE.TubeGeometry(
-    wireCurve,
-    650,
-    .008,
-    4,
-    false
+    wireCurve, 650, .008, 4, false
   ),
-
   new THREE.MeshStandardMaterial({
     color: 0x73562d,
     metalness: .35,
     roughness: .7
   })
-
 );
 
 lightsGroup.add(wire);
 
-/* GLOW TEXTURE */
-
 function createGlowTexture() {
-
   const c = document.createElement("canvas");
-
   c.width = 64;
   c.height = 64;
 
@@ -1136,31 +1035,22 @@ function createGlowTexture() {
   );
 
   gradient.addColorStop(
-    0,
-    "rgba(255,255,255,1)"
+    0, "rgba(255,255,255,1)"
   );
-
   gradient.addColorStop(
-    .14,
-    "rgba(255,255,255,.88)"
+    .14, "rgba(255,255,255,.88)"
   );
-
   gradient.addColorStop(
-    .3,
-    "rgba(255,255,255,.36)"
+    .3, "rgba(255,255,255,.36)"
   );
-
   gradient.addColorStop(
-    1,
-    "rgba(255,255,255,0)"
+    1, "rgba(255,255,255,0)"
   );
 
   ctx.fillStyle = gradient;
-
   ctx.fillRect(0, 0, 64, 64);
 
   return new THREE.CanvasTexture(c);
-
 }
 
 const glowTexture = createGlowTexture();
@@ -1192,15 +1082,10 @@ const glowMaterials = bulbColors.map(
   })
 );
 
-/* LIGHT BULBS */
-
 for (let i = 2; i < 220; i++) {
-
   const f = i / 220;
-
   const point =
     spiralPoints[Math.round(f * 600)];
-
   const index = i % 4;
 
   const bulb = new THREE.Mesh(
@@ -1209,30 +1094,25 @@ for (let i = 2; i < 220; i++) {
   );
 
   bulb.position.copy(point);
-
   lightsGroup.add(bulb);
 
-  const glow =
-    new THREE.Sprite(glowMaterials[index]);
+  const glow = new THREE.Sprite(
+    glowMaterials[index]
+  );
 
   glow.position.copy(point);
-
   glow.scale.set(.31, .31, 1);
-
   lightsGroup.add(glow);
-
 }
 
 /* =========================================
-   3D STAR GEOMETRY
+   STARS
 ========================================= */
 
 function starGeometry(size) {
-
   const shape = new THREE.Shape();
 
   for (let i = 0; i < 10; i++) {
-
     const angle =
       Math.PI / 2 + i * Math.PI / 5;
 
@@ -1242,12 +1122,8 @@ function starGeometry(size) {
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius;
 
-    if (i === 0) {
-      shape.moveTo(x, y);
-    } else {
-      shape.lineTo(x, y);
-    }
-
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
   }
 
   shape.closePath();
@@ -1263,75 +1139,48 @@ function starGeometry(size) {
       curveSegments: 4
     }
   );
-
 }
 
-/* SIX BRAND STAR COLORS */
-
 const STAR_COLORS = {
-
   "orange-deep": 0xc65b09,
   "orange-brand": 0xfc9203,
   "orange-light": 0xffc16a,
-
   "purple-deep": 0x6512a3,
   "purple-brand": 0x8e40db,
   "purple-light": 0xbf8dff
-
 };
 
 const WISH_COLORS = {
-
   "Peace for everyone": "orange-deep",
-
   "Love and kindness": "orange-brand",
-
   "Dreams coming true": "orange-light",
-
   "Health and happiness": "purple-deep",
-
   "New beginnings": "purple-brand",
-
   "A brighter world": "purple-light"
-
 };
 
 const starShape = starGeometry(.22);
 
 function makeWishStar(colorId) {
-
   const color =
     STAR_COLORS[colorId] ??
     STAR_COLORS["orange-brand"];
 
-  const material =
-    new THREE.MeshStandardMaterial({
-
-      color,
-
-      metalness: .55,
-
-      roughness: .21,
-
-      emissive: color,
-
-      emissiveIntensity: .28
-
-    });
-
   return new THREE.Mesh(
     starShape,
-    material
+    new THREE.MeshStandardMaterial({
+      color,
+      metalness: .55,
+      roughness: .21,
+      emissive: color,
+      emissiveIntensity: .28
+    })
   );
-
 }
 
-/* =========================================
-   GRADIENT STAR ON TOP
-========================================= */
+/* GRADIENT TOP STAR */
 
 const topGeometry = starGeometry(.47);
-
 const positions =
   topGeometry.attributes.position;
 
@@ -1344,74 +1193,44 @@ const topColor =
   new THREE.Color("#ad55ff");
 
 for (let i = 0; i < positions.count; i++) {
-
   const mix = THREE.MathUtils.clamp(
-
     (positions.getY(i) + .47) / .94,
-
-    0,
-
-    1
-
+    0, 1
   );
 
   const color = bottomColor.clone()
     .lerp(topColor, mix);
 
   gradientColors.push(
-    color.r,
-    color.g,
-    color.b
+    color.r, color.g, color.b
   );
-
 }
 
 topGeometry.setAttribute(
-
   "color",
-
   new THREE.Float32BufferAttribute(
-    gradientColors,
-    3
+    gradientColors, 3
   )
-
 );
 
 const topStar = new THREE.Mesh(
-
   topGeometry,
-
   new THREE.MeshStandardMaterial({
-
     vertexColors: true,
-
     metalness: .32,
-
     roughness: .22,
-
     emissive: 0x682457,
-
     emissiveIntensity: .25,
-
     side: THREE.DoubleSide
-
   })
-
 );
 
 topStar.position.y = 7.8;
-
 tree.add(topStar);
 
 /* =========================================
-   LOCAL STAR STORAGE
+   SHARED SUPABASE STARS
 ========================================= */
-
-const STORAGE_KEY =
-  "eckizyanlab-christmas-stars-v3";
-
-const MY_STAR_KEY =
-  "eckizyanlab-christmas-my-star-v3";
 
 const starCount =
   document.getElementById("starCount");
@@ -1428,36 +1247,41 @@ const treeHint =
 const toast =
   document.getElementById("toast");
 
-const stars = [];
+const modal =
+  document.getElementById("wishModal");
 
+const stars = [];
 const animations = [];
 
-let savedStars = [];
+const displayedStarIds = new Set();
 
-try {
+let currentUser = null;
+let hasPlacedStar = false;
+let ready = false;
+let placementMode = false;
+let saving = false;
 
-  const parsed = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || "[]"
-  );
+let selectedWish = "Peace for everyone";
+let selectedColor = "orange-deep";
 
-  if (Array.isArray(parsed)) {
-    savedStars = parsed;
-  }
+function updateButton() {
+  hangButton.disabled =
+    !ready || hasPlacedStar || saving;
 
-} catch {
-
-  savedStars = [];
-
+  hangButton.textContent = hasPlacedStar
+    ? "Your Star Is On The Tree"
+    : saving
+      ? "Saving..."
+      : ready
+        ? "Hang Your Star"
+        : "Connecting...";
 }
 
-/* CREATE A COLORED STAR */
-
 function addVisitorStar(data, animated = false) {
-
   const y = THREE.MathUtils.clamp(
     Number(data.y) || 2,
     .75,
-    7.0
+    7
   );
 
   const angle = Number(data.angle) || 0;
@@ -1470,21 +1294,15 @@ function addVisitorStar(data, animated = false) {
 
   const star = makeWishStar(colorId);
 
-  const radius =
-    getRadius(y) * 1.13 + .15;
+  const radius = getRadius(y) * 1.13 + .15;
 
   const target = new THREE.Vector3(
-
     Math.sin(angle) * radius,
-
     y,
-
     Math.cos(angle) * radius
-
   );
 
   star.position.copy(target);
-
   star.rotation.y = angle;
 
   star.userData.wish = data.wish;
@@ -1493,134 +1311,363 @@ function addVisitorStar(data, animated = false) {
   stars.push(star);
 
   if (animated) {
-
     const start = new THREE.Vector3(
-
       target.x * .45,
-
       8.5,
-
       target.z * .45
-
     );
 
     star.position.copy(start);
-
     star.scale.setScalar(.01);
 
     animations.push({
-
       star,
-
       start,
-
       target,
-
       startTime: performance.now()
-
     });
-
   }
 
   starCount.textContent = stars.length;
-
 }
 
-/* RESTORE STARS */
+function displaySharedStar(row, animated = false) {
+  if (!row?.id) return;
 
-savedStars.forEach(data => {
-  addVisitorStar(data);
-});
+  if (displayedStarIds.has(row.id)) return;
 
-let hasPlacedStar = false;
+  displayedStarIds.add(row.id);
 
-try {
+  addVisitorStar({
+    y: row.position_y,
+    angle: row.position_angle,
+    wish: row.wish,
+    color: row.color
+  }, animated);
 
-  hasPlacedStar =
-    localStorage.getItem(MY_STAR_KEY) === "yes";
+  if (
+    currentUser &&
+    row.user_id === currentUser.id
+  ) {
+    hasPlacedStar = true;
+    updateButton();
+  }
+}
 
-} catch {}
+/* AUTHENTICATION */
 
-if (hasPlacedStar) {
+async function signInVisitor() {
+  const {
+    data: sessionData,
+    error: sessionError
+  } = await supabase.auth.getSession();
 
-  hangButton.disabled = true;
+  if (sessionError) throw sessionError;
 
-  hangButton.textContent =
-    "Your Star Is On The Tree";
+  if (sessionData.session) {
+    const {
+      data: userData,
+      error: userError
+    } = await supabase.auth.getUser();
 
+    if (!userError && userData.user) {
+      currentUser = userData.user;
+      return;
+    }
+
+    await supabase.auth.signOut({
+      scope: "local"
+    });
+  }
+
+  const { data, error } =
+    await supabase.auth.signInAnonymously();
+
+  if (error) throw error;
+
+  if (!data.user) {
+    throw new Error("Anonymous sign-in failed.");
+  }
+
+  currentUser = data.user;
+}
+
+/* LOAD ALL EXISTING STARS */
+
+async function loadSharedStars() {
+  const batchSize = 500;
+
+  for (
+    let offset = 0;
+    ;
+    offset += batchSize
+  ) {
+    const { data, error } = await supabase
+      .from("christmas_stars")
+      .select(
+        "id,user_id,wish,color,position_y,position_angle,created_at"
+      )
+      .order("created_at", {
+        ascending: true
+      })
+      .order("id", {
+        ascending: true
+      })
+      .range(
+        offset,
+        offset + batchSize - 1
+      );
+
+    if (error) throw error;
+
+    for (const row of data) {
+      displaySharedStar(row);
+    }
+
+    if (data.length < batchSize) break;
+  }
+}
+
+/* CHECK OWN STAR */
+
+async function checkOwnStar() {
+  if (!currentUser) return;
+
+  const { data, error } = await supabase
+    .from("christmas_stars")
+    .select(
+      "id,user_id,wish,color,position_y,position_angle"
+    )
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  if (data) {
+    hasPlacedStar = true;
+    displaySharedStar(data);
+  }
+
+  updateButton();
+}
+
+/* REALTIME */
+
+let realtimeChannel = null;
+let hasSubscribedBefore = false;
+
+function subscribeToStars() {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+
+    realtimeChannel = supabase
+      .channel("eckizyanlab-christmas-live")
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "christmas_stars"
+        },
+        payload => {
+          displaySharedStar(payload.new, true);
+        }
+      )
+      .subscribe(async state => {
+        if (state === "SUBSCRIBED") {
+          if (!settled) {
+            settled = true;
+            hasSubscribedBefore = true;
+            resolve();
+          } else if (hasSubscribedBefore) {
+            // Reconcile any changes missed
+            // while the connection was offline.
+            try {
+              await loadSharedStars();
+              await checkOwnStar();
+            } catch (error) {
+              console.error(
+                "Realtime reconnection sync:",
+                error
+              );
+            }
+          }
+        }
+
+        if (
+          (state === "CHANNEL_ERROR" ||
+           state === "TIMED_OUT") &&
+          !settled
+        ) {
+          settled = true;
+          reject(
+            new Error(
+              "Realtime connection unavailable."
+            )
+          );
+        }
+      });
+  });
+}
+
+/* START SYSTEM */
+
+async function initializeChristmasTree() {
+  status.textContent =
+    "Connecting to our wishing tree...";
+
+  updateButton();
+
+  try {
+    await signInVisitor();
+
+    // Subscribe before loading records to
+    // avoid missing newly inserted stars.
+    await subscribeToStars();
+
+    await loadSharedStars();
+    await checkOwnStar();
+
+    ready = true;
+    updateButton();
+
+    status.textContent = hasPlacedStar
+      ? "Your wish is already part of our tree."
+      : "";
+
+  } catch (error) {
+    console.error("Christmas connection:", error);
+
+    ready = false;
+    updateButton();
+
+    hangButton.textContent =
+      "Connection unavailable";
+
+    status.textContent =
+      "Unable to connect. Refresh the page to retry.";
+  }
+}
+
+/* SAVE SELECTED STAR */
+
+async function saveSharedStar(y, angle) {
+  if (
+    !ready ||
+    !currentUser ||
+    hasPlacedStar ||
+    saving
+  ) {
+    return false;
+  }
+
+  saving = true;
+  updateButton();
+
+  status.textContent = "Saving your star...";
+
+  try {
+    const { data, error } = await supabase
+      .from("christmas_stars")
+      .insert({
+        user_id: currentUser.id,
+        wish: selectedWish,
+        color: selectedColor,
+        position_y: Number(y.toFixed(2)),
+        position_angle: Number(angle.toFixed(5))
+      })
+      .select(
+        "id,user_id,wish,color,position_y,position_angle"
+      )
+      .single();
+
+    if (error) {
+      // Duplicate insert:
+      // the database allows one star
+      // for each anonymous account.
+      if (error.code === "23505") {
+        await checkOwnStar();
+
+        status.textContent =
+          "You already have a star on this tree.";
+
+        return hasPlacedStar;
+      }
+
+      throw error;
+    }
+
+    hasPlacedStar = true;
+
+    displaySharedStar(data, true);
+
+    status.textContent =
+      "Your wish is now part of our tree!";
+
+    treeHint.textContent =
+      "Drag to rotate · Click a star to read its wish";
+
+    return true;
+
+  } catch (error) {
+    console.error("Star save failed:", error);
+
+    status.textContent =
+      "Your star could not be saved. Please try again.";
+
+    return false;
+
+  } finally {
+    saving = false;
+    updateButton();
+  }
 }
 
 /* =========================================
    WISH SELECTION
 ========================================= */
 
-const modal =
-  document.getElementById("wishModal");
-
 const wishOptions = [
   ...document.querySelectorAll(".wish-option")
 ];
 
-let selectedWish = "Peace for everyone";
-
-let selectedColor = "orange-deep";
-
-let placementMode = false;
-
 function closeModal() {
-
   modal.hidden = true;
-
   hangButton.focus();
-
 }
 
 hangButton.addEventListener("click", () => {
+  if (!ready || hasPlacedStar || saving) return;
 
-  if (!hasPlacedStar) {
+  modal.hidden = false;
 
-    modal.hidden = false;
-
-    wishOptions.find(
-      option => option.classList.contains("selected")
-    )?.focus();
-
-  }
-
+  wishOptions.find(
+    option => option.classList.contains("selected")
+  )?.focus();
 });
 
 document.getElementById("cancelWish")
   .addEventListener("click", closeModal);
 
 modal.addEventListener("click", event => {
-
-  if (event.target === modal) {
-    closeModal();
-  }
-
+  if (event.target === modal) closeModal();
 });
 
 window.addEventListener("keydown", event => {
-
   if (
     event.key === "Escape" &&
     !modal.hidden
   ) {
     closeModal();
   }
-
 });
 
 wishOptions.forEach(button => {
-
   button.addEventListener("click", () => {
-
     selectedWish = button.dataset.wish;
-
     selectedColor = button.dataset.color;
 
     wishOptions.forEach(option => {
-
       const chosen = option === button;
 
       option.classList.toggle(
@@ -1632,22 +1679,15 @@ wishOptions.forEach(button => {
         "aria-pressed",
         String(chosen)
       );
-
     });
-
   });
-
 });
-
-/* =========================================
-   CHOOSE TREE POSITION
-========================================= */
 
 document.getElementById("chooseSpot")
   .addEventListener("click", () => {
+    if (!ready || hasPlacedStar || saving) return;
 
     modal.hidden = true;
-
     placementMode = true;
 
     status.textContent =
@@ -1657,183 +1697,123 @@ document.getElementById("chooseSpot")
       "Click on the tree to hang your star";
 
     canvas.style.cursor = "crosshair";
-
   });
 
 /* =========================================
-   RAYCASTING
+   TREE INTERACTIONS
 ========================================= */
 
 const raycaster = new THREE.Raycaster();
-
 const pointer = new THREE.Vector2();
 
 let pointerStart = null;
 
 canvas.addEventListener("pointerdown", event => {
-
   pointerStart = {
-
     x: event.clientX,
-
     y: event.clientY
-
   };
-
 });
 
-canvas.addEventListener("pointerup", event => {
-
-  if (!pointerStart) return;
-
-  const distance = Math.hypot(
-
-    event.clientX - pointerStart.x,
-
-    event.clientY - pointerStart.y
-
-  );
-
+canvas.addEventListener("pointercancel", () => {
   pointerStart = null;
+});
 
-  if (distance > 9) return;
+canvas.addEventListener(
+  "pointerup",
+  async event => {
+    if (!pointerStart) return;
 
-  const rect =
-    canvas.getBoundingClientRect();
+    const distance = Math.hypot(
+      event.clientX - pointerStart.x,
+      event.clientY - pointerStart.y
+    );
 
-  pointer.set(
+    pointerStart = null;
 
-    (event.clientX - rect.left) /
-      rect.width * 2 - 1,
+    if (distance > 9) return;
 
-    -(event.clientY - rect.top) /
-      rect.height * 2 + 1
+    const rect =
+      canvas.getBoundingClientRect();
 
-  );
+    pointer.set(
+      (event.clientX - rect.left) /
+        rect.width * 2 - 1,
 
-  raycaster.setFromCamera(pointer, camera);
+      -(event.clientY - rect.top) /
+        rect.height * 2 + 1
+    );
 
-  /* HANG A NEW STAR */
+    raycaster.setFromCamera(pointer, camera);
 
-  if (placementMode) {
+    /* PLACE STAR */
 
-    const hits =
-      raycaster.intersectObjects(
+    if (placementMode) {
+      if (saving) return;
 
-        [core, ...raycastBranches],
-
+      const hits = raycaster.intersectObject(
+        placementSurface,
         false
-
       );
 
-    if (!hits.length) {
+      if (!hits.length) {
+        status.textContent =
+          "Select a green area of the tree.";
+        return;
+      }
 
-      status.textContent =
-        "Select a green area of the tree.";
+      const point = hits[0].point;
 
-      return;
-
-    }
-
-    const point = hits[0].point;
-
-    const data = {
-
-      y: THREE.MathUtils.clamp(
+      const y = THREE.MathUtils.clamp(
         point.y,
         .75,
-        7.0
-      ),
+        7
+      );
 
-      angle: Math.atan2(
+      const angle = Math.atan2(
         point.x,
         point.z
-      ),
-
-      wish: selectedWish,
-
-      color: selectedColor
-
-    };
-
-    addVisitorStar(data, true);
-
-    savedStars.push(data);
-
-    try {
-
-      localStorage.setItem(
-
-        STORAGE_KEY,
-
-        JSON.stringify(savedStars)
-
       );
 
-      localStorage.setItem(
-        MY_STAR_KEY,
-        "yes"
-      );
+      const success =
+        await saveSharedStar(y, angle);
 
-    } catch {}
+      if (success) {
+        placementMode = false;
+        canvas.style.cursor = "grab";
+      }
 
-    hasPlacedStar = true;
+      return;
+    }
 
-    placementMode = false;
+    /* READ ANOTHER STAR */
 
-    hangButton.disabled = true;
-
-    hangButton.textContent =
-      "Your Star Is On The Tree";
-
-    status.textContent =
-      "Your wish is now part of our tree!";
-
-    treeHint.textContent =
-      "Drag to rotate · Click a star to read its wish";
-
-    canvas.style.cursor = "grab";
-
-    return;
-
-  }
-
-  /* READ EXISTING WISH */
-
-  const hits =
-    raycaster.intersectObjects(
+    const hits = raycaster.intersectObjects(
       stars,
       false
     );
 
-  if (hits.length) {
-
-    showToast(
-      hits[0].object.userData.wish
-    );
-
+    if (hits.length) {
+      showToast(
+        hits[0].object.userData.wish
+      );
+    }
   }
+);
 
-});
-
-/* WISH MESSAGE POPUP */
+/* WISH POPUP */
 
 let toastTimeout;
 
 function showToast(value) {
-
   toast.textContent = value;
-
   toast.classList.add("show");
 
   clearTimeout(toastTimeout);
 
   toastTimeout = setTimeout(() => {
-
     toast.classList.remove("show");
-
   }, 3500);
-
 }
 
 /* =========================================
@@ -1841,27 +1821,18 @@ function showToast(value) {
 ========================================= */
 
 function resizeScene() {
-
   const width = Math.max(
-    area.clientWidth,
-    1
+    area.clientWidth, 1
   );
 
   const height = Math.max(
-    area.clientHeight,
-    1
+    area.clientHeight, 1
   );
 
   camera.aspect = width / height;
-
   camera.updateProjectionMatrix();
 
-  renderer.setSize(
-    width,
-    height,
-    false
-  );
-
+  renderer.setSize(width, height, false);
 }
 
 window.addEventListener(
@@ -1872,11 +1843,10 @@ window.addEventListener(
 resizeScene();
 
 /* =========================================
-   ANIMATION LOOP
+   RENDER LOOP
 ========================================= */
 
 function animate(now) {
-
   requestAnimationFrame(animate);
 
   for (
@@ -1884,28 +1854,20 @@ function animate(now) {
     i >= 0;
     i--
   ) {
-
     const item = animations[i];
 
     const t = Math.min(
-
       1,
-
       (now - item.startTime) / 1300
-
     );
 
     const eased =
       1 - Math.pow(1 - t, 3);
 
     item.star.position.lerpVectors(
-
       item.start,
-
       item.target,
-
       eased
-
     );
 
     item.star.scale.setScalar(
@@ -1913,20 +1875,19 @@ function animate(now) {
     );
 
     if (t >= 1) {
-
       animations.splice(i, 1);
-
     }
-
   }
 
   controls.update();
-
   renderer.render(scene, camera);
-
 }
 
 requestAnimationFrame(animate);
+
+/* CONNECT TO SUPABASE */
+
+initializeChristmasTree();
 
 </script>
 
