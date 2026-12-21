@@ -1,1 +1,1155 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover Editor | ECKIZYANLAB</title>
+
+<style>
+:root {
+  --bg: #100021;
+  --purple: #170037;
+  --panel: #260d48;
+  --orange: #fc9203;
+  --muted: #c8b9e0;
+  --line: rgba(255,255,255,.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      #38145d,
+      var(--bg) 60%
+    );
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  padding: 25px max(20px,4vw);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -.8px;
+}
+
+.brand span {
+  color: var(--orange);
+}
+
+.back-link {
+  color: white;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 11px 17px;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+.back-link:hover {
+  border-color: white;
+  box-shadow: 0 0 15px rgba(255,255,255,.25);
+}
+
+main {
+  width: min(1250px,94%);
+  margin: 0 auto;
+  padding: 55px 0 90px;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(36px,6vw,68px);
+  margin: 12px 0 15px;
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: var(--orange);
+}
+
+.intro {
+  max-width: 750px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 36px;
+}
+
+.editor-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0,1.4fr) minmax(280px,.8fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.preview-panel,
+.settings-panel {
+  border: 1px solid var(--line);
+  background: rgba(38,13,72,.7);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.panel-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+
+.preview-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 450px;
+  padding: 24px;
+  border-radius: 14px;
+  background:
+    linear-gradient(45deg,#140628,#20103b);
+  overflow: hidden;
+}
+
+/* PORTFOLIO CARD PREVIEW */
+
+.cover-preview {
+  position: relative;
+  width: 100%;
+  max-width: 570px;
+  aspect-ratio: 1.7;
+  background: #130823;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 15px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+.cover-preview:active {
+  cursor: grabbing;
+}
+
+.cover-preview.narrow {
+  max-width: 350px;
+  aspect-ratio: .8;
+}
+
+/*
+  Image is never cropped on disk.
+  Only its visible portion changes.
+*/
+
+.cover-preview img {
+  position: absolute;
+  display: block;
+
+  width: calc(100% * var(--cover-scale,1));
+  height: auto;
+  max-width: none;
+
+  left: var(--cover-x,50%);
+  top: var(--cover-y,0%);
+
+  transform: translate(
+    calc(-1 * var(--cover-x,50%)),
+    calc(-1 * var(--cover-y,0%))
+  );
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.preview-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 28%,
+    rgba(11,0,27,.1) 50%,
+    rgba(11,0,27,.9) 100%
+  );
+}
+
+.preview-info {
+  position: absolute;
+  z-index: 3;
+  left: 22px;
+  right: 22px;
+  bottom: 23px;
+  pointer-events: none;
+}
+
+.preview-number {
+  color: var(--orange);
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.preview-name {
+  font-size: clamp(16px,2vw,24px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 7px;
+}
+
+.preview-category {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.preview-note {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+  margin: 18px 0 0;
+}
+
+.field {
+  margin-bottom: 26px;
+}
+
+.field label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.field-value {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  width: 100%;
+  padding: 14px;
+  background: #15042d;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+.hint {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.action-btn {
+  width: 100%;
+  min-height: 45px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: white;
+  background: #35145c;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.action-btn:hover {
+  border-color: white;
+  box-shadow:
+    0 0 8px rgba(255,255,255,.4);
+}
+
+.action-btn.primary {
+  background: var(--orange);
+  color: #170037;
+  border-color: var(--orange);
+}
+
+.action-btn.primary:hover {
+  box-shadow:
+    0 0 18px rgba(252,146,3,.5);
+}
+
+.output-section {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+
+.output-section h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.output-section p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+textarea {
+  width: 100%;
+  min-height: 165px;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #100021;
+  color: #f6e9ff;
+  font: 12px/1.7 Consolas,monospace;
+}
+
+.copy-status {
+  min-height: 20px;
+  margin-top: 10px;
+  color: #ffca7b;
+  font-size: 12px;
+}
+
+.loading-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 13px;
+  text-align: center;
+}
+
+@media(max-width:850px) {
+  main {
+    padding-top: 38px;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-stage {
+    min-height: 360px;
+  }
+}
+
+@media(max-width:500px) {
+  .preview-panel,
+  .settings-panel {
+    padding: 14px;
+  }
+
+  .preview-stage {
+    min-height: 300px;
+    padding: 12px;
+  }
+
+  .preview-info {
+    left: 14px;
+    right: 14px;
+    bottom: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    ECKIZYAN<span>LAB</span>
+  </div>
+
+  <a href="portfolio.html" class="back-link">
+    ← Back to Portfolio
+  </a>
+</header>
+
+<main>
+
+  <div class="eyebrow">
+    ECKIZYANLAB / CREATIVE TOOLS
+  </div>
+
+  <h1>
+    COVER <span>EDITOR.</span>
+  </h1>
+
+  <p class="intro">
+    Choose a project, find the most beautiful
+    section of its original feed and prepare
+    custom portfolio cover settings.
+  </p>
+
+  <div class="editor-layout">
+
+    <!-- LEFT: LIVE PREVIEW -->
+
+    <section class="preview-panel">
+
+      <h2 class="panel-title">
+        Live Portfolio Preview
+      </h2>
+
+      <div class="preview-stage">
+
+        <div
+          class="cover-preview"
+          id="coverPreview"
+        >
+
+          <img
+            id="coverImage"
+            alt="Project cover preview"
+            draggable="false"
+          >
+
+          <div class="preview-shade"></div>
+
+          <div class="preview-info">
+
+            <div
+              class="preview-number"
+              id="previewNumber"
+            >
+              PROJECT 03
+            </div>
+
+            <div
+              class="preview-name"
+              id="previewName"
+            >
+              Ararat Sunglasses Branding
+            </div>
+
+            <div
+              class="preview-category"
+              id="previewCategory"
+            >
+              Branding / Visual Identity
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="preview-note">
+        Drag the image up or down to fine-tune
+        the selected frame. Use Feed Position to
+        jump between distant sections.
+      </p>
+
+      <div class="loading-note" id="imageStatus">
+        Loading image...
+      </div>
+
+    </section>
+
+    <!-- RIGHT: CONTROLS -->
+
+    <section class="settings-panel">
+
+      <h2 class="panel-title">
+        Cover Settings
+      </h2>
+
+      <div class="field">
+        <label for="projectSelect">
+          Select Project
+        </label>
+
+        <select id="projectSelect">
+
+          <option value="ararat">
+            Project 03 — Ararat Sunglasses
+          </option>
+
+          <option value="igaming">
+            Project 02 — iGaming
+          </option>
+
+          <option value="blackzone">
+            Project 01 — Black Zone
+          </option>
+
+        </select>
+      </div>
+
+      <div class="field">
+
+        <label for="verticalSlider">
+          Feed Position
+          <span
+            class="field-value"
+            id="verticalValue"
+          >
+            8%
+          </span>
+        </label>
+
+        <input
+          type="range"
+          id="verticalSlider"
+          min="0"
+          max="100"
+          step="0.1"
+          value="8"
+        >
+
+        <p class="hint">
+          0% is the top of the full feed.
+          100% is the bottom.
+        </p>
+
+      </div>
+
+      <div class="field">
+
+        <label for="zoomSlider">
+          Cover Zoom
+          <span
+            class="field-value"
+            id="zoomValue"
+          >
+            1.00×
+          </span>
+        </label>
+
+        <input
+          type="range"
+          id="zoomSlider"
+          min="1"
+          max="3"
+          step="0.05"
+          value="1"
+        >
+
+      </div>
+
+      <div class="field">
+
+        <label for="horizontalSlider">
+          Horizontal Position
+          <span
+            class="field-value"
+            id="horizontalValue"
+          >
+            50%
+          </span>
+        </label>
+
+        <input
+          type="range"
+          id="horizontalSlider"
+          min="0"
+          max="100"
+          step="0.1"
+          value="50"
+        >
+
+      </div>
+
+      <div class="controls-row">
+
+        <button
+          class="action-btn"
+          id="resetButton"
+          type="button"
+        >
+          Reset
+        </button>
+
+        <button
+          class="action-btn"
+          id="centerButton"
+          type="button"
+        >
+          Center
+        </button>
+
+      </div>
+
+      <div class="output-section">
+
+        <h3>
+          Your Cover Settings
+        </h3>
+
+        <p>
+          When you like the result, copy these
+          settings and send them to ChatGPT.
+          They can be added to portfolio.html.
+        </p>
+
+        <textarea
+          id="settingsOutput"
+          readonly
+          spellcheck="false"
+          aria-label="Generated cover settings"
+        ></textarea>
+
+        <button
+          class="action-btn primary"
+          id="copyButton"
+          type="button"
+          style="margin-top:12px"
+        >
+          Copy Settings
+        </button>
+
+        <div
+          class="copy-status"
+          id="copyStatus"
+          aria-live="polite"
+        ></div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+/* =====================================
+   PROJECT DATA
+===================================== */
+
+const projects = {
+
+  ararat: {
+    number: "PROJECT 03",
+    title: "Ararat Sunglasses Branding",
+    category: "Branding / Visual Identity",
+    image: "images/feedfinish.png",
+    card: "wide",
+    x: 50,
+    y: 8,
+    zoom: 1
+  },
+
+  igaming: {
+    number: "PROJECT 02",
+    title: "Social Media Design | iGaming",
+    category: "Social Media Design",
+    image: "images/n1prtnersfeed.png",
+    card: "narrow",
+    x: 50,
+    y: 12,
+    zoom: 1
+  },
+
+  blackzone: {
+    number: "PROJECT 01",
+    title: "Black Zone Lounge Club",
+    category: "Rebranding / Visual Identity",
+    image: "images/blAck one 1.png",
+    card: "wide",
+    x: 50,
+    y: 0,
+    zoom: 1
+  }
+
+};
+
+/* =====================================
+   DOM ELEMENTS
+===================================== */
+
+const projectSelect =
+  document.getElementById("projectSelect");
+
+const preview =
+  document.getElementById("coverPreview");
+
+const coverImage =
+  document.getElementById("coverImage");
+
+const previewNumber =
+  document.getElementById("previewNumber");
+
+const previewName =
+  document.getElementById("previewName");
+
+const previewCategory =
+  document.getElementById("previewCategory");
+
+const verticalSlider =
+  document.getElementById("verticalSlider");
+
+const verticalValue =
+  document.getElementById("verticalValue");
+
+const horizontalSlider =
+  document.getElementById("horizontalSlider");
+
+const horizontalValue =
+  document.getElementById("horizontalValue");
+
+const zoomSlider =
+  document.getElementById("zoomSlider");
+
+const zoomValue =
+  document.getElementById("zoomValue");
+
+const resetButton =
+  document.getElementById("resetButton");
+
+const centerButton =
+  document.getElementById("centerButton");
+
+const copyButton =
+  document.getElementById("copyButton");
+
+const settingsOutput =
+  document.getElementById("settingsOutput");
+
+const copyStatus =
+  document.getElementById("copyStatus");
+
+const imageStatus =
+  document.getElementById("imageStatus");
+
+/* =====================================
+   EDITOR STATE
+===================================== */
+
+let activeProject = "ararat";
+
+let state = {
+  x: 50,
+  y: 8,
+  zoom: 1
+};
+
+let dragging = false;
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+/* =====================================
+   HELPERS
+===================================== */
+
+function clamp(value,min,max) {
+  return Math.max(
+    min,
+    Math.min(max,value)
+  );
+}
+
+function formatNumber(value) {
+  return Number(value.toFixed(2));
+}
+
+/* =====================================
+   DRAW COVER
+===================================== */
+
+function renderCover() {
+
+  preview.style.setProperty(
+    "--cover-x",
+    `${state.x}%`
+  );
+
+  preview.style.setProperty(
+    "--cover-y",
+    `${state.y}%`
+  );
+
+  preview.style.setProperty(
+    "--cover-scale",
+    state.zoom
+  );
+
+  verticalSlider.value = state.y;
+  horizontalSlider.value = state.x;
+  zoomSlider.value = state.zoom;
+
+  verticalValue.textContent =
+    `${state.y.toFixed(1)}%`;
+
+  horizontalValue.textContent =
+    `${state.x.toFixed(1)}%`;
+
+  zoomValue.textContent =
+    `${state.zoom.toFixed(2)}×`;
+
+  generateSettings();
+}
+
+/* =====================================
+   PROJECT SWITCHING
+===================================== */
+
+function loadProject(projectKey) {
+
+  const project = projects[projectKey];
+  if (!project) return;
+
+  activeProject = projectKey;
+
+  state = {
+    x: project.x,
+    y: project.y,
+    zoom: project.zoom
+  };
+
+  projectSelect.value = projectKey;
+
+  previewNumber.textContent =
+    project.number;
+
+  previewName.textContent =
+    project.title;
+
+  previewCategory.textContent =
+    project.category;
+
+  preview.classList.toggle(
+    "narrow",
+    project.card === "narrow"
+  );
+
+  imageStatus.textContent =
+    "Loading project feed...";
+
+  /* Clear image before switching */
+  coverImage.removeAttribute("src");
+
+  coverImage.src = project.image;
+
+  renderCover();
+
+  copyStatus.textContent = "";
+}
+
+/* =====================================
+   SLIDER EVENTS
+===================================== */
+
+verticalSlider.addEventListener(
+  "input",
+  () => {
+    state.y = Number(verticalSlider.value);
+    renderCover();
+  }
+);
+
+horizontalSlider.addEventListener(
+  "input",
+  () => {
+    state.x = Number(horizontalSlider.value);
+    renderCover();
+  }
+);
+
+zoomSlider.addEventListener(
+  "input",
+  () => {
+    state.zoom = Number(zoomSlider.value);
+    renderCover();
+  }
+);
+
+projectSelect.addEventListener(
+  "change",
+  () => {
+    loadProject(projectSelect.value);
+  }
+);
+
+/* =====================================
+   DRAG TO POSITION
+===================================== */
+
+preview.addEventListener(
+  "pointerdown",
+  event => {
+
+    if (!coverImage.naturalWidth) return;
+
+    dragging = true;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    preview.setPointerCapture(event.pointerId);
+  }
+);
+
+preview.addEventListener(
+  "pointermove",
+  event => {
+
+    if (!dragging) return;
+
+    const deltaX =
+      event.clientX - lastPointerX;
+
+    const deltaY =
+      event.clientY - lastPointerY;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    const frameWidth =
+      preview.clientWidth;
+
+    const frameHeight =
+      preview.clientHeight;
+
+    const imageWidth =
+      frameWidth * state.zoom;
+
+    const imageHeight =
+      imageWidth *
+      (
+        coverImage.naturalHeight /
+        coverImage.naturalWidth
+      );
+
+    const horizontalOverflow =
+      Math.max(0,imageWidth - frameWidth);
+
+    const verticalOverflow =
+      Math.max(0,imageHeight - frameHeight);
+
+    if (horizontalOverflow > 0) {
+      state.x = clamp(
+        state.x -
+        (deltaX / horizontalOverflow) * 100,
+        0,
+        100
+      );
+    }
+
+    if (verticalOverflow > 0) {
+      state.y = clamp(
+        state.y -
+        (deltaY / verticalOverflow) * 100,
+        0,
+        100
+      );
+    }
+
+    renderCover();
+
+  }
+);
+
+function finishDrag() {
+  dragging = false;
+}
+
+preview.addEventListener(
+  "pointerup",
+  finishDrag
+);
+
+preview.addEventListener(
+  "pointercancel",
+  finishDrag
+);
+
+preview.addEventListener(
+  "lostpointercapture",
+  finishDrag
+);
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+resetButton.addEventListener(
+  "click",
+  () => {
+    const project = projects[activeProject];
+
+    state = {
+      x: project.x,
+      y: project.y,
+      zoom: project.zoom
+    };
+
+    renderCover();
+  }
+);
+
+centerButton.addEventListener(
+  "click",
+  () => {
+    state.x = 50;
+    state.y = 50;
+    renderCover();
+  }
+);
+
+/* =====================================
+   GENERATE SETTINGS
+===================================== */
+
+function generateSettings() {
+
+  const project = projects[activeProject];
+
+  const x = formatNumber(state.x);
+  const y = formatNumber(state.y);
+  const zoom = formatNumber(state.zoom);
+
+  const slug = activeProject;
+
+  settingsOutput.value =
+`ECKIZYANLAB COVER SETTINGS
+
+PROJECT: ${project.title}
+IMAGE: ${project.image}
+CARD: ${project.card}
+
+--cover-x: ${x}%;
+--cover-y: ${y}%;
+--cover-scale: ${zoom};
+
+Apply to: portfolio.html
+Project identifier: ${slug}
+
+IMPORTANT:
+Use the original full feed image.
+Crop for the portfolio card only.
+Do not modify the project viewer.
+`;
+
+}
+
+/* =====================================
+   COPY SETTINGS
+===================================== */
+
+copyButton.addEventListener(
+  "click",
+  async () => {
+
+    const text = settingsOutput.value;
+
+    try {
+
+      if (
+        navigator.clipboard &&
+        window.isSecureContext
+      ) {
+
+        await navigator.clipboard.writeText(text);
+
+        copyStatus.textContent =
+          "✓ Settings copied successfully!";
+
+      } else {
+
+        settingsOutput.focus();
+        settingsOutput.select();
+
+        copyStatus.textContent =
+          "Select and copy the settings above.";
+
+      }
+
+    } catch (error) {
+
+      settingsOutput.focus();
+      settingsOutput.select();
+
+      copyStatus.textContent =
+        "Please copy the selected text manually.";
+
+    }
+
+  }
+);
+
+/* =====================================
+   IMAGE STATUS
+===================================== */
+
+coverImage.addEventListener(
+  "load",
+  () => {
+    imageStatus.textContent =
+      "✓ Original feed loaded successfully";
+  }
+);
+
+coverImage.addEventListener(
+  "error",
+  () => {
+    const project = projects[activeProject];
+
+    imageStatus.textContent =
+      `Image not found: ${project.image}`;
+  }
+);
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+loadProject("ararat");
+
+</script>
+
+</body>
+</html>
+
