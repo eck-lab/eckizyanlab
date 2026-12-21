@@ -5,19 +5,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170037">
-<meta name="description" content="Explore ECKIZYANLAB branding, rebranding, social media and creative design projects.">
+
+<meta
+  name="description"
+  content="Explore ECKIZYANLAB creative projects in branding, rebranding, social media design and visual identity."
+>
+
 <title>Portfolio | ECKIZYANLAB</title>
 
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* =====================================
-   PORTFOLIO BASE
-===================================== */
+
+/* =========================================
+   ECKIZYANLAB — PORTFOLIO
+   BRAND COLORS
+========================================= */
+
+:root {
+  --portfolio-purple: #170037;
+  --portfolio-orange: #fc9203;
+  --portfolio-text: #ffffff;
+  --portfolio-muted: #c8b9e0;
+}
+
+/* =========================================
+   PAGE INTRO
+========================================= */
 
 .portfolio-page {
   min-height: 100vh;
-  background: #170037;
+  background: var(--portfolio-purple);
 }
 
 .portfolio-intro {
@@ -39,20 +57,20 @@
 }
 
 .portfolio-heading span {
-  color: #fc9203;
+  color: var(--portfolio-orange);
 }
 
 .portfolio-intro-description {
   max-width: 660px;
   margin: 0 auto;
-  color: #c8b9e0;
+  color: var(--portfolio-muted);
   font-size: 17px;
   line-height: 1.8;
 }
 
-/* =====================================
+/* =========================================
    CATEGORY FILTERS
-===================================== */
+========================================= */
 
 .portfolio-filters {
   display: flex;
@@ -68,7 +86,7 @@
   border: 1px solid rgba(255,255,255,.18);
   border-radius: 50px;
   background: #2c1057;
-  color: #fc9203;
+  color: var(--portfolio-orange);
   padding: 12px 22px;
   font-family: inherit;
   font-size: 14px;
@@ -77,25 +95,26 @@
   cursor: pointer;
 
   transition:
-    background .3s,
-    color .3s,
-    transform .3s,
-    box-shadow .3s,
-    border-color .3s;
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
 }
 
 .portfolio-filter:hover {
   color: #fff;
   border-color: rgba(255,255,255,.8);
   transform: translateY(-4px);
+
   box-shadow:
     0 0 7px rgba(255,255,255,.35),
     0 0 14px rgba(255,255,255,.15);
 }
 
 .portfolio-filter.is-active {
-  background: #fc9203;
-  border-color: #fc9203;
+  background: var(--portfolio-orange);
+  border-color: var(--portfolio-orange);
   color: #fff;
 }
 
@@ -104,9 +123,9 @@
   outline-offset: 4px;
 }
 
-/* =====================================
-   EDITORIAL GRID
-===================================== */
+/* =========================================
+   PROJECT GRID
+========================================= */
 
 .portfolio-gallery-section {
   padding: 0 0 115px;
@@ -118,11 +137,12 @@
   grid-auto-flow: row dense;
   grid-auto-rows: 80px;
   gap: 22px;
+  align-items: stretch;
 }
 
-/* =====================================
+/* =========================================
    PROJECT CARDS
-===================================== */
+========================================= */
 
 .portfolio-item {
   position: relative;
@@ -137,13 +157,15 @@
 
   transition:
     transform .38s cubic-bezier(.2,.7,.2,1),
-    border-color .35s,
-    box-shadow .38s;
+    border-color .35s ease,
+    box-shadow .38s ease;
 }
 
 .portfolio-item.is-clickable {
   cursor: pointer;
 }
+
+/* WHITE NEON HOVER */
 
 .portfolio-item:hover,
 .portfolio-item:focus-within {
@@ -158,11 +180,14 @@
     0 12px 25px rgba(0,0,0,.20);
 }
 
-/* =====================================
-   PROJECT CARD SIZES
-===================================== */
+/* =========================================
+   CARD DIMENSIONS
+========================================= */
 
-/* BLACK ZONE AND ARARAT: SAME SIZE */
+/*
+   BLACK ZONE AND ARARAT
+   USE THE SAME size-wide CLASS
+*/
 
 .portfolio-item.size-wide {
   grid-column: span 4;
@@ -188,9 +213,9 @@
   display: none !important;
 }
 
-/* =====================================
-   COVER IMAGES
-===================================== */
+/* =========================================
+   PROJECT IMAGE CONTAINERS
+========================================= */
 
 .project-visual {
   position: absolute;
@@ -199,6 +224,8 @@
   height: 100%;
   overflow: hidden;
 }
+
+/* DEFAULT IMAGE STYLE */
 
 .project-visual img {
   display: block;
@@ -210,31 +237,97 @@
     transform .6s cubic-bezier(.2,.7,.2,1);
 }
 
-.portfolio-item:hover .project-visual img {
-  transform: scale(1.075);
+/* =========================================
+   CUSTOM FEED COVER SYSTEM
+
+   This matches Cover Editor positioning:
+   - image width = card width × scale
+   - left and top are percentages
+   - translate is based on image dimensions
+
+   Original PNG files remain unchanged.
+========================================= */
+
+.project-visual img.feed-cover {
+  position: absolute;
+
+  width: calc(100% * var(--cover-scale, 1));
+  height: auto;
+  max-width: none;
+
+  left: var(--cover-x, 50%);
+  top: var(--cover-y, 0%);
+
+  object-fit: initial;
+  object-position: initial;
+
+  transform: translate(
+    calc(-1 * var(--cover-x, 50%)),
+    calc(-1 * var(--cover-y, 0%))
+  );
+
+  transform-origin: center center;
 }
 
-/* BLACK ZONE COVER */
+/* HOVER WHILE PRESERVING SELECTED CROP */
+
+.portfolio-item:hover .feed-cover {
+  transform:
+    translate(
+      calc(-1 * var(--cover-x, 50%)),
+      calc(-1 * var(--cover-y, 0%))
+    )
+    scale(1.075);
+}
+
+/* =========================================
+   PROJECT 01 — BLACK ZONE
+
+   COVER EDITOR SETTINGS:
+   X = 94.37%
+   Y = 49.08%
+   ZOOM = 1.05
+========================================= */
 
 .blackzone-cover {
-  object-position: center center;
+  --cover-x: 94.37%;
+  --cover-y: 49.08%;
+  --cover-scale: 1.05;
 }
 
-/* IGAMING: USE ORIGINAL LONG FEED */
+/* =========================================
+   PROJECT 02 — IGAMING
+
+   COVER EDITOR SETTINGS:
+   X = 49.43%
+   Y = 70.65%
+   ZOOM = 1.40
+========================================= */
 
 .igaming-cover {
-  object-position: center 12%;
+  --cover-x: 49.43%;
+  --cover-y: 70.65%;
+  --cover-scale: 1.40;
 }
 
-/* ARARAT: USE ORIGINAL LONG FEED */
+/* =========================================
+   PROJECT 03 — ARARAT
+
+   COVER EDITOR SETTINGS:
+   X = 48.5%
+   Y = 42.77%
+   ZOOM = 1.00
+========================================= */
 
 .ararat-cover {
-  object-position: center 8%;
+  --cover-x: 48.5%;
+  --cover-y: 42.77%;
+  --cover-scale: 1;
 }
 
-/* =====================================
-   PLACEHOLDERS
-===================================== */
+/* =========================================
+   FUTURE PROJECT PLACEHOLDERS
+========================================= */
 
 .project-placeholder {
   position: absolute;
@@ -257,8 +350,8 @@
   transform: rotate(26deg);
 
   transition:
-    transform .55s,
-    border-color .4s;
+    transform .55s ease,
+    border-color .4s ease;
 }
 
 .project-placeholder::after {
@@ -288,6 +381,8 @@
   font-weight: 800;
   letter-spacing: -2px;
 }
+
+/* PLACEHOLDER COLORS */
 
 .theme-purple {
   background:
@@ -319,9 +414,9 @@
     linear-gradient(120deg,#170037,#35145c);
 }
 
-/* =====================================
-   TEXT OVERLAY
-===================================== */
+/* =========================================
+   PROJECT TEXT OVERLAY
+========================================= */
 
 .project-overlay {
   position: absolute;
@@ -344,7 +439,7 @@
 }
 
 .project-number {
-  color: #fc9203;
+  color: var(--portfolio-orange);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -360,7 +455,7 @@
 }
 
 .project-category {
-  color: #c8b9e0;
+  color: var(--portfolio-muted);
   font-size: 13px;
   margin: 0;
 }
@@ -368,7 +463,7 @@
 .project-number,
 .project-name,
 .project-category {
-  transition: transform .35s;
+  transition: transform .35s ease;
 }
 
 .portfolio-item:hover .project-number,
@@ -377,9 +472,9 @@
   transform: translateY(-5px);
 }
 
-/* =====================================
-   CLICKABLE PROJECT
-===================================== */
+/* =========================================
+   CLICKABLE CARD
+========================================= */
 
 .project-card-link {
   position: absolute;
@@ -390,19 +485,19 @@
 }
 
 .project-card-link:focus-visible {
-  outline: 3px solid #fc9203;
+  outline: 3px solid var(--portfolio-orange);
   outline-offset: -5px;
   border-radius: 14px;
 }
 
-/* =====================================
-   CTA
-===================================== */
+/* =========================================
+   PORTFOLIO CTA
+========================================= */
 
 .portfolio-end {
   padding: 72px 0 95px;
   text-align: center;
-  background: #170037;
+  background: var(--portfolio-purple);
 }
 
 .portfolio-end h2 {
@@ -413,19 +508,20 @@
 }
 
 .portfolio-end h2 span {
-  color: #fc9203;
+  color: var(--portfolio-orange);
 }
 
 .portfolio-end p {
-  color: #c8b9e0;
+  color: var(--portfolio-muted);
   margin-bottom: 32px;
 }
 
-/* =====================================
+/* =========================================
    TABLET
-===================================== */
+========================================= */
 
 @media(max-width:900px) {
+
   .portfolio-intro {
     padding-top: 75px;
   }
@@ -447,13 +543,15 @@
     grid-column: span 2;
     grid-row: span 3;
   }
+
 }
 
-/* =====================================
+/* =========================================
    MOBILE
-===================================== */
+========================================= */
 
 @media(max-width:600px) {
+
   .portfolio-intro {
     padding: 64px 0 36px;
   }
@@ -473,6 +571,7 @@
     overflow-x: auto;
     padding: 5px 3px 12px;
     margin-bottom: 30px;
+
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
   }
@@ -536,9 +635,15 @@
   .portfolio-end {
     padding: 55px 0 75px;
   }
+
 }
 
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
 @media(max-width:360px) {
+
   .editorial-grid {
     grid-template-columns: 1fr;
     grid-auto-rows: 220px;
@@ -551,23 +656,34 @@
     grid-column: span 1;
     grid-row: span 1;
   }
+
 }
 
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media(prefers-reduced-motion:reduce) {
+
   .portfolio-item,
   .portfolio-item *,
   .portfolio-filter {
     transition: none !important;
   }
+
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+<!-- =========================================
+     NAVIGATION
+========================================= -->
 
 <header class="header">
+
   <nav class="nav container" aria-label="Main navigation">
 
     <a
@@ -575,12 +691,14 @@
       class="brand"
       aria-label="ECKIZYANLAB Home"
     >
+
       <img
         id="navigationLogo"
         class="nav-logo"
         alt="ECKIZYANLAB"
         decoding="async"
       >
+
     </a>
 
     <button
@@ -590,12 +708,16 @@
       aria-expanded="false"
       aria-controls="navLinks"
       type="button"
-    >☰</button>
+    >
+      ☰
+    </button>
 
     <ul class="nav-links" id="navLinks">
 
       <li>
-        <a href="christmas.html">Make a Wish</a>
+        <a href="christmas.html">
+          Make a Wish
+        </a>
       </li>
 
       <li>
@@ -605,30 +727,45 @@
       </li>
 
       <li>
-        <a href="index.html#services">Services</a>
+        <a href="index.html#services">
+          Services
+        </a>
       </li>
 
       <li>
-        <a href="index.html#offers">Special Offers</a>
+        <a href="index.html#offers">
+          Special Offers
+        </a>
       </li>
 
       <li>
-        <a href="index.html#about">About</a>
+        <a href="index.html#about">
+          About
+        </a>
       </li>
 
       <li>
-        <a href="index.html#contacts">Contacts</a>
+        <a href="index.html#contacts">
+          Contacts
+        </a>
       </li>
 
     </ul>
+
   </nav>
+
 </header>
+
+<!-- =========================================
+     MAIN
+========================================= -->
 
 <main class="portfolio-page">
 
-  <!-- INTRO -->
+  <!-- PORTFOLIO INTRO -->
 
   <section class="portfolio-intro">
+
     <div class="container">
 
       <p class="section-label">
@@ -646,14 +783,18 @@
       </p>
 
     </div>
+
   </section>
 
-  <!-- PROJECTS -->
+  <!-- =====================================
+       PORTFOLIO GALLERY
+  ===================================== -->
 
   <section class="portfolio-gallery-section">
+
     <div class="container">
 
-      <!-- FILTER BUTTONS -->
+      <!-- FILTERS -->
 
       <div
         class="portfolio-filters"
@@ -666,52 +807,72 @@
           type="button"
           data-filter="all"
           aria-pressed="true"
-        >All Works</button>
+        >
+          All Works
+        </button>
 
         <button
           class="portfolio-filter"
           type="button"
           data-filter="branding"
           aria-pressed="false"
-        >Branding</button>
+        >
+          Branding
+        </button>
 
         <button
           class="portfolio-filter"
           type="button"
           data-filter="packaging"
           aria-pressed="false"
-        >Packaging</button>
+        >
+          Packaging
+        </button>
 
         <button
           class="portfolio-filter"
           type="button"
           data-filter="logo"
           aria-pressed="false"
-        >Logo Design</button>
+        >
+          Logo Design
+        </button>
 
         <button
           class="portfolio-filter"
           type="button"
           data-filter="digital"
           aria-pressed="false"
-        >Digital Design</button>
+        >
+          Digital Design
+        </button>
 
         <button
           class="portfolio-filter"
           type="button"
           data-filter="social"
           aria-pressed="false"
-        >Social Media</button>
+        >
+          Social Media
+        </button>
 
       </div>
 
-      <!-- EDITORIAL GRID -->
+      <!-- =================================
+           EDITORIAL GRID
+      ================================= -->
 
       <div class="editorial-grid" id="portfolioGrid">
 
-        <!-- =================================
-             PROJECT 01 — BLACK ZONE
-        ================================= -->
+        <!-- ===============================
+             PROJECT 01
+             BLACK ZONE LOUNGE CLUB
+
+             IMAGE: blAck one 1.png
+             X: 94.37%
+             Y: 49.08%
+             SCALE: 1.05
+        =============================== -->
 
         <article
           class="portfolio-item size-wide is-clickable"
@@ -719,16 +880,19 @@
         >
 
           <div class="project-visual">
+
             <img
-              class="blackzone-cover"
-              src="images/red-cocktail-martini-glass.jpg"
+              class="feed-cover blackzone-cover"
+              src="images/blAck one 1.png"
               alt="Black Zone Lounge Club Rebranding Project"
               loading="eager"
               decoding="async"
             >
+
           </div>
 
           <div class="project-overlay">
+
             <span class="project-number">
               PROJECT 01
             </span>
@@ -740,6 +904,7 @@
             <p class="project-category">
               Rebranding / Visual Identity
             </p>
+
           </div>
 
           <a
@@ -750,9 +915,15 @@
 
         </article>
 
-        <!-- =================================
-             PROJECT 02 — IGAMING
-        ================================= -->
+        <!-- ===============================
+             PROJECT 02
+             SOCIAL MEDIA DESIGN | IGAMING
+
+             IMAGE: n1prtnersfeed.png
+             X: 49.43%
+             Y: 70.65%
+             SCALE: 1.40
+        =============================== -->
 
         <article
           class="portfolio-item size-narrow is-clickable"
@@ -760,16 +931,19 @@
         >
 
           <div class="project-visual">
+
             <img
-              class="igaming-cover"
+              class="feed-cover igaming-cover"
               src="images/n1prtnersfeed.png"
               alt="Social Media Design iGaming"
               loading="lazy"
               decoding="async"
             >
+
           </div>
 
           <div class="project-overlay">
+
             <span class="project-number">
               PROJECT 02
             </span>
@@ -781,6 +955,7 @@
             <p class="project-category">
               Social Media Design
             </p>
+
           </div>
 
           <a
@@ -791,10 +966,17 @@
 
         </article>
 
-        <!-- =================================
-             PROJECT 03 — ARARAT SUNGLASSES
+        <!-- ===============================
+             PROJECT 03
+             ARARAT SUNGLASSES BRANDING
+
              SAME SIZE AS BLACK ZONE
-        ================================= -->
+
+             IMAGE: feedfinish.png
+             X: 48.50%
+             Y: 42.77%
+             SCALE: 1.00
+        =============================== -->
 
         <article
           class="portfolio-item size-wide is-clickable"
@@ -802,16 +984,19 @@
         >
 
           <div class="project-visual">
+
             <img
-              class="ararat-cover"
+              class="feed-cover ararat-cover"
               src="images/feedfinish.png"
               alt="Ararat Sunglasses Branding"
               loading="lazy"
               decoding="async"
             >
+
           </div>
 
           <div class="project-overlay">
+
             <span class="project-number">
               PROJECT 03
             </span>
@@ -823,6 +1008,7 @@
             <p class="project-category">
               Branding / Visual Identity
             </p>
+
           </div>
 
           <a
@@ -833,9 +1019,10 @@
 
         </article>
 
-        <!-- =================================
-             PROJECT 04 — PLACEHOLDER
-        ================================= -->
+        <!-- ===============================
+             PROJECT 04
+             FUTURE PROJECT
+        =============================== -->
 
         <article
           class="portfolio-item size-half"
@@ -843,14 +1030,19 @@
         >
 
           <div class="project-visual">
+
             <div class="project-placeholder theme-purple">
+
               <span class="project-placeholder-mark">
                 04
               </span>
+
             </div>
+
           </div>
 
           <div class="project-overlay">
+
             <span class="project-number">
               PROJECT 04
             </span>
@@ -862,13 +1054,15 @@
             <p class="project-category">
               Digital / Creative Design
             </p>
+
           </div>
 
         </article>
 
-        <!-- =================================
-             PROJECT 05 — PLACEHOLDER
-        ================================= -->
+        <!-- ===============================
+             PROJECT 05
+             FUTURE PROJECT
+        =============================== -->
 
         <article
           class="portfolio-item size-small"
@@ -876,14 +1070,19 @@
         >
 
           <div class="project-visual">
+
             <div class="project-placeholder theme-warm">
+
               <span class="project-placeholder-mark">
                 05
               </span>
+
             </div>
+
           </div>
 
           <div class="project-overlay">
+
             <span class="project-number">
               PROJECT 05
             </span>
@@ -895,13 +1094,15 @@
             <p class="project-category">
               Social Media Design
             </p>
+
           </div>
 
         </article>
 
-        <!-- =================================
-             PROJECT 06 — PLACEHOLDER
-        ================================= -->
+        <!-- ===============================
+             PROJECT 06
+             FUTURE PROJECT
+        =============================== -->
 
         <article
           class="portfolio-item size-wide"
@@ -909,14 +1110,19 @@
         >
 
           <div class="project-visual">
+
             <div class="project-placeholder theme-deep">
+
               <span class="project-placeholder-mark">
                 06
               </span>
+
             </div>
+
           </div>
 
           <div class="project-overlay">
+
             <span class="project-number">
               PROJECT 06
             </span>
@@ -928,17 +1134,23 @@
             <p class="project-category">
               Branding / Brand System
             </p>
+
           </div>
 
         </article>
 
       </div>
+
     </div>
+
   </section>
 
-  <!-- CTA -->
+  <!-- =====================================
+       BOTTOM CALL TO ACTION
+  ===================================== -->
 
   <section class="portfolio-end">
+
     <div class="container">
 
       <p class="section-label">
@@ -958,24 +1170,33 @@
         class="button-group"
         style="justify-content:center"
       >
-        <a href="index.html#contacts" class="btn">
+
+        <a
+          href="index.html#contacts"
+          class="btn"
+        >
           Start a Project
         </a>
+
       </div>
 
     </div>
+
   </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- =========================================
+     FOOTER
+========================================= -->
 
 <footer class="site-footer">
+
   <div class="container">
 
     <div class="footer-grid">
 
-      <!-- NAVIGATION -->
+      <!-- FOOTER NAVIGATION -->
 
       <nav
         class="footer-column"
@@ -987,26 +1208,36 @@
         </h3>
 
         <ul class="footer-list">
+
           <li>
-            <a href="portfolio.html">Portfolio</a>
+            <a href="portfolio.html">
+              Portfolio
+            </a>
           </li>
 
           <li>
-            <a href="christmas.html">Make a Wish</a>
+            <a href="christmas.html">
+              Make a Wish
+            </a>
           </li>
 
           <li>
-            <a href="index.html#offers">Special Offers</a>
+            <a href="index.html#offers">
+              Special Offers
+            </a>
           </li>
 
           <li>
-            <a href="index.html#about">About</a>
+            <a href="index.html#about">
+              About
+            </a>
           </li>
+
         </ul>
 
       </nav>
 
-      <!-- SERVICES -->
+      <!-- FOOTER SERVICES -->
 
       <nav
         class="footer-column"
@@ -1018,6 +1249,7 @@
         </h3>
 
         <ul class="footer-list">
+
           <li>
             <a href="index.html#service-branding">
               Branding
@@ -1053,11 +1285,12 @@
               Packaging Design
             </a>
           </li>
+
         </ul>
 
       </nav>
 
-      <!-- CONTACTS -->
+      <!-- FOOTER CONTACTS -->
 
       <div class="footer-column footer-column-contacts">
 
@@ -1067,22 +1300,38 @@
 
         <div class="footer-socials">
 
+          <!-- INSTAGRAM -->
+
           <div class="footer-social-row">
+
             <span
               class="footer-social-icon"
               aria-hidden="true"
             >
               <svg viewBox="0 0 24 24">
+
                 <rect
-                  x="2.5" y="2.5"
-                  width="19" height="19" rx="5.2"
+                  x="2.5"
+                  y="2.5"
+                  width="19"
+                  height="19"
+                  rx="5.2"
                 />
-                <circle cx="12" cy="12" r="4.1"/>
+
                 <circle
-                  cx="17.7" cy="6.5" r="1.1"
+                  cx="12"
+                  cy="12"
+                  r="4.1"
+                />
+
+                <circle
+                  cx="17.7"
+                  cy="6.5"
+                  r="1.1"
                   fill="currentColor"
                   stroke="none"
                 />
+
               </svg>
             </span>
 
@@ -1094,18 +1343,31 @@
             >
               Instagram
             </a>
+
           </div>
 
+          <!-- BEHANCE -->
+
           <div class="footer-social-row">
+
             <span
               class="footer-social-icon"
               aria-hidden="true"
             >
               <svg viewBox="0 0 32 24">
-                <path d="M2.5 5.5H10 C15 5.5 15 11.5 11 12 C16 12.5 16 19.5 10 19.5 H2.5Z"/>
+
+                <path
+                  d="M2.5 5.5H10 C15 5.5 15 11.5 11 12 C16 12.5 16 19.5 10 19.5 H2.5Z"
+                />
+
                 <path d="M2.5 12H10"/>
+
                 <path d="M20 4H27"/>
-                <path d="M19 13H29 C29 9 27 8 24 8 C19.5 8 18 11.5 18 14 C18 18 20.5 20 24 20 C26.5 20 28 19 29 17"/>
+
+                <path
+                  d="M19 13H29 C29 9 27 8 24 8 C19.5 8 18 11.5 18 14 C18 18 20.5 20 24 20 C26.5 20 28 19 29 17"
+                />
+
               </svg>
             </span>
 
@@ -1117,15 +1379,23 @@
             >
               Behance
             </a>
+
           </div>
 
+          <!-- PHONE -->
+
           <div class="footer-social-row">
+
             <span
               class="footer-social-icon"
               aria-hidden="true"
             >
               <svg viewBox="0 0 24 24">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67 A2 2 0 0 1 4.11 2h3 a2 2 0 0 1 2 1.72 c.12.96.35 1.9.68 2.81 a2 2 0 0 1-.45 2.11 L8.09 9.91 a16 16 0 0 0 6 6 l1.27-1.25 a2 2 0 0 1 2.11-.45 c.91.33 1.85.56 2.81.68 A2 2 0 0 1 22 16.92z"/>
+
+                <path
+                  d="M22 16.92v3 a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67 A2 2 0 0 1 4.11 2h3 a2 2 0 0 1 2 1.72 c.12.96.35 1.9.68 2.81 a2 2 0 0 1-.45 2.11 L8.09 9.91 a16 16 0 0 0 6 6 l1.27-1.25 a2 2 0 0 1 2.11-.45 c.91.33 1.85.56 2.81.68 A2 2 0 0 1 22 16.92z"
+                />
+
               </svg>
             </span>
 
@@ -1135,29 +1405,41 @@
             >
               +374 94 363667
             </a>
+
           </div>
 
         </div>
+
       </div>
 
     </div>
 
+    <!-- COPYRIGHT -->
+
     <div class="footer-bottom">
+
       <p>
         © <span id="year"></span> ECKIZYANLAB.
       </p>
-      <p>All rights reserved.</p>
+
+      <p>
+        All rights reserved.
+      </p>
+
     </div>
 
   </div>
+
 </footer>
 
 <script>
-/* =====================================
-   FIND NAVIGATION LOGO
-===================================== */
+
+/* =========================================
+   NAVIGATION LOGO
+========================================= */
 
 function findImage(name, callback) {
+
   const candidates = [
     `images/${name}.svg`,
     `images/${name}.png`,
@@ -1170,6 +1452,7 @@ function findImage(name, callback) {
   let index = 0;
 
   function tryNext() {
+
     if (index >= candidates.length) {
       callback(null);
       return;
@@ -1181,15 +1464,18 @@ function findImage(name, callback) {
     probe.onload = () => callback(url);
     probe.onerror = tryNext;
     probe.src = url;
+
   }
 
   tryNext();
+
 }
 
 const navigationLogo =
   document.getElementById("navigationLogo");
 
 findImage("text.logo.new", async url => {
+
   if (!url) {
     console.warn("Navigation logo not found.");
     return;
@@ -1199,14 +1485,17 @@ findImage("text.logo.new", async url => {
 
   try {
     await navigationLogo.decode();
-  } catch {}
+  } catch {
+    // Browser can still render the image.
+  }
 
   navigationLogo.classList.add("is-loaded");
+
 });
 
-/* =====================================
+/* =========================================
    MOBILE MENU
-===================================== */
+========================================= */
 
 const toggle =
   document.getElementById("menuToggle");
@@ -1215,6 +1504,7 @@ const links =
   document.getElementById("navLinks");
 
 function setMenu(open) {
+
   links.classList.toggle("open", open);
 
   toggle.setAttribute(
@@ -1224,26 +1514,35 @@ function setMenu(open) {
 
   toggle.setAttribute(
     "aria-label",
-    open ? "Close navigation" : "Open navigation"
+    open
+      ? "Close navigation"
+      : "Open navigation"
   );
 
   toggle.textContent = open ? "×" : "☰";
+
 }
 
 toggle.addEventListener("click", () => {
-  setMenu(!links.classList.contains("open"));
+
+  setMenu(
+    !links.classList.contains("open")
+  );
+
 });
 
 document.querySelectorAll(".nav-links a")
   .forEach(link => {
+
     link.addEventListener("click", () => {
       setMenu(false);
     });
+
   });
 
-/* =====================================
-   CATEGORY FILTERS
-===================================== */
+/* =========================================
+   PROJECT CATEGORY FILTERS
+========================================= */
 
 const filterButtons =
   document.querySelectorAll(".portfolio-filter");
@@ -1252,11 +1551,18 @@ const projects =
   document.querySelectorAll(".portfolio-item");
 
 filterButtons.forEach(button => {
+
   button.addEventListener("click", () => {
-    const selectedFilter = button.dataset.filter;
+
+    const selectedFilter =
+      button.dataset.filter;
+
+    /* UPDATE BUTTON STATE */
 
     filterButtons.forEach(filterButton => {
-      const active = filterButton === button;
+
+      const active =
+        filterButton === button;
 
       filterButton.classList.toggle(
         "is-active",
@@ -1267,10 +1573,15 @@ filterButtons.forEach(button => {
         "aria-pressed",
         String(active)
       );
+
     });
 
+    /* FILTER PROJECTS */
+
     projects.forEach(project => {
-      const category = project.dataset.category;
+
+      const category =
+        project.dataset.category;
 
       const shouldShow =
         selectedFilter === "all" ||
@@ -1280,14 +1591,20 @@ filterButtons.forEach(button => {
         "is-hidden",
         !shouldShow
       );
+
     });
+
   });
+
 });
 
-/* FOOTER YEAR */
+/* =========================================
+   FOOTER YEAR
+========================================= */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
 </script>
 
 </body>
