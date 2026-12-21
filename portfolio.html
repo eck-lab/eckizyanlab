@@ -5,15 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170037">
+
 <meta
   name="description"
-  content="ECKIZYANLAB Portfolio — Branding, Rebranding, Packaging, Visual Identity and Social Media Design."
+  content="ECKIZYANLAB Portfolio — Branding, Rebranding, Packaging, Jewelry Branding, Visual Identity and Social Media Design."
 >
+
 <title>Portfolio | ECKIZYANLAB</title>
 
 <link rel="stylesheet" href="style.css">
 
 <style>
+
 /* =========================================
    ECKIZYANLAB PORTFOLIO
 ========================================= */
@@ -44,7 +47,7 @@
 
 .portfolio-heading {
   color: #fff;
-  font-size: clamp(46px,7vw,96px);
+  font-size: clamp(46px, 7vw, 96px);
   font-weight: 800;
   letter-spacing: -2px;
   line-height: 1.05;
@@ -128,7 +131,7 @@
 
 .editorial-grid {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-auto-flow: row dense;
   grid-auto-rows: 80px;
   gap: 22px;
@@ -179,26 +182,52 @@
    CARD SIZES
 ========================================= */
 
-/* PROJECT 01 AND 03 — SAME SIZE */
+/* PROJECT 01 & 03 — WIDE */
 
 .portfolio-item.size-wide {
   grid-column: span 4;
   grid-row: span 4;
 }
 
+/* PROJECT 02 — NARROW */
+
 .portfolio-item.size-narrow {
   grid-column: span 2;
   grid-row: span 4;
 }
+
+/* STANDARD CARD */
 
 .portfolio-item.size-half {
   grid-column: span 3;
   grid-row: span 3;
 }
 
+/* STANDARD SMALL CARD */
+
 .portfolio-item.size-small {
   grid-column: span 2;
   grid-row: span 3;
+}
+
+/* =========================================
+   PROJECT 04 — HANNAH
+   ENLARGED HEIGHT
+========================================= */
+
+.editorial-grid > .portfolio-item:nth-child(4) {
+  grid-column: span 3;
+  grid-row: span 4;
+}
+
+/* =========================================
+   PROJECT 05 — TOLMA
+   LONGER VERTICAL CARD
+========================================= */
+
+.editorial-grid > .portfolio-item:nth-child(5) {
+  grid-column: span 2;
+  grid-row: span 5;
 }
 
 .portfolio-item.is-hidden {
@@ -206,7 +235,7 @@
 }
 
 /* =========================================
-   IMAGE CONTAINERS
+   PROJECT IMAGE CONTAINERS
 ========================================= */
 
 .project-visual {
@@ -226,28 +255,30 @@
 
 /* =========================================
    COVER EDITOR POSITIONING
-
-   Uses the exact same image positioning
-   logic as cover-editor.html.
-
-   Original long feed images stay intact.
 ========================================= */
+
+/*
+  Matches the custom settings selected
+  inside cover-editor.html.
+
+  Original full feeds are not modified.
+*/
 
 .project-visual img.feed-cover {
   position: absolute;
 
-  width: calc(100% * var(--cover-scale,1));
+  width: calc(100% * var(--cover-scale, 1));
   height: auto;
   max-width: none;
 
-  left: var(--cover-x,50%);
-  top: var(--cover-y,0%);
+  left: var(--cover-x, 50%);
+  top: var(--cover-y, 0%);
 
   object-fit: initial;
 
   transform: translate(
-    calc(-1 * var(--cover-x,50%)),
-    calc(-1 * var(--cover-y,0%))
+    calc(-1 * var(--cover-x, 50%)),
+    calc(-1 * var(--cover-y, 0%))
   );
 
   transition: transform .5s ease;
@@ -255,7 +286,6 @@
 
 /* =========================================
    PROJECT 01 — BLACK ZONE
-   NEW APPROVED COVER SETTINGS
 ========================================= */
 
 .blackzone-cover {
@@ -266,7 +296,6 @@
 
 /* =========================================
    PROJECT 02 — IGAMING
-   NEW APPROVED COVER SETTINGS
 ========================================= */
 
 .igaming-cover {
@@ -277,7 +306,6 @@
 
 /* =========================================
    PROJECT 03 — ARARAT
-   NEW APPROVED COVER SETTINGS
 ========================================= */
 
 .ararat-cover {
@@ -287,8 +315,18 @@
 }
 
 /* =========================================
-   PROJECT 04 — TOLMA ROLLS
-   NEW APPROVED COVER SETTINGS
+   PROJECT 04 — HANNAH JEWELRY
+   TEMPORARY COVER SETTINGS
+========================================= */
+
+.hannah-cover {
+  --cover-x: 50%;
+  --cover-y: 0%;
+  --cover-scale: 1;
+}
+
+/* =========================================
+   PROJECT 05 — TOLMA ROLLS
 ========================================= */
 
 .tolma-cover {
@@ -298,14 +336,14 @@
 }
 
 /* =========================================
-   HOVER — KEEP CUSTOM IMAGE POSITION
+   IMAGE HOVER
 ========================================= */
 
 .portfolio-item:hover .project-visual img.feed-cover {
   transform:
     translate(
-      calc(-1 * var(--cover-x,50%)),
-      calc(-1 * var(--cover-y,0%))
+      calc(-1 * var(--cover-x, 50%)),
+      calc(-1 * var(--cover-y, 0%))
     )
     scale(1.075);
 }
@@ -364,16 +402,6 @@
   letter-spacing: -2px;
 }
 
-.theme-warm {
-  background:
-    radial-gradient(
-      ellipse at 20% 15%,
-      rgba(255,158,44,.45),
-      transparent 60%
-    ),
-    linear-gradient(135deg,#5b224b,#a34d20);
-}
-
 .theme-deep {
   background:
     radial-gradient(
@@ -385,7 +413,7 @@
 }
 
 /* =========================================
-   PROJECT TITLES
+   PROJECT TEXT OVERLAY
 ========================================= */
 
 .project-overlay {
@@ -443,7 +471,7 @@
 }
 
 /* =========================================
-   CLICKABLE CARD
+   CLICKABLE PROJECT CARDS
 ========================================= */
 
 .project-card-link {
@@ -514,6 +542,20 @@
     grid-row: span 3;
   }
 
+  /* HANNAH — TALLER */
+
+  .editorial-grid > .portfolio-item:nth-child(4) {
+    grid-column: span 2;
+    grid-row: span 4;
+  }
+
+  /* TOLMA — LONGER */
+
+  .editorial-grid > .portfolio-item:nth-child(5) {
+    grid-column: span 2;
+    grid-row: span 5;
+  }
+
 }
 
 /* =========================================
@@ -569,6 +611,20 @@
     grid-row: span 3;
   }
 
+  /* PROJECT 04 — HANNAH */
+
+  .editorial-grid > .portfolio-item:nth-child(4) {
+    grid-column: span 2;
+    grid-row: span 4;
+  }
+
+  /* PROJECT 05 — TOLMA */
+
+  .editorial-grid > .portfolio-item:nth-child(5) {
+    grid-column: span 1;
+    grid-row: span 4;
+  }
+
   .portfolio-item {
     border-radius: 12px;
   }
@@ -619,7 +675,9 @@
     grid-auto-rows: 220px;
   }
 
-  .editorial-grid .portfolio-item {
+  .editorial-grid .portfolio-item,
+  .editorial-grid > .portfolio-item:nth-child(4),
+  .editorial-grid > .portfolio-item:nth-child(5) {
     grid-column: span 1;
     grid-row: span 1;
   }
@@ -627,7 +685,7 @@
 }
 
 /* =========================================
-   ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
 
 @media(prefers-reduced-motion:reduce) {
@@ -639,7 +697,6 @@
   }
 
 }
-
 </style>
 </head>
 
@@ -751,7 +808,9 @@
 
   </section>
 
-  <!-- PROJECT GALLERY -->
+  <!-- =====================================
+       PROJECT GALLERY
+  ===================================== -->
 
   <section class="portfolio-gallery-section">
 
@@ -821,17 +880,14 @@
 
       </div>
 
-      <!-- EDITORIAL GRID -->
+      <!-- =====================================
+           EDITORIAL PROJECT GRID
+      ===================================== -->
 
       <div class="editorial-grid" id="portfolioGrid">
 
         <!-- =================================
              PROJECT 01 — BLACK ZONE
-
-             COVER:
-             X 57.04%
-             Y 16.56%
-             SCALE 1.20
         ================================= -->
 
         <article
@@ -877,11 +933,6 @@
 
         <!-- =================================
              PROJECT 02 — IGAMING
-
-             COVER:
-             X 46.80%
-             Y 84.49%
-             SCALE 1.80
         ================================= -->
 
         <article
@@ -927,13 +978,6 @@
 
         <!-- =================================
              PROJECT 03 — ARARAT
-
-             SAME SIZE AS BLACK ZONE
-
-             COVER:
-             X 50.47%
-             Y 39.25%
-             SCALE 1.15
         ================================= -->
 
         <article
@@ -978,16 +1022,63 @@
         </article>
 
         <!-- =================================
-             PROJECT 04 — TOLMA ROLLS
+             PROJECT 04 — HANNAH JEWELRY
 
-             COVER:
-             X 59.29%
-             Y 51.82%
-             SCALE 1.16
+             ENLARGED CARD
+             FILE: hannah.html
+             FEED: images/FEED 7.20.26.png
         ================================= -->
 
         <article
           class="portfolio-item size-half is-clickable"
+          data-category="branding"
+        >
+
+          <div class="project-visual">
+
+            <img
+              class="feed-cover hannah-cover"
+              src="images/FEED 7.20.26.png"
+              alt="Hannah Jewelry Branding"
+              loading="lazy"
+              decoding="async"
+            >
+
+          </div>
+
+          <div class="project-overlay">
+
+            <span class="project-number">
+              PROJECT 04
+            </span>
+
+            <h2 class="project-name">
+              Hannah Jewelry Branding
+            </h2>
+
+            <p class="project-category">
+              Branding / Visual Identity
+            </p>
+
+          </div>
+
+          <a
+            class="project-card-link"
+            href="hannah.html"
+            aria-label="View Hannah Jewelry Branding"
+          ></a>
+
+        </article>
+
+        <!-- =================================
+             PROJECT 05 — TOLMA ROLLS
+
+             LONGER VERTICAL CARD
+             FILE: tolma.html
+        ================================= -->
+
+        <article
+          class="portfolio-item size-small is-clickable"
           data-category="branding packaging"
         >
 
@@ -1006,7 +1097,7 @@
           <div class="project-overlay">
 
             <span class="project-number">
-              PROJECT 04
+              PROJECT 05
             </span>
 
             <h2 class="project-name">
@@ -1028,43 +1119,6 @@
         </article>
 
         <!-- =================================
-             PROJECT 05 — PLACEHOLDER
-        ================================= -->
-
-        <article
-          class="portfolio-item size-small"
-          data-category="social"
-        >
-
-          <div class="project-visual">
-
-            <div class="project-placeholder theme-warm">
-              <span class="project-placeholder-mark">
-                05
-              </span>
-            </div>
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 05
-            </span>
-
-            <h2 class="project-name">
-              Social Media
-            </h2>
-
-            <p class="project-category">
-              Social Media Design
-            </p>
-
-          </div>
-
-        </article>
-
-        <!-- =================================
              PROJECT 06 — PLACEHOLDER
         ================================= -->
 
@@ -1076,9 +1130,11 @@
           <div class="project-visual">
 
             <div class="project-placeholder theme-deep">
+
               <span class="project-placeholder-mark">
                 06
               </span>
+
             </div>
 
           </div>
@@ -1158,7 +1214,7 @@
 
     <div class="footer-grid">
 
-      <!-- NAVIGATION -->
+      <!-- FOOTER NAVIGATION -->
 
       <nav
         class="footer-column"
@@ -1199,7 +1255,7 @@
 
       </nav>
 
-      <!-- SERVICES -->
+      <!-- FOOTER SERVICES -->
 
       <nav
         class="footer-column"
@@ -1252,7 +1308,7 @@
 
       </nav>
 
-      <!-- CONTACTS -->
+      <!-- FOOTER CONTACTS -->
 
       <div class="footer-column footer-column-contacts">
 
@@ -1272,10 +1328,8 @@
             >
               <svg viewBox="0 0 24 24">
                 <rect
-                  x="2.5"
-                  y="2.5"
-                  width="19"
-                  height="19"
+                  x="2.5" y="2.5"
+                  width="19" height="19"
                   rx="5.2"
                 />
                 <circle cx="12" cy="12" r="4.1"/>
@@ -1334,7 +1388,7 @@
               aria-hidden="true"
             >
               <svg viewBox="0 0 24 24">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67 A2 2 0 0 1 4.11 2h3 a2 2 0 0 1 2 1.72 c.12.96.35 1.9.68 2.81 a2 2 0 0 1-.45 2.11 L8.09 9.91 a16 16 0 0 0 6 6 l1.27-1.25 a2 2 0 0 1 2.11-.45 c.91.33 1.85.56 2.81.68 A2 2 0 0 1 22 16.92z"/>
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67 A2 2 0 0 1 4.11 2h3 a2 2 0 0 1 2 1.72 c.12.96.35 1.9.68 2.81 a2 2 0 0 1-.45 2.11 L8.09 9.91 a16 16 0 0 1 6 6 l1.27-1.25 a2 2 0 0 1 2.11-.45 c.91.33 1.85.56 2.81.68 A2 2 0 0 1 22 16.92z"/>
               </svg>
             </span>
 
@@ -1372,6 +1426,7 @@
 </footer>
 
 <script>
+
 /* =========================================
    NAVIGATION LOGO
 ========================================= */
@@ -1426,7 +1481,7 @@ findImage("text.logo.new", async url => {
   try {
     await navigationLogo.decode();
   } catch {
-    // Image can still render.
+    // Image may still render.
   }
 
   navigationLogo.classList.add("is-loaded");
@@ -1434,7 +1489,7 @@ findImage("text.logo.new", async url => {
 });
 
 /* =========================================
-   MOBILE MENU
+   MOBILE NAVIGATION
 ========================================= */
 
 const menuToggle =
@@ -1479,7 +1534,7 @@ document.querySelectorAll(".nav-links a")
   });
 
 /* =========================================
-   CATEGORY FILTERS
+   CATEGORY FILTERING
 ========================================= */
 
 const filterButtons =
@@ -1494,8 +1549,6 @@ filterButtons.forEach(button => {
 
     const selectedFilter = button.dataset.filter;
 
-    /* ACTIVE BUTTON */
-
     filterButtons.forEach(item => {
 
       const active = item === button;
@@ -1508,8 +1561,6 @@ filterButtons.forEach(button => {
       );
 
     });
-
-    /* FILTER PROJECT CARDS */
 
     cards.forEach(card => {
 
