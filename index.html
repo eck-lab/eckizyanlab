@@ -3,112 +3,1092 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170037">
-<meta name="description" content="ECKIZYANLAB Creative Design Studio">
-<title>ECKIZYANLAB | Creative Studio</title>
+<meta name="description" content="ECKIZYANLAB — Creative Branding and Design Studio. Branding, Visual Identity, Packaging and Digital Design.">
+<title>ECKIZYANLAB | Creative Design Studio</title>
 
-<!-- GLOBAL WEBSITE STYLES -->
-<link rel="stylesheet" href="style.css">
+<style>
+/* ========================================
+   GLOBAL / BRAND
+======================================== */
 
+:root {
+  --page-bg: #170037;
+  --menu-bg: #0b001b;
+  --orange: #fc9203;
+  --white: #ffffff;
+  --muted: #c8b9e0;
+  --card-bg: #2c1057;
+  --border: rgba(255,255,255,.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1200px,90%);
+  margin-inline: auto;
+}
+
+/* ========================================
+   SNOW — LANDING PAGE ONLY
+======================================== */
+
+#landingSnow {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #landingSnow {
+    display: none;
+  }
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--menu-bg);
+  border-bottom: 1px solid var(--orange);
+  box-shadow:
+    0 2px 5px rgba(252,146,3,.12),
+    0 0 8px rgba(252,146,3,.06);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 86px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 255px;
+  flex: 0 0 255px;
+  min-height: 72px;
+}
+
+.nav-logo {
+  display: block;
+  width: 225px;
+  height: 72px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease;
+}
+
+.nav-logo.is-loaded {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--white);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: var(--orange);
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* ========================================
+   SECTION STYLES
+======================================== */
+
+section {
+  padding: 110px 0;
+}
+
+.section-label {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  color: var(--white);
+  font-size: clamp(34px,5vw,64px);
+  line-height: 1.15;
+  margin-bottom: 30px;
+}
+
+.section-description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.accent {
+  color: var(--orange);
+}
+
+/* ========================================
+   BACKGROUND RIBBONS
+======================================== */
+
+.decorated-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--page-bg);
+}
+
+.decorated-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.bg-ribbon {
+  position: absolute;
+  z-index: 0;
+  width: min(38vw,490px);
+  height: auto;
+  pointer-events: none;
+  opacity: .55;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(252,146,3,.22));
+}
+
+.ribbon-top-left {
+  top: 60px;
+  left: -50px;
+}
+
+.ribbon-top-right {
+  top: 60px;
+  right: -50px;
+  transform: scaleX(-1);
+}
+
+.ribbon-bottom-left {
+  bottom: 65px;
+  left: -50px;
+  transform: scaleY(-1);
+}
+
+.ribbon-bottom-right {
+  bottom: 65px;
+  right: -50px;
+  transform: scale(-1,-1);
+}
+
+#about .bg-ribbon,
+#cta .bg-ribbon,
+#contacts .bg-ribbon {
+  width: min(30vw,360px);
+  opacity: .38;
+}
+
+.ribbon-aura {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 22;
+  opacity: .1;
+}
+
+.ribbon-body {
+  fill: none;
+  stroke: url(#ribbonColor);
+  stroke-width: 9;
+  opacity: .55;
+}
+
+.ribbon-edge {
+  fill: none;
+  stroke: #ffcf8b;
+  stroke-width: 1.5;
+  opacity: .75;
+}
+
+.bg-ribbon path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+}
+
+.bg-ribbon.is-visible path {
+  animation: ribbonDraw 3.7s cubic-bezier(.23,.65,.26,1) forwards;
+}
+
+.bg-ribbon.is-visible .ribbon-edge {
+  animation-delay: .2s;
+}
+
+@keyframes ribbonDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+  min-height: calc(100vh - 86px);
+  display: flex;
+  align-items: center;
+  padding: 90px 0;
+  background:
+    radial-gradient(
+      ellipse at 75% 40%,
+      rgba(105,41,148,.22),
+      transparent 55%
+    ),
+    var(--page-bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero-title {
+  margin: 0 0 30px;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  animation: heroFadeDown 1.2s ease-out both;
+}
+
+.hero-title-main {
+  display: block;
+  font-size: clamp(44px,5.5vw,82px);
+  line-height: 1.08;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero-highlight {
+  color: var(--orange);
+}
+
+.hero-title-secondary {
+  display: block;
+  color: var(--white);
+  font-size: clamp(17px,1.8vw,25px);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-top: 16px;
+}
+
+.hero-slogan {
+  color: rgba(255,255,255,.7);
+  font-size: clamp(11px,1.1vw,14px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1.6;
+  margin-bottom: 38px;
+  animation: sloganFadeRight 1.2s ease-out .5s both;
+}
+
+@keyframes heroFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-65px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sloganFadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* HERO LOGO */
+
+.hero-logo-area {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-logo-stage {
+  position: relative;
+  width: min(100%,420px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.hero-logo-stage::before {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(252,146,3,.16),
+    rgba(252,146,3,0) 70%
+  );
+  filter: blur(22px);
+  animation: logoGlow 5s ease-in-out infinite alternate;
+}
+
+.hero-main-logo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(.87);
+  filter: drop-shadow(0 0 15px rgba(252,146,3,.25));
+}
+
+.hero-logo-stage.has-logo .hero-main-logo {
+  animation: heroLogoReveal 2.8s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.hero-logo-fallback {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  font-size: clamp(110px,18vw,220px);
+  font-weight: 900;
+}
+
+.hero-logo-stage.has-logo .hero-logo-fallback {
+  display: none;
+}
+
+@keyframes heroLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(.87);
+    filter: blur(12px);
+  }
+  55% {
+    opacity: .8;
+    transform: scale(1.06);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0) drop-shadow(0 0 12px rgba(252,146,3,.23));
+  }
+}
+
+@keyframes logoGlow {
+  from { opacity: .45; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 32px;
+  border: 1px solid var(--orange);
+  border-radius: 7px;
+  background: var(--orange);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.btn:hover {
+  transform: translateY(-6px) scale(1.035);
+  box-shadow:
+    0 0 7px rgba(255,255,255,.5),
+    0 0 15px rgba(255,255,255,.22),
+    0 7px 16px rgba(0,0,0,.16);
+}
+
+.btn-outline {
+  background: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SERVICE CARDS
+======================================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.card {
+  min-height: 210px;
+  padding: 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.card h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+#services .card {
+  position: relative;
+  z-index: 0;
+  transition:
+    transform .3s ease,
+    background-color .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+#services .card:hover {
+  z-index: 3;
+  background: var(--orange);
+  border-color: white;
+  transform: translateY(-6px) scale(1.035);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.85),
+    0 0 7px rgba(255,255,255,.65),
+    0 0 16px rgba(255,255,255,.27),
+    0 12px 25px rgba(0,0,0,.2);
+}
+
+#services .card:hover h3,
+#services .card:hover p {
+  color: white;
+}
+
+/* ========================================
+   PORTFOLIO PREVIEW
+======================================== */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.project.landing-project {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 360px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  cursor: pointer;
+
+  transition:
+    transform .38s ease,
+    border-color .35s ease,
+    box-shadow .38s ease;
+}
+
+.landing-project-image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.landing-feed-cover {
+  position: absolute;
+  display: block;
+  width: calc(100% * var(--cover-scale,1));
+  height: auto;
+  max-width: none;
+
+  left: var(--cover-x,50%);
+  top: var(--cover-y,0%);
+
+  transform: translate(
+    calc(-1 * var(--cover-x,50%)),
+    calc(-1 * var(--cover-y,0%))
+  );
+
+  transition: transform .55s ease;
+}
+
+/* BLACK ZONE — SELECTED CROP */
+
+.blackzone-preview {
+  --cover-x: 57.04%;
+  --cover-y: 16.56%;
+  --cover-scale: 1.20;
+}
+
+/* HANNAH — TEMPORARY CROP */
+
+.hannah-preview {
+  --cover-x: 50%;
+  --cover-y: 0%;
+  --cover-scale: 1;
+}
+
+.landing-project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 20%,
+    rgba(11,0,27,.2) 45%,
+    rgba(11,0,27,.93) 100%
+  );
+}
+
+.landing-project-content {
+  position: relative;
+  z-index: 2;
+  padding: 30px;
+}
+
+.landing-project-label {
+  display: block;
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.landing-project h3 {
+  color: white;
+  font-size: clamp(21px,2.5vw,29px);
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.landing-project-action {
+  display: inline-block;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.landing-project:hover,
+.landing-project:focus-visible {
+  z-index: 5;
+  transform: translateY(-8px) scale(1.025);
+  border-color: white;
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.8),
+    0 0 8px rgba(255,255,255,.6),
+    0 0 18px rgba(255,255,255,.25),
+    0 12px 25px rgba(0,0,0,.2);
+}
+
+.landing-project:hover .landing-feed-cover {
+  transform:
+    translate(
+      calc(-1 * var(--cover-x,50%)),
+      calc(-1 * var(--cover-y,0%))
+    )
+    scale(1.055);
+}
+
+/* ========================================
+   PACKAGES — TEXT ONLY
+======================================== */
+
+#offers {
+  min-height: 340px;
+}
+
+/* ========================================
+   ABOUT / CTA / CONTACTS
+======================================== */
+
+.cta {
+  text-align: center;
+}
+
+.cta .section-description {
+  margin: 0 auto 30px;
+}
+
+.cta .button-group {
+  justify-content: center;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 51px;
+  padding: 13px 19px;
+  border: 1px solid rgba(252,146,3,.35);
+  border-radius: 10px;
+  background: rgba(44,16,87,.65);
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+
+  transition:
+    color .3s ease,
+    border-color .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.contact-link:hover {
+  color: white;
+  border-color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 0 12px rgba(255,255,255,.25);
+}
+
+.contact-link svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.site-footer {
+  padding: 75px 0 25px;
+  background: var(--menu-bg);
+  border-top: 1px solid rgba(252,146,3,.45);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.2fr;
+  gap: clamp(30px,6vw,95px);
+  align-items: start;
+}
+
+.footer-heading {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 23px;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-list a,
+.footer-social-text {
+  display: inline-block;
+  width: fit-content;
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color .25s, transform .25s;
+}
+
+.footer-list a:hover,
+.footer-social-text:hover {
+  color: white;
+  transform: translateX(3px);
+}
+
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.footer-social-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-bottom {
+  margin-top: 65px;
+  padding-top: 23px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: var(--orange);
+  font-size: 13px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width:900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 30px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--menu-bg);
+    border-bottom: 1px solid var(--orange);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-logo-area {
+    min-height: 300px;
+  }
+
+  .hero-logo-stage {
+    width: min(100%,320px);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .bg-ribbon {
+    width: min(52vw,400px);
+  }
+
+  .footer-grid {
+    gap: 30px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width:600px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .brand {
+    width: 150px;
+    flex-basis: 150px;
+    min-height: 52px;
+  }
+
+  .nav-logo {
+    width: 145px;
+    height: 52px;
+  }
+
+  .nav {
+    min-height: 70px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 75px 0 55px;
+  }
+
+  .hero-grid {
+    gap: 22px;
+  }
+
+  .hero-title-main {
+    font-size: clamp(42px,11vw,60px);
+  }
+
+  .hero-title-secondary {
+    font-size: 17px;
+  }
+
+  .hero-slogan {
+    font-size: 11px;
+  }
+
+  .hero-logo-area {
+    min-height: 245px;
+  }
+
+  .hero-logo-stage {
+    width: min(100%,255px);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 170px;
+    padding: 24px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project.landing-project {
+    min-height: 300px;
+  }
+
+  .landing-project-content {
+    padding: 22px;
+  }
+
+  .landing-project h3 {
+    font-size: 23px;
+  }
+
+  .section-description {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(34px,9vw,48px);
+  }
+
+  .bg-ribbon {
+    width: 55vw;
+    opacity: .32;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-link {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-bottom {
+    margin-top: 45px;
+  }
+
+  #offers {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .bg-ribbon path {
+    stroke-dashoffset: 0;
+  }
+
+  .hero-main-logo {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<!-- ====================================
-   SVG EFFECTS
-==================================== -->
+<!-- ========================================
+     SNOW LAYER — ONLY THIS PAGE
+======================================== -->
 
-<svg
-  width="0"
-  height="0"
-  aria-hidden="true"
-  xmlns="http://www.w3.org/2000/svg"
+<canvas id="landingSnow" aria-hidden="true"></canvas>
+
+<!-- ========================================
+     SHARED SVG GRADIENT
+======================================== -->
+
+<svg width="0" height="0"
   style="position:absolute;overflow:hidden"
->
-<defs>
-
-  <linearGradient
-    id="ribbonColor"
-    x1="0%" y1="0%"
-    x2="100%" y2="100%"
-  >
-    <stop offset="0%" stop-color="#fc9203" stop-opacity=".7"/>
-    <stop offset="35%" stop-color="#fc9203" stop-opacity=".85"/>
-    <stop offset="75%" stop-color="#fc9203" stop-opacity=".55"/>
-    <stop offset="100%" stop-color="#fc9203" stop-opacity="0"/>
-  </linearGradient>
-
-  <linearGradient
-    id="ribbonHighlight"
-    x1="0%" y1="0%"
-    x2="100%" y2="100%"
-  >
-    <stop offset="0%" stop-color="#fc9203"/>
-    <stop offset="50%" stop-color="#fc9203" stop-opacity=".8"/>
-    <stop offset="100%" stop-color="#fc9203" stop-opacity=".15"/>
-  </linearGradient>
-
-  <filter
-    id="ribbonSoftBlur"
-    x="-100%" y="-100%"
-    width="300%" height="300%"
-  >
-    <feGaussianBlur stdDeviation="9"/>
-  </filter>
-
-  <filter
-    id="neonLogoOutline"
-    x="-35%" y="-35%"
-    width="170%" height="170%"
-    color-interpolation-filters="sRGB"
-  >
-    <feMorphology
-      in="SourceAlpha"
-      operator="dilate"
-      radius="2.2"
-      result="expanded"
-    />
-
-    <feComposite
-      in="expanded"
-      in2="SourceAlpha"
-      operator="out"
-      result="edge"
-    />
-
-    <feFlood
-      flood-color="#fc9203"
-      result="orange"
-    />
-
-    <feComposite
-      in="orange"
-      in2="edge"
-      operator="in"
-      result="outline"
-    />
-
-    <feGaussianBlur
-      in="outline"
-      stdDeviation="2"
-      result="softGlow"
-    />
-
-    <feMerge>
-      <feMergeNode in="softGlow"/>
-      <feMergeNode in="outline"/>
-    </feMerge>
-  </filter>
-
-</defs>
+  aria-hidden="true">
+  <defs>
+    <linearGradient id="ribbonColor"
+      x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fc9203"/>
+      <stop offset="48%" stop-color="#e76d19"/>
+      <stop offset="100%" stop-color="#793abc"/>
+    </linearGradient>
+  </defs>
 </svg>
 
-<!-- ====================================
-   HEADER
-==================================== -->
+<!-- ========================================
+     HEADER
+======================================== -->
 
 <header class="header">
-
   <nav class="nav container" aria-label="Main navigation">
 
     <a
@@ -120,304 +1100,170 @@
         id="navigationLogo"
         class="nav-logo"
         alt="ECKIZYANLAB"
-        decoding="async"
-        fetchpriority="high"
       >
     </a>
 
     <button
       class="menu-toggle"
       id="menuToggle"
+      type="button"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="navLinks"
     >☰</button>
 
     <ul class="nav-links" id="navLinks">
-
-      <!-- NEW CHRISTMAS PAGE LINK -->
-
-      <li>
-        <a href="christmas.html">Make a Wish</a>
-      </li>
-
-      <li>
-        <a href="portfolio.html">Portfolio</a>
-      </li>
-
-      <li>
-        <a href="#services">Services</a>
-      </li>
-
-      <li>
-        <a href="#offers">Special Offers</a>
-      </li>
-
-      <li>
-        <a href="#about">About</a>
-      </li>
-
-      <li>
-        <a href="#contacts">Contacts</a>
-      </li>
-
+      <li><a href="christmas.html">Make a Wish</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#offers">Special Offers</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contacts">Contacts</a></li>
     </ul>
 
   </nav>
-
 </header>
 
 <main>
 
-<!-- ====================================
-   HERO
-==================================== -->
+<!-- ========================================
+     HERO
+======================================== -->
 
-<section class="hero decorated-section" id="home">
-
-  <svg
-    class="bg-ribbon ribbon-top-left"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-  </svg>
-
-  <svg
-    class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-  </svg>
-
+<section class="hero" id="home">
   <div class="container hero-grid">
 
     <div class="hero-content">
 
       <h1 class="hero-title">
-
         <span class="hero-title-main">
-          TURNING
-          <span class="hero-highlight">IDEAS</span>
-          INTO
-          <span class="hero-highlight">IDENTITY</span>
+          WE BUILD<br>
+          <span class="hero-highlight">BRANDS.</span>
         </span>
 
         <span class="hero-title-secondary">
-          MORE THAN JUST DESIGN
+          Creative Branding & Design Studio
         </span>
-
       </h1>
 
       <p class="hero-slogan">
-        WE HELP, WE CREATE, WE ELEVATE
+        WE TURN IDEAS INTO POWERFUL BRANDS
       </p>
 
       <div class="button-group">
-
-        <a href="#contacts" class="btn">
-          Apply Now
-        </a>
-
         <a href="portfolio.html" class="btn">
-          View Our Work
+          Explore Portfolio
         </a>
 
+        <a href="#contacts" class="btn btn-outline">
+          Start a Project
+        </a>
       </div>
 
     </div>
 
-    <!-- HERO MAIN LOGO -->
-
     <div class="hero-logo-area">
+      <div class="hero-logo-stage" id="heroLogoStage">
 
-      <div id="heroLogoStage" class="hero-logo-stage">
+        <span class="hero-logo-fallback" aria-hidden="true">E</span>
 
         <img
-          id="mainHeroLogo"
           class="hero-main-logo"
-          alt="ECKIZYANLAB Main Logo"
-          decoding="async"
-          fetchpriority="high"
-        >
-
-        <!-- 28 STRAIGHT GRADIENT REVEAL LINES -->
-
-        <svg
-          class="hero-pencil-svg"
-          viewBox="0 0 600 600"
-          preserveAspectRatio="xMidYMid meet"
-          aria-hidden="true"
-        >
-
-          <defs>
-
-            <linearGradient
-              id="straightPaintGradient"
-              x1="0%" y1="0%"
-              x2="100%" y2="0%"
-            >
-              <stop offset="0%" stop-color="#ffffff" stop-opacity=".78"/>
-              <stop offset="18%" stop-color="#ffffff" stop-opacity="1"/>
-              <stop offset="82%" stop-color="#ffffff" stop-opacity="1"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity=".78"/>
-            </linearGradient>
-
-            <mask
-              id="artisticPaintMask"
-              maskUnits="userSpaceOnUse"
-              x="0" y="0"
-              width="600" height="600"
-              style="mask-type:luminance"
-            >
-              <rect width="600" height="600" fill="black"/>
-              <g id="paintStrokes"></g>
-            </mask>
-
-          </defs>
-
-          <image
-            id="paintedLogoImage"
-            x="0" y="0"
-            width="600" height="600"
-            preserveAspectRatio="xMidYMid meet"
-            mask="url(#artisticPaintMask)"
-          />
-
-        </svg>
-
-        <div
-          id="heroVectorOutline"
-          class="hero-vector-outline"
-          aria-hidden="true"
-        ></div>
-
-        <img
-          id="heroRasterOutline"
-          class="hero-raster-outline"
-          alt=""
-          aria-hidden="true"
+          id="heroMainLogo"
+          alt="ECKIZYANLAB Creative Studio Logo"
         >
 
       </div>
-
     </div>
 
   </div>
-
 </section>
 
-<!-- ====================================
-   SERVICES
-==================================== -->
+<!-- ========================================
+     SERVICES
+======================================== -->
 
 <section id="services" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-top-right ribbon-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
+  <svg class="bg-ribbon ribbon-top-right"
+       viewBox="0 0 700 440"
+       aria-hidden="true">
+    <path class="ribbon-aura"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
 
-    <p class="section-label">
-      What We Do
-    </p>
-
-    <h2 class="section-title">
-      Our Services
-    </h2>
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Our Services</h2>
 
     <p class="section-description">
-      Creative solutions designed to give
-      every brand a distinctive identity.
+      Creative solutions designed to make
+      your brand stand out.
     </p>
 
     <div class="cards">
 
       <article class="card" id="service-branding">
         <h3>Branding</h3>
-        <p>Building unique brands from the ground up.</p>
+        <p>Building distinctive brands from the ground up.</p>
       </article>
 
       <article class="card" id="service-rebranding">
         <h3>Rebranding</h3>
-        <p>Transforming existing brands with a fresh identity.</p>
+        <p>Transforming existing brands for a stronger future.</p>
       </article>
 
       <article class="card" id="service-logo">
         <h3>Logo Design</h3>
-        <p>Creating memorable visual symbols for brands.</p>
-      </article>
-
-      <article class="card" id="service-digital">
-        <h3>Graphic Design</h3>
-        <p>Creative visual communication for your business.</p>
+        <p>Memorable visual symbols with purpose and character.</p>
       </article>
 
       <article class="card" id="service-social">
         <h3>Social Media Design</h3>
-        <p>Distinctive visual content for digital platforms.</p>
+        <p>Creative visual content for a consistent digital presence.</p>
+      </article>
+
+      <article class="card" id="service-digital">
+        <h3>Digital Design</h3>
+        <p>Digital-first creative experiences and visual campaigns.</p>
       </article>
 
       <article class="card" id="service-packaging">
         <h3>Packaging Design</h3>
-        <p>Packaging that expresses brand personality.</p>
+        <p>Packaging that brings the brand experience to life.</p>
       </article>
 
     </div>
 
   </div>
-
 </section>
 
-<!-- ====================================
-   PORTFOLIO PREVIEW
-==================================== -->
+<!-- ========================================
+     PORTFOLIO PREVIEW — UPDATED
+======================================== -->
 
 <section id="portfolio" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-bottom-left ribbon-extra-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
+  <svg class="bg-ribbon ribbon-bottom-left"
+       viewBox="0 0 700 440"
+       aria-hidden="true">
+    <path class="ribbon-aura"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
 
-    <p class="section-label">
-      Selected Work
-    </p>
-
-    <h2 class="section-title">
-      Our Portfolio
-    </h2>
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Our Portfolio</h2>
 
     <p class="section-description">
       Explore our creative projects and brand identities.
@@ -425,101 +1271,140 @@
 
     <div class="portfolio-grid">
 
-      <article class="project">
-        <h3>Project 01</h3>
-      </article>
+      <!-- PROJECT 01 — BLACK ZONE -->
 
-      <article class="project">
-        <h3>Project 02</h3>
-      </article>
+      <a
+        class="project landing-project"
+        href="portfolio.html"
+        aria-label="Explore Black Zone in our portfolio"
+      >
+
+        <div class="landing-project-image">
+          <img
+            class="landing-feed-cover blackzone-preview"
+            src="images/blAck one 1.png"
+            alt="Black Zone Lounge Club Rebranding"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <div class="landing-project-content">
+
+          <span class="landing-project-label">
+            REBRANDING / VISUAL IDENTITY
+          </span>
+
+          <h3>Black Zone Lounge Club</h3>
+
+          <span class="landing-project-action">
+            EXPLORE PORTFOLIO ↗
+          </span>
+
+        </div>
+
+      </a>
+
+      <!-- PROJECT 02 — HANNAH JEWELRY -->
+
+      <a
+        class="project landing-project"
+        href="portfolio.html"
+        aria-label="Explore Hannah Jewelry in our portfolio"
+      >
+
+        <div class="landing-project-image">
+          <img
+            class="landing-feed-cover hannah-preview"
+            src="images/FEED 7.20.26.png"
+            alt="Hannah Jewelry Branding"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <div class="landing-project-content">
+
+          <span class="landing-project-label">
+            BRANDING / VISUAL IDENTITY
+          </span>
+
+          <h3>Hannah Jewelry Branding</h3>
+
+          <span class="landing-project-action">
+            EXPLORE PORTFOLIO ↗
+          </span>
+
+        </div>
+
+      </a>
 
     </div>
 
-  </div>
+    <div class="button-group" style="margin-top:35px">
+      <a href="portfolio.html" class="btn">
+        View All Projects
+      </a>
+    </div>
 
+  </div>
 </section>
 
-<!-- ====================================
-   SPECIAL OFFERS
-==================================== -->
+<!-- ========================================
+     OUR PACKAGES — NO CARDS
+======================================== -->
 
 <section id="offers" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
+  <svg class="bg-ribbon ribbon-top-right"
+       viewBox="0 0 700 440"
+       aria-hidden="true">
+    <path class="ribbon-aura"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
 
-    <p class="section-label">
-      Special Offers
-    </p>
+    <p class="section-label">Special Offers</p>
 
     <h2 class="section-title">
       Our Packages
     </h2>
 
     <p class="section-description">
-      Flexible creative solutions for businesses
-      at different stages of development.
+      Flexible Creative Solutions for Businesses
+      at Different Stages of Development.
     </p>
 
-    <div class="cards">
-
-      <article class="card">
-        <h3>Package 01</h3>
-        <p>Details coming soon.</p>
-      </article>
-
-      <article class="card">
-        <h3>Package 02</h3>
-        <p>Details coming soon.</p>
-      </article>
-
-      <article class="card">
-        <h3>Package 03</h3>
-        <p>Details coming soon.</p>
-      </article>
-
-    </div>
+    <!-- Package 01/02/03 cards removed -->
 
   </div>
-
 </section>
 
-<!-- ====================================
-   ABOUT
-==================================== -->
+<!-- ========================================
+     ABOUT — PRESERVED
+======================================== -->
 
 <section id="about" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-top-left ribbon-extra-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
+  <svg class="bg-ribbon ribbon-top-left"
+       viewBox="0 0 700 440"
+       aria-hidden="true">
+    <path class="ribbon-aura"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
 
-    <p class="section-label">
-      Who We Are
-    </p>
+    <p class="section-label">Who We Are</p>
 
     <h2 class="section-title">
       About ECKIZYANLAB
@@ -532,33 +1417,28 @@
     </p>
 
   </div>
-
 </section>
 
-<!-- ====================================
-   CALL TO ACTION
-==================================== -->
+<!-- ========================================
+     CTA
+======================================== -->
 
 <section class="cta decorated-section" id="cta">
 
-  <svg
-    class="bg-ribbon ribbon-top-right ribbon-extra-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
+  <svg class="bg-ribbon ribbon-top-right"
+       viewBox="0 0 700 440"
+       aria-hidden="true">
+    <path class="ribbon-aura"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
 
-    <p class="section-label">
-      Let's Work Together
-    </p>
+    <p class="section-label">Let's Work Together</p>
 
     <h2 class="section-title">
       HAVE AN IDEA?
@@ -577,37 +1457,30 @@
     </div>
 
   </div>
-
 </section>
 
-<!-- ====================================
-   CONTACTS
-==================================== -->
+<!-- ========================================
+     CONTACTS — UPDATED
+======================================== -->
 
 <section id="contacts" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-bottom-right ribbon-soft"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-body" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
-    <path class="ribbon-edge" pathLength="100"
-      d="M -70 230 C 100 90, 200 40, 350 90 S 510 225, 730 30"/>
+  <svg class="bg-ribbon ribbon-bottom-right"
+       viewBox="0 0 700 440"
+       aria-hidden="true">
+    <path class="ribbon-aura"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge"
+      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
 
-    <p class="section-label">
-      Get In Touch
-    </p>
+    <p class="section-label">Get In Touch</p>
 
-    <h2 class="section-title">
-      Contacts
-    </h2>
+    <h2 class="section-title">Contacts</h2>
 
     <p class="section-description">
       Ready to discuss a creative project?
@@ -616,21 +1489,62 @@
 
     <div class="contact-links">
 
-      <span>Instagram — coming soon</span>
-      <span>Behance — coming soon</span>
-      <span>Email — coming soon</span>
+      <!-- INSTAGRAM -->
+
+      <a
+        class="contact-link"
+        href="https://www.instagram.com/eckizyanlab/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.2"/>
+          <circle cx="12" cy="12" r="4.1"/>
+          <circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        Instagram
+      </a>
+
+      <!-- BEHANCE -->
+
+      <a
+        class="contact-link"
+        href="https://behance.net/annaeckizyan"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 32 24" aria-hidden="true">
+          <path d="M2.5 5.5H10 C15 5.5 15 11.5 11 12 C16 12.5 16 19.5 10 19.5 H2.5Z"/>
+          <path d="M2.5 12H10"/>
+          <path d="M20 4H27"/>
+          <path d="M19 13H29 C29 9 27 8 24 8 C19.5 8 18 11.5 18 14 C18 18 20.5 20 24 20 C26.5 20 28 19 29 17"/>
+        </svg>
+        Behance
+      </a>
+
+      <!-- EMAIL -->
+
+      <a
+        class="contact-link"
+        href="mailto:annaeckizyan@gmail.com"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m2 7 10 7 10-7"/>
+        </svg>
+        annaeckizyan@gmail.com
+      </a>
 
     </div>
 
   </div>
-
 </section>
 
 </main>
 
-<!-- ====================================
-   FOOTER — THREE EQUAL COLUMNS
-==================================== -->
+<!-- ========================================
+     FOOTER
+======================================== -->
 
 <footer class="site-footer">
 
@@ -638,230 +1552,82 @@
 
     <div class="footer-grid">
 
-      <!-- COLUMN 1: NAVIGATION -->
+      <!-- NAVIGATION -->
 
-      <nav
-        class="footer-column"
-        aria-label="Footer navigation"
-      >
+      <nav class="footer-column"
+           aria-label="Footer navigation">
 
-        <h3 class="footer-heading">
-          Navigation
-        </h3>
+        <h3 class="footer-heading">Navigation</h3>
 
         <ul class="footer-list">
-
-          <li>
-            <a href="portfolio.html">
-              Portfolio
-            </a>
-          </li>
-
-          <li>
-            <a href="#offers">
-              Special Offers
-            </a>
-          </li>
-
-          <li>
-            <a href="#about">
-              About
-            </a>
-          </li>
-
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="christmas.html">Make a Wish</a></li>
+          <li><a href="#offers">Special Offers</a></li>
+          <li><a href="#about">About</a></li>
         </ul>
 
       </nav>
 
-      <!-- COLUMN 2: SERVICES -->
+      <!-- SERVICES -->
 
-      <nav
-        class="footer-column"
-        aria-label="Footer services"
-      >
+      <nav class="footer-column"
+           aria-label="Footer services">
 
-        <h3 class="footer-heading">
-          Services
-        </h3>
+        <h3 class="footer-heading">Services</h3>
 
         <ul class="footer-list">
-
-          <li>
-            <a href="#service-branding">
-              Branding
-            </a>
-          </li>
-
-          <li>
-            <a href="#service-rebranding">
-              Rebranding
-            </a>
-          </li>
-
-          <li>
-            <a href="#service-logo">
-              Logo Design
-            </a>
-          </li>
-
-          <li>
-            <a href="#service-social">
-              Social Media Design
-            </a>
-          </li>
-
-          <li>
-            <a href="#service-digital">
-              Digital Design
-            </a>
-          </li>
-
-          <li>
-            <a href="#service-packaging">
-              Packaging Design
-            </a>
-          </li>
-
+          <li><a href="#service-branding">Branding</a></li>
+          <li><a href="#service-rebranding">Rebranding</a></li>
+          <li><a href="#service-logo">Logo Design</a></li>
+          <li><a href="#service-social">Social Media Design</a></li>
+          <li><a href="#service-digital">Digital Design</a></li>
+          <li><a href="#service-packaging">Packaging Design</a></li>
         </ul>
 
       </nav>
 
-      <!-- COLUMN 3: CONTACTS -->
+      <!-- CONTACTS -->
 
-      <div class="footer-column footer-column-contacts">
+      <div class="footer-column">
 
-        <h3 class="footer-heading">
-          Contacts
-        </h3>
+        <h3 class="footer-heading">Contacts</h3>
 
         <div class="footer-socials">
 
-          <!-- INSTAGRAM -->
-
           <div class="footer-social-row">
-
-            <span
-              class="footer-social-icon"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24">
-
-                <rect
-                  x="2.5"
-                  y="2.5"
-                  width="19"
-                  height="19"
-                  rx="5.2"
-                />
-
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4.1"
-                />
-
-                <circle
-                  cx="17.7"
-                  cy="6.5"
-                  r="1.1"
-                  fill="currentColor"
-                  stroke="none"
-                />
-
-              </svg>
-            </span>
-
+            <span class="footer-social-icon" aria-hidden="true">◎</span>
             <a
               class="footer-social-text"
-              href="https://www.instagram.com/eckizyanlab?jplx=MXZ3eDRjZ2VjaGExMA=="
+              href="https://www.instagram.com/eckizyanlab/"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-
+            >Instagram</a>
           </div>
 
-          <!-- BEHANCE -->
-
           <div class="footer-social-row">
-
-            <span
-              class="footer-social-icon"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 32 24">
-
-                <path
-                  d="M2.5 5.5H10
-                  C15 5.5 15 11.5 11 12
-                  C16 12.5 16 19.5 10 19.5
-                  H2.5Z"
-                />
-
-                <path d="M2.5 12H10"/>
-                <path d="M20 4H27"/>
-
-                <path
-                  d="M19 13H29
-                  C29 9 27 8 24 8
-                  C19.5 8 18 11.5 18 14
-                  C18 18 20.5 20 24 20
-                  C26.5 20 28 19 29 17"
-                />
-
-              </svg>
-            </span>
-
+            <span class="footer-social-icon" aria-hidden="true">◈</span>
             <a
               class="footer-social-text"
               href="https://behance.net/annaeckizyan"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Behance
-            </a>
-
+            >Behance</a>
           </div>
 
-          <!-- PHONE -->
+          <div class="footer-social-row">
+            <span class="footer-social-icon" aria-hidden="true">✉</span>
+            <a
+              class="footer-social-text"
+              href="mailto:annaeckizyan@gmail.com"
+            >Email</a>
+          </div>
 
           <div class="footer-social-row">
-
-            <span
-              class="footer-social-icon"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24">
-
-                <path
-                  d="M22 16.92v3
-                  a2 2 0 0 1-2.18 2
-                  19.79 19.79 0 0 1-8.63-3.07
-                  19.5 19.5 0 0 1-6-6
-                  19.79 19.79 0 0 1-3.07-8.67
-                  A2 2 0 0 1 4.11 2h3
-                  a2 2 0 0 1 2 1.72
-                  c.12.96.35 1.9.68 2.81
-                  a2 2 0 0 1-.45 2.11
-                  L8.09 9.91
-                  a16 16 0 0 0 6 6
-                  l1.27-1.25
-                  a2 2 0 0 1 2.11-.45
-                  c.91.33 1.85.56 2.81.68
-                  A2 2 0 0 1 22 16.92z"
-                />
-
-              </svg>
-            </span>
-
+            <span class="footer-social-icon" aria-hidden="true">☎</span>
             <a
               class="footer-social-text"
               href="tel:+37494363667"
-            >
-              +374 94 363667
-            </a>
-
+            >+374 94 363667</a>
           </div>
 
         </div>
@@ -870,17 +1636,13 @@
 
     </div>
 
-    <!-- COPYRIGHT -->
-
     <div class="footer-bottom">
 
       <p>
         © <span id="year"></span> ECKIZYANLAB.
       </p>
 
-      <p>
-        All rights reserved.
-      </p>
+      <p>All rights reserved.</p>
 
     </div>
 
@@ -889,449 +1651,313 @@
 </footer>
 
 <script>
-
-/* ====================================
-   BRAND COLOR
-==================================== */
-
-const BRAND_ORANGE = "#fc9203";
-
-/* ====================================
-   IMAGE FILE FINDER
-==================================== */
+/* ========================================
+   FIND BRAND IMAGE
+======================================== */
 
 function findImage(name, callback) {
-
-  const candidates = [
-    `images/${name}.svg`,
-    `images/${name}.png`,
-    `images/${name}.webp`,
-    `images/${name}.jpg`,
-    `images/${name}.jpeg`,
-    `images/${name}`
+  const extensions = [
+    ".svg", ".png", ".webp",
+    ".jpg", ".jpeg", ""
   ];
 
   let index = 0;
 
-  function tryNext() {
-
-    if (index >= candidates.length) {
+  function next() {
+    if (index >= extensions.length) {
       callback(null);
       return;
     }
 
-    const url = candidates[index++];
+    const url = "images/" + name + extensions[index++];
     const probe = new Image();
 
     probe.onload = () => callback(url);
-    probe.onerror = tryNext;
+    probe.onerror = next;
     probe.src = url;
   }
 
-  tryNext();
+  next();
 }
 
-/* ====================================
-   HEADER LOGO
-   ORIGINAL text.logo.new FILE
-==================================== */
+/* NAV LOGO */
 
 const navigationLogo =
   document.getElementById("navigationLogo");
 
-findImage("text.logo.new", async url => {
-
+findImage("text.logo.new", url => {
   if (!url) {
-    console.warn("Navigation logo not found.");
+    navigationLogo.style.display = "none";
+
+    const fallback = document.createElement("strong");
+    fallback.textContent = "ECKIZYANLAB";
+    fallback.style.color = "#fc9203";
+
+    navigationLogo.parentElement.appendChild(fallback);
     return;
   }
 
   navigationLogo.src = url;
-
-  try {
-    await navigationLogo.decode();
-  } catch {
-    return;
-  }
-
   navigationLogo.classList.add("is-loaded");
-
 });
 
-/* ====================================
-   HERO LOGO ELEMENTS
-==================================== */
+/* HERO LOGO */
 
-const stage =
+const heroMainLogo =
+  document.getElementById("heroMainLogo");
+
+const heroLogoStage =
   document.getElementById("heroLogoStage");
 
-const finalLogo =
-  document.getElementById("mainHeroLogo");
+findImage("logo.new", url => {
+  if (!url) return;
 
-const vectorLayer =
-  document.getElementById("heroVectorOutline");
+  heroMainLogo.onload = () => {
+    heroLogoStage.classList.add("has-logo");
+  };
 
-const rasterLayer =
-  document.getElementById("heroRasterOutline");
-
-const colorImage =
-  document.getElementById("paintedLogoImage");
-
-const paintGroup =
-  document.getElementById("paintStrokes");
-
-const svgNS =
-  "http://www.w3.org/2000/svg";
-
-const reduceMotion =
-  window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-/* ====================================
-   ORIGINAL 28 STRAIGHT
-   GRADIENT REVEAL LINES
-==================================== */
-
-function createPaintAnimation() {
-
-  paintGroup.replaceChildren();
-
-  const rows = 28;
-  const spacing = 600 / rows;
-
-  const thicknessPattern = [
-    34, 27, 36, 29, 38, 26, 35
-  ];
-
-  for (let i = 0; i < rows; i++) {
-
-    const centerY = spacing * (i + .5);
-    const leftToRight = i % 2 === 0;
-
-    const startX = leftToRight ? -40 : 640;
-    const endX = leftToRight ? 640 : -40;
-    const direction = leftToRight ? 1 : -1;
-
-    const corner1X = startX + direction * 175;
-    const corner2X = startX + direction * 355;
-    const corner3X = startX + direction * 510;
-
-    const offset1 = ((i % 4) - 1.5) * 2.5;
-    const offset2 = ((i % 3) - 1) * 3.5;
-
-    const points = [
-      `${startX},${centerY}`,
-      `${corner1X},${centerY + offset1}`,
-      `${corner2X},${centerY + offset2}`,
-      `${corner3X},${centerY - offset1}`,
-      `${endX},${centerY}`
-    ].join(" ");
-
-    const line =
-      document.createElementNS(
-        svgNS,
-        "polyline"
-      );
-
-    line.setAttribute("points", points);
-    line.setAttribute("fill", "none");
-
-    line.setAttribute(
-      "stroke",
-      "url(#straightPaintGradient)"
-    );
-
-    const thickness =
-      thicknessPattern[i % thicknessPattern.length];
-
-    line.setAttribute(
-      "stroke-width",
-      String(thickness)
-    );
-
-    line.setAttribute("pathLength", "100");
-    line.setAttribute("stroke-linecap", "butt");
-    line.setAttribute("stroke-linejoin", "miter");
-
-    line.classList.add("pencil-stroke");
-
-    line.style.setProperty(
-      "--paint-delay",
-      `${1.83 + i * .067}s`
-    );
-
-    paintGroup.appendChild(line);
-  }
-}
-
-/* ====================================
-   ORIGINAL SVG NEON OUTLINE
-==================================== */
-
-async function createVectorOutline(url) {
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("SVG loading failed");
-  }
-
-  const source = await response.text();
-
-  const doc = new DOMParser().parseFromString(
-    source,
-    "image/svg+xml"
-  );
-
-  if (
-    doc.documentElement.localName !== "svg" ||
-    doc.querySelector("parsererror")
-  ) {
-    throw new Error("Invalid SVG");
-  }
-
-  const svg =
-    document.importNode(
-      doc.documentElement,
-      true
-    );
-
-  svg.querySelectorAll(
-    "script,foreignObject,image,style"
-  ).forEach(node => node.remove());
-
-  svg.querySelectorAll("*").forEach(node => {
-
-    for (const attr of [...node.attributes]) {
-      if (attr.name.toLowerCase().startsWith("on")) {
-        node.removeAttribute(attr.name);
-      }
-    }
-
-  });
-
-  if (!svg.hasAttribute("viewBox")) {
-
-    const w = parseFloat(svg.getAttribute("width"));
-    const h = parseFloat(svg.getAttribute("height"));
-
-    if (w > 0 && h > 0) {
-      svg.setAttribute(
-        "viewBox",
-        `0 0 ${w} ${h}`
-      );
-    }
-  }
-
-  const shapes = [
-    ...svg.querySelectorAll(
-      "path,rect,circle,ellipse,line,polyline,polygon"
-    )
-  ].filter(el => !el.closest(
-    "defs,mask,clipPath,pattern,symbol,marker"
-  ));
-
-  if (!shapes.length) {
-    throw new Error("No vector shapes");
-  }
-
-  const box = svg.viewBox.baseVal;
-
-  const size = Math.max(
-    box.width || 500,
-    box.height || 500
-  );
-
-  shapes.forEach((shape, index) => {
-
-    shape.classList.add("trace-line");
-    shape.setAttribute("pathLength", "100");
-
-    shape.style.setProperty(
-      "fill",
-      "none",
-      "important"
-    );
-
-    shape.style.setProperty(
-      "stroke",
-      BRAND_ORANGE,
-      "important"
-    );
-
-    shape.style.setProperty(
-      "stroke-width",
-      String(Math.max(size * .0025, .8)),
-      "important"
-    );
-
-    shape.style.setProperty(
-      "vector-effect",
-      "non-scaling-stroke"
-    );
-
-    shape.style.setProperty(
-      "filter",
-      `drop-shadow(0 0 3px ${BRAND_ORANGE})`
-    );
-
-    shape.style.setProperty(
-      "--trace-delay",
-      `${.2 + Math.min(index * .022, .45)}s`
-    );
-
-  });
-
-  vectorLayer.replaceChildren(svg);
-  rasterLayer.style.display = "none";
-}
-
-/* ====================================
-   LOAD ORIGINAL HERO MAIN LOGO
-==================================== */
-
-findImage("main.logo", async url => {
-
-  if (!url) {
-    console.warn("Main hero logo not found.");
-    return;
-  }
-
-  finalLogo.src = url;
-
-  try {
-    await finalLogo.decode();
-  } catch {
-    return;
-  }
-
-  colorImage.setAttribute("href", url);
-  createPaintAnimation();
-
-  const isSvg =
-    url.toLowerCase().endsWith(".svg");
-
-  if (isSvg && !reduceMotion) {
-
-    try {
-      await createVectorOutline(url);
-    } catch {
-      vectorLayer.style.display = "none";
-      rasterLayer.src = url;
-    }
-
-  } else {
-
-    vectorLayer.style.display = "none";
-    rasterLayer.src = url;
-
-  }
-
-  stage.classList.add("has-logo");
-
-  if (reduceMotion) {
-
-    finalLogo.style.opacity = "1";
-
-  } else {
-
-    requestAnimationFrame(() => {
-      stage.classList.add("animate");
-    });
-
-  }
-
+  heroMainLogo.src = url;
 });
 
-/* ====================================
-   MOBILE MENU
-==================================== */
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
 
-const toggle =
+const menuToggle =
   document.getElementById("menuToggle");
 
-const links =
+const navLinks =
   document.getElementById("navLinks");
 
 function setMenu(open) {
+  navLinks.classList.toggle("open", open);
 
-  links.classList.toggle("open", open);
-
-  toggle.setAttribute(
-    "aria-expanded",
-    String(open)
+  menuToggle.setAttribute(
+    "aria-expanded", String(open)
   );
 
-  toggle.setAttribute(
+  menuToggle.setAttribute(
     "aria-label",
     open ? "Close navigation" : "Open navigation"
   );
 
-  toggle.textContent = open ? "×" : "☰";
+  menuToggle.textContent = open ? "×" : "☰";
 }
 
-toggle.addEventListener("click", () => {
-  setMenu(!links.classList.contains("open"));
+menuToggle.addEventListener("click", () => {
+  setMenu(!navLinks.classList.contains("open"));
 });
 
 document.querySelectorAll(".nav-links a")
   .forEach(link => {
-
-    link.addEventListener("click", () => {
-      setMenu(false);
-    });
-
+    link.addEventListener("click", () => setMenu(false));
   });
 
-/* ====================================
-   FOOTER YEAR
-==================================== */
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setMenu(false);
+});
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* ====================================
-   RIBBONS ON SCROLL
-==================================== */
+/* ========================================
+   RIBBON SCROLL ANIMATION
+======================================== */
 
 const ribbons =
   document.querySelectorAll(".bg-ribbon");
 
 if ("IntersectionObserver" in window) {
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-
+  const ribbonObserver = new IntersectionObserver(
+    entries => {
       entries.forEach(entry => {
-
         if (entry.isIntersecting) {
-
           entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-
+          ribbonObserver.unobserve(entry.target);
         }
-
       });
-
     },
     {
-      threshold: .05,
-      rootMargin: "0px 0px 80px 0px"
+      threshold: .12
     }
   );
 
   ribbons.forEach(ribbon => {
-    observer.observe(ribbon);
+    ribbonObserver.observe(ribbon);
   });
-
 } else {
-
   ribbons.forEach(ribbon => {
     ribbon.classList.add("is-visible");
   });
-
 }
+
+/* ========================================
+   SNOW ANIMATION — INDEX.HTML ONLY
+
+   Lightweight canvas snow:
+   - Small white flakes
+   - Different sizes and speeds
+   - Slight horizontal drift
+   - Pointer events disabled
+   - Reduced motion respected
+======================================== */
+
+(function initLandingSnow() {
+
+  const canvas =
+    document.getElementById("landingSnow");
+
+  if (!canvas) return;
+
+  const reduceMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+  if (reduceMotion.matches) return;
+
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let animationId = null;
+  let lastTime = 0;
+
+  function random(min,max) {
+    return min + Math.random() * (max-min);
+  }
+
+  function createFlake(randomY = false) {
+    return {
+      x: random(0,width),
+      y: randomY ? random(0,height) : -10,
+      radius: random(.8,2.8),
+      speed: random(13,36),
+      drift: random(-10,10),
+      phase: random(0,Math.PI*2),
+      sway: random(5,17),
+      opacity: random(.35,.85)
+    };
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    );
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.round(width*dpr);
+    canvas.height = Math.round(height*dpr);
+
+    canvas.style.width = width+"px";
+    canvas.style.height = height+"px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const count = Math.min(
+      85,
+      Math.max(
+        24,
+        Math.round(width*height/18000)
+      )
+    );
+
+    flakes = Array.from(
+      {length:count},
+      () => createFlake(true)
+    );
+  }
+
+  function draw(now) {
+    if (document.hidden) {
+      lastTime = now;
+      animationId = requestAnimationFrame(draw);
+      return;
+    }
+
+    const delta = Math.min(
+      (now-lastTime)/1000 || .016,
+      .05
+    );
+
+    lastTime = now;
+
+    ctx.clearRect(0,0,width,height);
+
+    flakes.forEach((flake,index) => {
+      flake.y += flake.speed*delta;
+      flake.x += flake.drift*delta;
+      flake.phase += delta*.85;
+
+      const swayX =
+        Math.sin(flake.phase)*flake.sway;
+
+      const x = flake.x+swayX;
+
+      ctx.beginPath();
+      ctx.arc(
+        x,
+        flake.y,
+        flake.radius,
+        0,
+        Math.PI*2
+      );
+
+      ctx.fillStyle =
+        "rgba(255,255,255,"+
+        flake.opacity+
+        ")";
+
+      ctx.fill();
+
+      if (
+        flake.y > height+10 ||
+        flake.x > width+30 ||
+        flake.x < -30
+      ) {
+        flakes[index] = createFlake(false);
+      }
+    });
+
+    animationId = requestAnimationFrame(draw);
+  }
+
+  resizeCanvas();
+
+  window.addEventListener(
+    "resize",
+    resizeCanvas,
+    {passive:true}
+  );
+
+  animationId = requestAnimationFrame(draw);
+
+  reduceMotion.addEventListener?.(
+    "change",
+    event => {
+      if (event.matches) {
+        cancelAnimationFrame(animationId);
+        ctx.clearRect(0,0,width,height);
+        canvas.style.display = "none";
+      } else {
+        canvas.style.display = "block";
+        lastTime = performance.now();
+        animationId = requestAnimationFrame(draw);
+      }
+    }
+  );
+
+})();
+
+/* ========================================
+   COPYRIGHT YEAR
+======================================== */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 </script>
 
