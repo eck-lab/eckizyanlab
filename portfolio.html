@@ -5,1592 +5,706 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170037">
-
-<meta
-  name="description"
-  content="ECKIZYANLAB Portfolio — Branding, Rebranding, Packaging, Jewelry Branding, Visual Identity and Social Media Design."
->
-
-<title>Portfolio | ECKIZYANLAB</title>
-
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Day Rush Branding — a creative branding project by ECKIZYANLAB.">
+<title>Day Rush Branding | ECKIZYANLAB</title>
 
 <style>
-
-/* =========================================
-   ECKIZYANLAB PORTFOLIO
-========================================= */
-
 :root {
-  --portfolio-purple: #170037;
-  --portfolio-orange: #fc9203;
-  --portfolio-muted: #c8b9e0;
+  --purple: #170037;
+  --dark: #0b001b;
+  --orange: #fc9203;
+  --muted: #c8b9e0;
 }
 
-.portfolio-page {
-  min-height: 100vh;
-  background: var(--portfolio-purple);
+* {
+  box-sizing: border-box;
 }
 
-/* =========================================
-   INTRO
-========================================= */
-
-.portfolio-intro {
-  padding: 100px 0 52px;
-  text-align: center;
-}
-
-.portfolio-intro .section-label {
-  margin-bottom: 19px;
-}
-
-.portfolio-heading {
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
   color: #fff;
-  font-size: clamp(46px, 7vw, 96px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  line-height: 1.05;
-  margin: 0 0 24px;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.portfolio-heading span {
-  color: var(--portfolio-orange);
+button, a {
+  font: inherit;
 }
 
-.portfolio-intro-description {
-  max-width: 660px;
-  margin: 0 auto;
-  color: var(--portfolio-muted);
-  font-size: 17px;
-  line-height: 1.8;
-}
-
-/* =========================================
-   CATEGORY FILTERS
-========================================= */
-
-.portfolio-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 13px;
-  margin: 0 auto 48px;
-}
-
-.portfolio-filter {
-  appearance: none;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 50px;
-  background: #2c1057;
-  color: var(--portfolio-orange);
-  padding: 12px 22px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-
-  transition:
-    background .3s ease,
-    color .3s ease,
-    transform .3s ease,
-    box-shadow .3s ease,
-    border-color .3s ease;
-}
-
-.portfolio-filter:hover {
-  color: #fff;
-  border-color: rgba(255,255,255,.8);
-  transform: translateY(-4px);
-
-  box-shadow:
-    0 0 7px rgba(255,255,255,.35),
-    0 0 14px rgba(255,255,255,.15);
-}
-
-.portfolio-filter.is-active {
-  background: var(--portfolio-orange);
-  border-color: var(--portfolio-orange);
-  color: #fff;
-}
-
-.portfolio-filter:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-
-/* =========================================
-   EDITORIAL GRID
-========================================= */
-
-.portfolio-gallery-section {
-  padding: 0 0 115px;
-}
-
-.editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-auto-flow: row dense;
-  grid-auto-rows: 80px;
-  gap: 22px;
-  align-items: stretch;
-}
-
-/* =========================================
-   PROJECT CARDS
-========================================= */
-
-.portfolio-item {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  isolation: isolate;
-
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 16px;
-  background: #2c1057;
-
-  transition:
-    transform .38s cubic-bezier(.2,.7,.2,1),
-    border-color .35s ease,
-    box-shadow .38s ease;
-}
-
-.portfolio-item.is-clickable {
+button {
   cursor: pointer;
 }
 
-/* WHITE NEON HOVER */
+/* MAIN VIEWER */
 
-.portfolio-item:hover,
-.portfolio-item:focus-within {
-  transform: translateY(-9px) scale(1.035);
-  border-color: #fff;
-  z-index: 10;
-
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,.85),
-    0 0 7px rgba(255,255,255,.65),
-    0 0 16px rgba(255,255,255,.27),
-    0 12px 25px rgba(0,0,0,.20);
-}
-
-/* =========================================
-   CARD SIZES
-========================================= */
-
-/* PROJECT 01 & 03 — WIDE */
-
-.portfolio-item.size-wide {
-  grid-column: span 4;
-  grid-row: span 4;
-}
-
-/* PROJECT 02 — NARROW */
-
-.portfolio-item.size-narrow {
-  grid-column: span 2;
-  grid-row: span 4;
-}
-
-/* STANDARD CARD */
-
-.portfolio-item.size-half {
-  grid-column: span 3;
-  grid-row: span 3;
-}
-
-/* STANDARD SMALL CARD */
-
-.portfolio-item.size-small {
-  grid-column: span 2;
-  grid-row: span 3;
-}
-
-/* =========================================
-   PROJECT 04 — HANNAH
-   ENLARGED HEIGHT
-========================================= */
-
-.editorial-grid > .portfolio-item:nth-child(4) {
-  grid-column: span 3;
-  grid-row: span 4;
-}
-
-/* =========================================
-   PROJECT 05 — TOLMA
-   LONGER VERTICAL CARD
-========================================= */
-
-.editorial-grid > .portfolio-item:nth-child(5) {
-  grid-column: span 2;
-  grid-row: span 5;
-}
-
-.portfolio-item.is-hidden {
-  display: none !important;
-}
-
-/* =========================================
-   PROJECT IMAGE CONTAINERS
-========================================= */
-
-.project-visual {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.project-visual img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* =========================================
-   COVER EDITOR POSITIONING
-========================================= */
-
-/*
-  Matches the custom settings selected
-  inside cover-editor.html.
-
-  Original full feeds are not modified.
-*/
-
-.project-visual img.feed-cover {
-  position: absolute;
-
-  width: calc(100% * var(--cover-scale, 1));
-  height: auto;
-  max-width: none;
-
-  left: var(--cover-x, 50%);
-  top: var(--cover-y, 0%);
-
-  object-fit: initial;
-
-  transform: translate(
-    calc(-1 * var(--cover-x, 50%)),
-    calc(-1 * var(--cover-y, 0%))
-  );
-
-  transition: transform .5s ease;
-}
-
-/* =========================================
-   PROJECT 01 — BLACK ZONE
-========================================= */
-
-.blackzone-cover {
-  --cover-x: 57.04%;
-  --cover-y: 16.56%;
-  --cover-scale: 1.20;
-}
-
-/* =========================================
-   PROJECT 02 — IGAMING
-========================================= */
-
-.igaming-cover {
-  --cover-x: 46.80%;
-  --cover-y: 84.49%;
-  --cover-scale: 1.80;
-}
-
-/* =========================================
-   PROJECT 03 — ARARAT
-========================================= */
-
-.ararat-cover {
-  --cover-x: 50.47%;
-  --cover-y: 39.25%;
-  --cover-scale: 1.15;
-}
-
-/* =========================================
-   PROJECT 04 — HANNAH JEWELRY
-   TEMPORARY COVER SETTINGS
-========================================= */
-
-.hannah-cover {
-  --cover-x: 50%;
-  --cover-y: 0%;
-  --cover-scale: 1;
-}
-
-/* =========================================
-   PROJECT 05 — TOLMA ROLLS
-========================================= */
-
-.tolma-cover {
-  --cover-x: 59.29%;
-  --cover-y: 51.82%;
-  --cover-scale: 1.16;
-}
-
-/* =========================================
-   IMAGE HOVER
-========================================= */
-
-.portfolio-item:hover .project-visual img.feed-cover {
-  transform:
-    translate(
-      calc(-1 * var(--cover-x, 50%)),
-      calc(-1 * var(--cover-y, 0%))
-    )
-    scale(1.075);
-}
-
-/* =========================================
-   FUTURE PROJECT PLACEHOLDERS
-========================================= */
-
-.project-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.project-placeholder::before {
-  content: "";
-  position: absolute;
-  width: 67%;
-  aspect-ratio: 1;
-
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 23%;
-  transform: rotate(26deg);
-
-  transition:
-    transform .55s ease,
-    border-color .4s ease;
-}
-
-.project-placeholder::after {
-  content: "";
-  position: absolute;
-  width: 36%;
-  aspect-ratio: 1;
-
-  border: 2px solid rgba(252,146,3,.65);
-  border-radius: 50%;
-
-  box-shadow: 0 0 30px rgba(252,146,3,.13);
-}
-
-.portfolio-item:hover .project-placeholder::before {
-  transform: rotate(36deg) scale(1.12);
-  border-color: rgba(255,255,255,.5);
-}
-
-.project-placeholder-mark {
-  position: relative;
-  z-index: 1;
-  color: rgba(255,255,255,.68);
-  font-size: clamp(22px,3vw,46px);
-  font-weight: 800;
-  letter-spacing: -2px;
-}
-
-.theme-deep {
-  background:
-    radial-gradient(
-      ellipse at 75% 70%,
-      rgba(156,67,255,.32),
-      transparent 60%
-    ),
-    linear-gradient(120deg,#170037,#35145c);
-}
-
-/* =========================================
-   PROJECT TEXT OVERLAY
-========================================= */
-
-.project-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-
+.project-viewer {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+/* TOP TOOLBAR */
+
+.viewer-toolbar {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  min-height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 13px clamp(14px,3vw,40px);
+  background: rgba(23,0,55,.97);
+  border-bottom: 1px solid rgba(252,146,3,.3);
+}
+
+.viewer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.viewer-brand a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.viewer-brand a span {
+  color: var(--orange);
+}
+
+.viewer-project-name {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+/* CONTROLS */
+
+.viewer-controls {
+  display: flex;
+  align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-  padding: clamp(19px,2.5vw,34px);
+.viewer-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 41px;
+  height: 41px;
+  padding: 0 13px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 8px;
+  background: #35145c;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
 
-  background: linear-gradient(
-    to bottom,
-    transparent 25%,
-    rgba(11,0,27,.16) 46%,
-    rgba(11,0,27,.91) 100%
+.viewer-control:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: white;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.7),
+    0 0 8px rgba(255,255,255,.55),
+    0 0 16px rgba(255,255,255,.2);
+}
+
+.viewer-control:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.viewer-control:focus-visible,
+.viewer-back:focus-visible,
+.viewer-brand a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.zoom-level {
+  min-width: 55px;
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.viewer-back {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 41px;
+  padding: 0 17px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.viewer-back:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 14px rgba(252,146,3,.45);
+}
+
+/* PROJECT PRESENTATION */
+
+.viewer-scroller {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #26103e,
+    #0b001b 75%
   );
 }
 
-.project-number {
-  color: var(--portfolio-orange);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
+.image-track {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 100%;
+  width: max-content;
 }
 
-.project-name {
-  color: #fff;
-  font-size: clamp(19px,2.3vw,30px);
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0 0 7px;
-}
-
-.project-category {
-  color: var(--portfolio-muted);
-  font-size: 13px;
-  margin: 0;
-}
-
-.project-number,
-.project-name,
-.project-category {
-  transition: transform .35s ease;
-}
-
-.portfolio-item:hover .project-number,
-.portfolio-item:hover .project-name,
-.portfolio-item:hover .project-category {
-  transform: translateY(-5px);
-}
-
-/* =========================================
-   CLICKABLE PROJECT CARDS
-========================================= */
-
-.project-card-link {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
+.viewer-image {
   display: block;
-  cursor: pointer;
+  width: auto;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.project-card-link:focus-visible {
-  outline: 3px solid var(--portfolio-orange);
-  outline-offset: -5px;
-  border-radius: 14px;
+.viewer-image[hidden],
+.viewer-message[hidden] {
+  display: none;
 }
 
-/* =========================================
-   BOTTOM CTA
-========================================= */
+/* LOADING */
 
-.portfolio-end {
-  padding: 72px 0 95px;
+.viewer-message {
+  max-width: 600px;
+  margin: 75px auto;
+  padding: 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
   text-align: center;
-  background: var(--portfolio-purple);
 }
 
-.portfolio-end h2 {
-  color: #fff;
-  font-size: clamp(32px,5vw,58px);
-  line-height: 1.15;
-  margin-bottom: 22px;
+.viewer-message strong {
+  display: block;
+  margin-bottom: 12px;
+  color: white;
+  font-size: 23px;
 }
 
-.portfolio-end h2 span {
-  color: var(--portfolio-orange);
+.viewer-message code {
+  color: var(--orange);
+  overflow-wrap: anywhere;
 }
 
-.portfolio-end p {
-  color: var(--portfolio-muted);
-  margin-bottom: 32px;
+/* SCROLL HINT */
+
+.viewer-hint {
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  bottom: 18px;
+  max-width: 90%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 100px;
+  background: rgba(23,0,55,.94);
+  color: #e0d3f1;
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity .35s ease;
 }
 
-/* =========================================
-   TABLET
-========================================= */
-
-@media(max-width:900px) {
-
-  .portfolio-intro {
-    padding-top: 75px;
-  }
-
-  .editorial-grid {
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    grid-auto-rows: 72px;
-    gap: 16px;
-  }
-
-  .portfolio-item.size-wide,
-  .portfolio-item.size-half {
-    grid-column: span 2;
-    grid-row: span 4;
-  }
-
-  .portfolio-item.size-narrow,
-  .portfolio-item.size-small {
-    grid-column: span 2;
-    grid-row: span 3;
-  }
-
-  /* HANNAH — TALLER */
-
-  .editorial-grid > .portfolio-item:nth-child(4) {
-    grid-column: span 2;
-    grid-row: span 4;
-  }
-
-  /* TOLMA — LONGER */
-
-  .editorial-grid > .portfolio-item:nth-child(5) {
-    grid-column: span 2;
-    grid-row: span 5;
-  }
-
+.viewer-hint.is-hidden {
+  opacity: 0;
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/* MOBILE */
 
-@media(max-width:600px) {
-
-  .portfolio-intro {
-    padding: 64px 0 36px;
-  }
-
-  .portfolio-heading {
-    font-size: clamp(37px,10vw,58px);
-    letter-spacing: -1px;
-  }
-
-  .portfolio-intro-description {
-    font-size: 15px;
-  }
-
-  .portfolio-filters {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 5px 3px 12px;
-    margin-bottom: 30px;
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .portfolio-filter {
-    flex-shrink: 0;
-    font-size: 12px;
-    padding: 10px 16px;
-  }
-
-  .editorial-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    grid-auto-rows: 92px;
+@media (max-width: 760px) {
+  .viewer-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 13px 10px;
     gap: 12px;
   }
 
-  .portfolio-item.size-wide,
-  .portfolio-item.size-half {
-    grid-column: span 2;
-    grid-row: span 3;
+  .viewer-brand {
+    align-items: center;
+    text-align: center;
   }
 
-  .portfolio-item.size-narrow,
-  .portfolio-item.size-small {
-    grid-column: span 1;
-    grid-row: span 3;
+  .viewer-brand a {
+    font-size: 16px;
   }
 
-  /* PROJECT 04 — HANNAH */
-
-  .editorial-grid > .portfolio-item:nth-child(4) {
-    grid-column: span 2;
-    grid-row: span 4;
-  }
-
-  /* PROJECT 05 — TOLMA */
-
-  .editorial-grid > .portfolio-item:nth-child(5) {
-    grid-column: span 1;
-    grid-row: span 4;
-  }
-
-  .portfolio-item {
-    border-radius: 12px;
-  }
-
-  .project-overlay {
-    padding: 15px;
-  }
-
-  .project-name {
-    font-size: 17px;
-  }
-
-  .project-category {
-    font-size: 11px;
-  }
-
-  .project-number {
+  .viewer-project-name {
     font-size: 10px;
-    margin-bottom: 5px;
   }
 
-  .project-placeholder-mark {
-    font-size: 23px;
+  .viewer-controls {
+    justify-content: center;
+    gap: 6px;
   }
 
-  .portfolio-item:hover {
-    transform: translateY(-5px) scale(1.018);
+  .viewer-control {
+    min-width: 37px;
+    height: 37px;
+    padding: 0 10px;
+    font-size: 12px;
   }
 
-  .portfolio-gallery-section {
-    padding-bottom: 60px;
+  .viewer-back {
+    min-height: 37px;
+    padding: 0 12px;
+    font-size: 12px;
   }
 
-  .portfolio-end {
-    padding: 55px 0 75px;
+  .zoom-level {
+    min-width: 45px;
   }
 
+  .viewer-hint {
+    font-size: 10px;
+  }
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media(max-width:360px) {
-
-  .editorial-grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 220px;
-  }
-
-  .editorial-grid .portfolio-item,
-  .editorial-grid > .portfolio-item:nth-child(4),
-  .editorial-grid > .portfolio-item:nth-child(5) {
-    grid-column: span 1;
-    grid-row: span 1;
-  }
-
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media(prefers-reduced-motion:reduce) {
-
-  .portfolio-item,
-  .portfolio-item *,
-  .portfolio-filter {
+@media (prefers-reduced-motion: reduce) {
+  .viewer-control,
+  .viewer-back,
+  .viewer-hint {
     transition: none !important;
   }
-
 }
 </style>
 </head>
 
 <body>
 
-<!-- =========================================
-   HEADER
-========================================= -->
+<main class="project-viewer" id="projectViewer">
 
-<header class="header">
+  <!-- TOOLBAR -->
 
-  <nav class="nav container" aria-label="Main navigation">
+  <header class="viewer-toolbar">
 
-    <a
-      href="index.html#home"
-      class="brand"
-      aria-label="ECKIZYANLAB Home"
+    <div class="viewer-brand">
+      <a href="index.html">
+        ECKIZYAN<span>LAB</span>
+      </a>
+
+      <span class="viewer-project-name">
+        DAY RUSH BRANDING
+      </span>
+    </div>
+
+    <div class="viewer-controls">
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="zoomOut"
+        aria-label="Zoom out"
+        disabled
+      >−</button>
+
+      <span
+        class="zoom-level"
+        id="zoomLevel"
+      >100%</span>
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="zoomIn"
+        aria-label="Zoom in"
+        disabled
+      >+</button>
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="zoomReset"
+        disabled
+      >Reset</button>
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="fullscreenButton"
+      >Fullscreen</button>
+
+      <a class="viewer-back" href="portfolio.html">
+        ← Portfolio
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- DAY RUSH FULL FEED -->
+
+  <section
+    class="viewer-scroller"
+    id="viewerScroller"
+    aria-label="Day Rush Branding project presentation"
+  >
+
+    <div
+      class="viewer-message"
+      id="viewerMessage"
+      role="status"
     >
+      <strong>DAY RUSH BRANDING</strong>
+      Loading project presentation...
+    </div>
+
+    <div class="image-track" id="imageTrack">
+
       <img
-        id="navigationLogo"
-        class="nav-logo"
-        alt="ECKIZYANLAB"
-        decoding="async"
+        id="projectImage"
+        class="viewer-image"
+        src="images/dyrush - Copy.png"
+        alt="Day Rush Branding full project feed"
+        draggable="false"
+        hidden
       >
-    </a>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="navLinks"
-    >
-      ☰
-    </button>
-
-    <ul class="nav-links" id="navLinks">
-
-      <li>
-        <a href="christmas.html">
-          Make a Wish
-        </a>
-      </li>
-
-      <li>
-        <a href="portfolio.html" aria-current="page">
-          Portfolio
-        </a>
-      </li>
-
-      <li>
-        <a href="index.html#services">
-          Services
-        </a>
-      </li>
-
-      <li>
-        <a href="index.html#offers">
-          Special Offers
-        </a>
-      </li>
-
-      <li>
-        <a href="index.html#about">
-          About
-        </a>
-      </li>
-
-      <li>
-        <a href="index.html#contacts">
-          Contacts
-        </a>
-      </li>
-
-    </ul>
-
-  </nav>
-
-</header>
-
-<!-- =========================================
-   MAIN PORTFOLIO
-========================================= -->
-
-<main class="portfolio-page">
-
-  <!-- INTRO -->
-
-  <section class="portfolio-intro">
-
-    <div class="container">
-
-      <p class="section-label">
-        SELECTED WORK / CREATIVE PROJECTS
-      </p>
-
-      <h1 class="portfolio-heading">
-        OUR <span>PORTFOLIO.</span>
-      </h1>
-
-      <p class="portfolio-intro-description">
-        Ideas transformed into visual experiences.
-        Explore our selected branding, design
-        and creative projects.
-      </p>
 
     </div>
 
   </section>
 
-  <!-- =====================================
-       PROJECT GALLERY
-  ===================================== -->
-
-  <section class="portfolio-gallery-section">
-
-    <div class="container">
-
-      <!-- FILTER BUTTONS -->
-
-      <div
-        class="portfolio-filters"
-        role="group"
-        aria-label="Filter projects by category"
-      >
-
-        <button
-          type="button"
-          class="portfolio-filter is-active"
-          data-filter="all"
-          aria-pressed="true"
-        >
-          All Works
-        </button>
-
-        <button
-          type="button"
-          class="portfolio-filter"
-          data-filter="branding"
-          aria-pressed="false"
-        >
-          Branding
-        </button>
-
-        <button
-          type="button"
-          class="portfolio-filter"
-          data-filter="packaging"
-          aria-pressed="false"
-        >
-          Packaging
-        </button>
-
-        <button
-          type="button"
-          class="portfolio-filter"
-          data-filter="logo"
-          aria-pressed="false"
-        >
-          Logo Design
-        </button>
-
-        <button
-          type="button"
-          class="portfolio-filter"
-          data-filter="digital"
-          aria-pressed="false"
-        >
-          Digital Design
-        </button>
-
-        <button
-          type="button"
-          class="portfolio-filter"
-          data-filter="social"
-          aria-pressed="false"
-        >
-          Social Media
-        </button>
-
-      </div>
-
-      <!-- =====================================
-           EDITORIAL PROJECT GRID
-      ===================================== -->
-
-      <div class="editorial-grid" id="portfolioGrid">
-
-        <!-- =================================
-             PROJECT 01 — BLACK ZONE
-        ================================= -->
-
-        <article
-          class="portfolio-item size-wide is-clickable"
-          data-category="branding"
-        >
-
-          <div class="project-visual">
-
-            <img
-              class="feed-cover blackzone-cover"
-              src="images/blAck one 1.png"
-              alt="Black Zone Lounge Club Rebranding Project"
-              loading="eager"
-              decoding="async"
-            >
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 01
-            </span>
-
-            <h2 class="project-name">
-              Black Zone Lounge Club
-            </h2>
-
-            <p class="project-category">
-              Rebranding / Visual Identity
-            </p>
-
-          </div>
-
-          <a
-            class="project-card-link"
-            href="black-zone.html"
-            aria-label="View Black Zone Lounge Club Rebranding Project"
-          ></a>
-
-        </article>
-
-        <!-- =================================
-             PROJECT 02 — IGAMING
-        ================================= -->
-
-        <article
-          class="portfolio-item size-narrow is-clickable"
-          data-category="social"
-        >
-
-          <div class="project-visual">
-
-            <img
-              class="feed-cover igaming-cover"
-              src="images/n1prtnersfeed.png"
-              alt="Social Media Design iGaming"
-              loading="lazy"
-              decoding="async"
-            >
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 02
-            </span>
-
-            <h2 class="project-name">
-              Social Media Design | iGaming
-            </h2>
-
-            <p class="project-category">
-              Social Media Design
-            </p>
-
-          </div>
-
-          <a
-            class="project-card-link"
-            href="igaming.html"
-            aria-label="View Social Media Design iGaming project"
-          ></a>
-
-        </article>
-
-        <!-- =================================
-             PROJECT 03 — ARARAT
-        ================================= -->
-
-        <article
-          class="portfolio-item size-wide is-clickable"
-          data-category="branding"
-        >
-
-          <div class="project-visual">
-
-            <img
-              class="feed-cover ararat-cover"
-              src="images/feedfinish.png"
-              alt="Ararat Sunglasses Branding"
-              loading="lazy"
-              decoding="async"
-            >
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 03
-            </span>
-
-            <h2 class="project-name">
-              Ararat Sunglasses Branding
-            </h2>
-
-            <p class="project-category">
-              Branding / Visual Identity
-            </p>
-
-          </div>
-
-          <a
-            class="project-card-link"
-            href="ararat.html"
-            aria-label="View Ararat Sunglasses Branding"
-          ></a>
-
-        </article>
-
-        <!-- =================================
-             PROJECT 04 — HANNAH JEWELRY
-
-             ENLARGED CARD
-             FILE: hannah.html
-             FEED: images/FEED 7.20.26.png
-        ================================= -->
-
-        <article
-          class="portfolio-item size-half is-clickable"
-          data-category="branding"
-        >
-
-          <div class="project-visual">
-
-            <img
-              class="feed-cover hannah-cover"
-              src="images/FEED 7.20.26.png"
-              alt="Hannah Jewelry Branding"
-              loading="lazy"
-              decoding="async"
-            >
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 04
-            </span>
-
-            <h2 class="project-name">
-              Hannah Jewelry Branding
-            </h2>
-
-            <p class="project-category">
-              Branding / Visual Identity
-            </p>
-
-          </div>
-
-          <a
-            class="project-card-link"
-            href="hannah.html"
-            aria-label="View Hannah Jewelry Branding"
-          ></a>
-
-        </article>
-
-        <!-- =================================
-             PROJECT 05 — TOLMA ROLLS
-
-             LONGER VERTICAL CARD
-             FILE: tolma.html
-        ================================= -->
-
-        <article
-          class="portfolio-item size-small is-clickable"
-          data-category="branding packaging"
-        >
-
-          <div class="project-visual">
-
-            <img
-              class="feed-cover tolma-cover"
-              src="images/tolmafeednew7.25..26.png"
-              alt="Tolma Rolls Branding and Packaging"
-              loading="lazy"
-              decoding="async"
-            >
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 05
-            </span>
-
-            <h2 class="project-name">
-              Tolma Rolls Branding and Packaging
-            </h2>
-
-            <p class="project-category">
-              Branding / Packaging Design
-            </p>
-
-          </div>
-
-          <a
-            class="project-card-link"
-            href="tolma.html"
-            aria-label="View Tolma Rolls Branding and Packaging"
-          ></a>
-
-        </article>
-
-        <!-- =================================
-             PROJECT 06 — PLACEHOLDER
-        ================================= -->
-
-        <article
-          class="portfolio-item size-wide"
-          data-category="branding"
-        >
-
-          <div class="project-visual">
-
-            <div class="project-placeholder theme-deep">
-
-              <span class="project-placeholder-mark">
-                06
-              </span>
-
-            </div>
-
-          </div>
-
-          <div class="project-overlay">
-
-            <span class="project-number">
-              PROJECT 06
-            </span>
-
-            <h2 class="project-name">
-              Visual Identity
-            </h2>
-
-            <p class="project-category">
-              Branding / Brand System
-            </p>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- =====================================
-       BOTTOM CTA
-  ===================================== -->
-
-  <section class="portfolio-end">
-
-    <div class="container">
-
-      <p class="section-label">
-        YOUR PROJECT COULD BE NEXT
-      </p>
-
-      <h2>
-        HAVE AN IDEA?<br>
-        <span>LET'S CREATE.</span>
-      </h2>
-
-      <p>
-        Let's create something remarkable together.
-      </p>
-
-      <div
-        class="button-group"
-        style="justify-content:center"
-      >
-
-        <a
-          href="index.html#contacts"
-          class="btn"
-        >
-          Start a Project
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
+  <div class="viewer-hint" id="viewerHint">
+    Scroll down to explore · Use + to zoom
+  </div>
 
 </main>
 
-<!-- =========================================
-   FOOTER
-========================================= -->
-
-<footer class="site-footer">
-
-  <div class="container">
-
-    <div class="footer-grid">
-
-      <!-- FOOTER NAVIGATION -->
-
-      <nav
-        class="footer-column"
-        aria-label="Footer navigation"
-      >
-
-        <h3 class="footer-heading">
-          Navigation
-        </h3>
-
-        <ul class="footer-list">
-
-          <li>
-            <a href="portfolio.html">
-              Portfolio
-            </a>
-          </li>
-
-          <li>
-            <a href="christmas.html">
-              Make a Wish
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#offers">
-              Special Offers
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#about">
-              About
-            </a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-      <!-- FOOTER SERVICES -->
-
-      <nav
-        class="footer-column"
-        aria-label="Footer services"
-      >
-
-        <h3 class="footer-heading">
-          Services
-        </h3>
-
-        <ul class="footer-list">
-
-          <li>
-            <a href="index.html#service-branding">
-              Branding
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#service-rebranding">
-              Rebranding
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#service-logo">
-              Logo Design
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#service-social">
-              Social Media Design
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#service-digital">
-              Digital Design
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html#service-packaging">
-              Packaging Design
-            </a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-      <!-- FOOTER CONTACTS -->
-
-      <div class="footer-column footer-column-contacts">
-
-        <h3 class="footer-heading">
-          Contacts
-        </h3>
-
-        <div class="footer-socials">
-
-          <!-- INSTAGRAM -->
-
-          <div class="footer-social-row">
-
-            <span
-              class="footer-social-icon"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24">
-                <rect
-                  x="2.5" y="2.5"
-                  width="19" height="19"
-                  rx="5.2"
-                />
-                <circle cx="12" cy="12" r="4.1"/>
-                <circle
-                  cx="17.7" cy="6.5" r="1.1"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </span>
-
-            <a
-              class="footer-social-text"
-              href="https://www.instagram.com/eckizyanlab/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-
-          </div>
-
-          <!-- BEHANCE -->
-
-          <div class="footer-social-row">
-
-            <span
-              class="footer-social-icon"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 32 24">
-                <path d="M2.5 5.5H10 C15 5.5 15 11.5 11 12 C16 12.5 16 19.5 10 19.5 H2.5Z"/>
-                <path d="M2.5 12H10"/>
-                <path d="M20 4H27"/>
-                <path d="M19 13H29 C29 9 27 8 24 8 C19.5 8 18 11.5 18 14 C18 18 20.5 20 24 20 C26.5 20 28 19 29 17"/>
-              </svg>
-            </span>
-
-            <a
-              class="footer-social-text"
-              href="https://behance.net/annaeckizyan"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Behance
-            </a>
-
-          </div>
-
-          <!-- PHONE -->
-
-          <div class="footer-social-row">
-
-            <span
-              class="footer-social-icon"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67 A2 2 0 0 1 4.11 2h3 a2 2 0 0 1 2 1.72 c.12.96.35 1.9.68 2.81 a2 2 0 0 1-.45 2.11 L8.09 9.91 a16 16 0 0 1 6 6 l1.27-1.25 a2 2 0 0 1 2.11-.45 c.91.33 1.85.56 2.81.68 A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </span>
-
-            <a
-              class="footer-social-text"
-              href="tel:+37494363667"
-            >
-              +374 94 363667
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- COPYRIGHT -->
-
-    <div class="footer-bottom">
-
-      <p>
-        © <span id="year"></span> ECKIZYANLAB.
-      </p>
-
-      <p>
-        All rights reserved.
-      </p>
-
-    </div>
-
-  </div>
-
-</footer>
-
 <script>
+/* ELEMENTS */
 
-/* =========================================
-   NAVIGATION LOGO
-========================================= */
+const viewer =
+  document.getElementById("projectViewer");
 
-function findImage(name, callback) {
+const scroller =
+  document.getElementById("viewerScroller");
 
-  const extensions = [
-    ".svg",
-    ".png",
-    ".webp",
-    ".jpg",
-    ".jpeg",
-    ""
-  ];
+const image =
+  document.getElementById("projectImage");
 
-  let index = 0;
+const track =
+  document.getElementById("imageTrack");
 
-  function tryNext() {
+const message =
+  document.getElementById("viewerMessage");
 
-    if (index >= extensions.length) {
-      callback(null);
-      return;
+const zoomLevel =
+  document.getElementById("zoomLevel");
+
+const zoomIn =
+  document.getElementById("zoomIn");
+
+const zoomOut =
+  document.getElementById("zoomOut");
+
+const zoomReset =
+  document.getElementById("zoomReset");
+
+const fullscreenButton =
+  document.getElementById("fullscreenButton");
+
+const hint =
+  document.getElementById("viewerHint");
+
+/* ZOOM SETTINGS */
+
+const MIN_ZOOM = .5;
+const MAX_ZOOM = 3;
+const STEP = .25;
+
+let zoom = 1;
+let imageLoaded = false;
+
+function getBaseWidth() {
+  return Math.max(
+    1,
+    Math.min(scroller.clientWidth, 1400)
+  );
+}
+
+function updateControls() {
+  zoomLevel.textContent =
+    Math.round(zoom * 100) + "%";
+
+  zoomOut.disabled =
+    !imageLoaded || zoom <= MIN_ZOOM;
+
+  zoomIn.disabled =
+    !imageLoaded || zoom >= MAX_ZOOM;
+
+  zoomReset.disabled = !imageLoaded;
+}
+
+/* APPLY ZOOM */
+
+function applyZoom(preservePosition = true) {
+  if (!imageLoaded) return;
+
+  const oldWidth =
+    image.getBoundingClientRect().width ||
+    getBaseWidth();
+
+  const oldHeight =
+    image.getBoundingClientRect().height || 1;
+
+  const oldCenterX =
+    scroller.scrollLeft + scroller.clientWidth / 2;
+
+  const oldCenterY =
+    scroller.scrollTop + scroller.clientHeight / 2;
+
+  const fractionX =
+    oldCenterX / Math.max(
+      oldWidth,
+      scroller.clientWidth
+    );
+
+  const fractionY =
+    oldCenterY / Math.max(
+      oldHeight,
+      scroller.clientHeight
+    );
+
+  const newWidth =
+    Math.round(getBaseWidth() * zoom);
+
+  image.style.width = newWidth + "px";
+
+  track.style.width =
+    Math.max(newWidth, scroller.clientWidth) + "px";
+
+  updateControls();
+
+  if (preservePosition) {
+    requestAnimationFrame(() => {
+      const newHeight =
+        image.getBoundingClientRect().height;
+
+      scroller.scrollLeft = Math.max(
+        0,
+        fractionX * Math.max(
+          newWidth,
+          scroller.clientWidth
+        ) - scroller.clientWidth / 2
+      );
+
+      scroller.scrollTop = Math.max(
+        0,
+        fractionY * Math.max(
+          newHeight,
+          scroller.clientHeight
+        ) - scroller.clientHeight / 2
+      );
+    });
+  }
+}
+
+function changeZoom(amount) {
+  if (!imageLoaded) return;
+
+  zoom = Math.max(
+    MIN_ZOOM,
+    Math.min(
+      MAX_ZOOM,
+      Math.round((zoom + amount) * 100) / 100
+    )
+  );
+
+  applyZoom();
+}
+
+/* ZOOM BUTTONS */
+
+zoomIn.addEventListener("click", () => {
+  changeZoom(STEP);
+});
+
+zoomOut.addEventListener("click", () => {
+  changeZoom(-STEP);
+});
+
+zoomReset.addEventListener("click", () => {
+  if (!imageLoaded) return;
+
+  zoom = 1;
+  applyZoom(false);
+  scroller.scrollLeft = 0;
+  scroller.scrollTop = 0;
+});
+
+/* FULLSCREEN */
+
+fullscreenButton.addEventListener(
+  "click",
+  async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await viewer.requestFullscreen();
+      }
+    } catch (error) {
+      console.error("Fullscreen error:", error);
     }
+  }
+);
 
-    const url =
-      "images/" + name + extensions[index++];
+document.addEventListener(
+  "fullscreenchange",
+  () => {
+    fullscreenButton.textContent =
+      document.fullscreenElement
+        ? "Exit Fullscreen"
+        : "Fullscreen";
 
-    const probe = new Image();
+    applyZoom();
+  }
+);
 
-    probe.onload = () => callback(url);
-    probe.onerror = tryNext;
-    probe.src = url;
+/* KEYBOARD SHORTCUTS */
 
+document.addEventListener("keydown", event => {
+  const target = event.target;
+
+  if (
+    event.ctrlKey ||
+    event.altKey ||
+    event.metaKey ||
+    (
+      target instanceof HTMLElement &&
+      (
+        target.isContentEditable ||
+        ["INPUT","TEXTAREA","SELECT"]
+          .includes(target.tagName)
+      )
+    )
+  ) return;
+
+  if (event.key === "+" || event.key === "=") {
+    event.preventDefault();
+    changeZoom(STEP);
   }
 
-  tryNext();
+  if (event.key === "-") {
+    event.preventDefault();
+    changeZoom(-STEP);
+  }
 
+  if (event.key === "0" && imageLoaded) {
+    event.preventDefault();
+    zoom = 1;
+    applyZoom(false);
+    scroller.scrollLeft = 0;
+    scroller.scrollTop = 0;
+  }
+});
+
+/* IMAGE LOADING */
+
+function showImage() {
+  if (imageLoaded) return;
+
+  imageLoaded = true;
+  image.hidden = false;
+  message.hidden = true;
+
+  zoom = 1;
+  applyZoom(false);
+
+  scroller.scrollLeft = 0;
+  scroller.scrollTop = 0;
 }
 
-const navigationLogo =
-  document.getElementById("navigationLogo");
+function showError() {
+  imageLoaded = false;
+  updateControls();
 
-findImage("text.logo.new", async url => {
+  image.hidden = true;
+  message.hidden = false;
 
-  if (!url) {
-    console.warn("Navigation logo not found.");
-    return;
-  }
-
-  navigationLogo.src = url;
-
-  try {
-    await navigationLogo.decode();
-  } catch {
-    // Image may still render.
-  }
-
-  navigationLogo.classList.add("is-loaded");
-
-});
-
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
-
-const menuToggle =
-  document.getElementById("menuToggle");
-
-const navLinks =
-  document.getElementById("navLinks");
-
-function setMenu(open) {
-
-  navLinks.classList.toggle("open", open);
-
-  menuToggle.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
-
-  menuToggle.setAttribute(
-    "aria-label",
-    open ? "Close navigation" : "Open navigation"
-  );
-
-  menuToggle.textContent = open ? "×" : "☰";
-
+  message.innerHTML = `
+    <strong>Project image not found</strong>
+    Check the following file path:<br>
+    <code>images/dyrush - Copy.png</code>
+  `;
 }
 
-menuToggle.addEventListener("click", () => {
+image.addEventListener("load", showImage);
+image.addEventListener("error", showError);
 
-  setMenu(
-    !navLinks.classList.contains("open")
-  );
+if (image.complete) {
+  if (image.naturalWidth > 0) {
+    showImage();
+  } else {
+    showError();
+  }
+}
 
+/* RESPONSIVE RESIZE */
+
+window.addEventListener("resize", () => {
+  applyZoom();
 });
 
-document.querySelectorAll(".nav-links a")
-  .forEach(link => {
+/* SCROLL HINT */
 
-    link.addEventListener("click", () => {
-      setMenu(false);
-    });
-
-  });
-
-/* =========================================
-   CATEGORY FILTERING
-========================================= */
-
-const filterButtons =
-  document.querySelectorAll(".portfolio-filter");
-
-const cards =
-  document.querySelectorAll(".portfolio-item");
-
-filterButtons.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const selectedFilter = button.dataset.filter;
-
-    filterButtons.forEach(item => {
-
-      const active = item === button;
-
-      item.classList.toggle("is-active", active);
-
-      item.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-
-    });
-
-    cards.forEach(card => {
-
-      const categories =
-        (card.dataset.category || "")
-          .split(/\s+/)
-          .filter(Boolean);
-
-      const shouldShow =
-        selectedFilter === "all" ||
-        categories.includes(selectedFilter);
-
-      card.classList.toggle(
-        "is-hidden",
-        !shouldShow
-      );
-
-    });
-
-  });
-
-});
-
-/* =========================================
-   FOOTER YEAR
-========================================= */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
+scroller.addEventListener(
+  "scroll",
+  () => {
+    hint.classList.toggle(
+      "is-hidden",
+      scroller.scrollTop > 80
+    );
+  },
+  { passive: true }
+);
 </script>
 
 </body>
