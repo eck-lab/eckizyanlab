@@ -1,1 +1,889 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170037">
+
+<meta
+  name="description"
+  content="Posters — Creative Poster Design Collection by ECKIZYANLAB."
+>
+
+<title>Posters | ECKIZYANLAB</title>
+
+<style>
+/* =========================================
+   ECKIZYANLAB — POSTERS PROJECT VIEWER
+========================================= */
+
+:root {
+  --purple: #170037;
+  --dark: #0b001b;
+  --orange: #fc9203;
+  --muted: #c8b9e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   MAIN VIEWER
+========================================= */
+
+.project-viewer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+/* =========================================
+   TOP TOOLBAR
+========================================= */
+
+.viewer-toolbar {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  min-height: 80px;
+  padding: 13px clamp(14px, 3vw, 40px);
+
+  background: rgba(23, 0, 55, .97);
+  border-bottom: 1px solid rgba(252, 146, 3, .3);
+}
+
+/* =========================================
+   BRAND / PROJECT NAME
+========================================= */
+
+.viewer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.viewer-brand a {
+  color: white;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.viewer-brand a span {
+  color: var(--orange);
+}
+
+.viewer-project-name {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  line-height: 1.45;
+}
+
+/* =========================================
+   VIEWER CONTROLS
+========================================= */
+
+.viewer-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.viewer-control {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 41px;
+  height: 41px;
+  padding: 0 13px;
+
+  color: white;
+  background: #35145c;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.viewer-control:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: white;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .8),
+    0 0 8px rgba(255, 255, 255, .55),
+    0 0 16px rgba(255, 255, 255, .22);
+}
+
+.viewer-control:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.viewer-control:focus-visible,
+.viewer-back:focus-visible,
+.viewer-brand a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.zoom-level {
+  min-width: 55px;
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* =========================================
+   BACK TO PORTFOLIO
+========================================= */
+
+.viewer-back {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 41px;
+  padding: 0 17px;
+
+  color: white;
+  background: var(--orange);
+  border-radius: 8px;
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.viewer-back:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 14px rgba(252, 146, 3, .45);
+}
+
+/* =========================================
+   POSTERS — FULL IMAGE VIEWER
+========================================= */
+
+.viewer-scroller {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #26103e,
+      #0b001b 75%
+    );
+}
+
+.image-track {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 100%;
+  width: max-content;
+}
+
+.viewer-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.viewer-image[hidden],
+.viewer-message[hidden] {
+  display: none;
+}
+
+/* =========================================
+   LOADING / ERROR
+========================================= */
+
+.viewer-message {
+  max-width: 600px;
+  margin: 75px auto;
+  padding: 0 22px;
+
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.viewer-message strong {
+  display: block;
+  color: white;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.viewer-message code {
+  color: var(--orange);
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SCROLL HINT
+========================================= */
+
+.viewer-hint {
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+
+  max-width: 90%;
+  padding: 10px 16px;
+
+  color: #e0d3f1;
+  background: rgba(23, 0, 55, .94);
+
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 100px;
+
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+
+  transition: opacity .35s ease;
+}
+
+.viewer-hint.is-hidden {
+  opacity: 0;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+  .viewer-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 13px 10px;
+    gap: 12px;
+  }
+
+  .viewer-brand {
+    align-items: center;
+    text-align: center;
+  }
+
+  .viewer-brand a {
+    font-size: 16px;
+  }
+
+  .viewer-project-name {
+    font-size: 10px;
+  }
+
+  .viewer-controls {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .viewer-control {
+    min-width: 37px;
+    height: 37px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .viewer-back {
+    min-height: 37px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .zoom-level {
+    min-width: 45px;
+  }
+
+  .viewer-hint {
+    font-size: 10px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .viewer-control,
+  .viewer-back,
+  .viewer-hint {
+    transition: none !important;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<main class="project-viewer" id="projectViewer">
+
+  <!-- =================================
+       VIEWER TOOLBAR
+  ================================= -->
+
+  <header class="viewer-toolbar">
+
+    <div class="viewer-brand">
+
+      <a href="index.html">
+        ECKIZYAN<span>LAB</span>
+      </a>
+
+      <span class="viewer-project-name">
+        POSTERS / POSTER DESIGN COLLECTION
+      </span>
+
+    </div>
+
+    <div
+      class="viewer-controls"
+      aria-label="Poster viewer controls"
+    >
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="zoomOut"
+        aria-label="Zoom out"
+        disabled
+      >−</button>
+
+      <span
+        class="zoom-level"
+        id="zoomLevel"
+      >100%</span>
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="zoomIn"
+        aria-label="Zoom in"
+        disabled
+      >+</button>
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="zoomReset"
+        disabled
+      >Reset</button>
+
+      <button
+        type="button"
+        class="viewer-control"
+        id="fullscreenButton"
+      >Fullscreen</button>
+
+      <a
+        class="viewer-back"
+        href="portfolio.html"
+      >
+        ← Portfolio
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- =================================
+       POSTERS PROJECT FEED
+  ================================= -->
+
+  <section
+    class="viewer-scroller"
+    id="viewerScroller"
+    aria-label="Posters project presentation"
+  >
+
+    <div
+      class="viewer-message"
+      id="viewerMessage"
+      role="status"
+    >
+      <strong>
+        POSTERS
+      </strong>
+      Loading poster design collection...
+    </div>
+
+    <div class="image-track" id="imageTrack">
+
+      <img
+        id="projectImage"
+        class="viewer-image"
+        src="images/posters.png"
+        alt="ECKIZYANLAB Posters — full poster design collection"
+        draggable="false"
+        hidden
+      >
+
+    </div>
+
+  </section>
+
+  <div
+    class="viewer-hint"
+    id="viewerHint"
+  >
+    Scroll down to explore · Use + to zoom
+  </div>
+
+</main>
+
+<script>
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const viewer =
+  document.getElementById("projectViewer");
+
+const scroller =
+  document.getElementById("viewerScroller");
+
+const image =
+  document.getElementById("projectImage");
+
+const track =
+  document.getElementById("imageTrack");
+
+const message =
+  document.getElementById("viewerMessage");
+
+const zoomLevel =
+  document.getElementById("zoomLevel");
+
+const zoomIn =
+  document.getElementById("zoomIn");
+
+const zoomOut =
+  document.getElementById("zoomOut");
+
+const zoomReset =
+  document.getElementById("zoomReset");
+
+const fullscreenButton =
+  document.getElementById("fullscreenButton");
+
+const hint =
+  document.getElementById("viewerHint");
+
+/* =====================================
+   ZOOM SETTINGS
+===================================== */
+
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 3;
+const STEP = 0.25;
+
+let zoom = 1;
+let imageLoaded = false;
+
+function getBaseWidth() {
+  return Math.max(
+    1,
+    Math.min(scroller.clientWidth, 1400)
+  );
+}
+
+function updateControls() {
+
+  zoomLevel.textContent =
+    Math.round(zoom * 100) + "%";
+
+  zoomOut.disabled =
+    !imageLoaded || zoom <= MIN_ZOOM;
+
+  zoomIn.disabled =
+    !imageLoaded || zoom >= MAX_ZOOM;
+
+  zoomReset.disabled = !imageLoaded;
+
+}
+
+/* =====================================
+   APPLY ZOOM
+===================================== */
+
+function applyZoom(preservePosition = true) {
+
+  if (!imageLoaded) return;
+
+  const oldWidth =
+    image.getBoundingClientRect().width ||
+    getBaseWidth();
+
+  const oldHeight =
+    image.getBoundingClientRect().height || 1;
+
+  const oldCenterX =
+    scroller.scrollLeft +
+    scroller.clientWidth / 2;
+
+  const oldCenterY =
+    scroller.scrollTop +
+    scroller.clientHeight / 2;
+
+  const horizontalFraction =
+    oldCenterX / Math.max(
+      oldWidth,
+      scroller.clientWidth
+    );
+
+  const verticalFraction =
+    oldCenterY / Math.max(
+      oldHeight,
+      scroller.clientHeight
+    );
+
+  const newWidth =
+    Math.round(getBaseWidth() * zoom);
+
+  image.style.width = newWidth + "px";
+
+  track.style.width =
+    Math.max(
+      newWidth,
+      scroller.clientWidth
+    ) + "px";
+
+  updateControls();
+
+  if (preservePosition) {
+
+    requestAnimationFrame(() => {
+
+      const newHeight =
+        image.getBoundingClientRect().height;
+
+      scroller.scrollLeft = Math.max(
+        0,
+        horizontalFraction * Math.max(
+          newWidth,
+          scroller.clientWidth
+        ) - scroller.clientWidth / 2
+      );
+
+      scroller.scrollTop = Math.max(
+        0,
+        verticalFraction * Math.max(
+          newHeight,
+          scroller.clientHeight
+        ) - scroller.clientHeight / 2
+      );
+
+    });
+
+  }
+
+}
+
+function changeZoom(amount) {
+
+  if (!imageLoaded) return;
+
+  zoom = Math.max(
+    MIN_ZOOM,
+    Math.min(
+      MAX_ZOOM,
+      Math.round(
+        (zoom + amount) * 100
+      ) / 100
+    )
+  );
+
+  applyZoom();
+
+}
+
+/* =====================================
+   ZOOM BUTTONS
+===================================== */
+
+zoomIn.addEventListener("click", () => {
+  changeZoom(STEP);
+});
+
+zoomOut.addEventListener("click", () => {
+  changeZoom(-STEP);
+});
+
+zoomReset.addEventListener("click", () => {
+
+  if (!imageLoaded) return;
+
+  zoom = 1;
+  applyZoom(false);
+
+  scroller.scrollLeft = 0;
+  scroller.scrollTop = 0;
+
+});
+
+/* =====================================
+   FULLSCREEN
+===================================== */
+
+fullscreenButton.addEventListener(
+  "click",
+  async () => {
+
+    try {
+
+      if (document.fullscreenElement) {
+
+        await document.exitFullscreen();
+
+      } else {
+
+        await viewer.requestFullscreen();
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "Fullscreen error:",
+        error
+      );
+
+    }
+
+  }
+);
+
+document.addEventListener(
+  "fullscreenchange",
+  () => {
+
+    fullscreenButton.textContent =
+      document.fullscreenElement
+        ? "Exit Fullscreen"
+        : "Fullscreen";
+
+    applyZoom();
+
+  }
+);
+
+/* =====================================
+   KEYBOARD SHORTCUTS
+===================================== */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    const target = event.target;
+
+    if (
+      event.ctrlKey ||
+      event.altKey ||
+      event.metaKey ||
+      (
+        target instanceof HTMLElement &&
+        (
+          target.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"]
+            .includes(target.tagName)
+        )
+      )
+    ) {
+      return;
+    }
+
+    if (
+      event.key === "+" ||
+      event.key === "="
+    ) {
+
+      event.preventDefault();
+      changeZoom(STEP);
+
+    }
+
+    if (event.key === "-") {
+
+      event.preventDefault();
+      changeZoom(-STEP);
+
+    }
+
+    if (
+      event.key === "0" &&
+      imageLoaded
+    ) {
+
+      event.preventDefault();
+
+      zoom = 1;
+      applyZoom(false);
+
+      scroller.scrollLeft = 0;
+      scroller.scrollTop = 0;
+
+    }
+
+  }
+);
+
+/* =====================================
+   IMAGE LOADING
+===================================== */
+
+function showImage() {
+
+  if (imageLoaded) return;
+
+  imageLoaded = true;
+
+  image.hidden = false;
+  message.hidden = true;
+
+  zoom = 1;
+  applyZoom(false);
+
+  scroller.scrollLeft = 0;
+  scroller.scrollTop = 0;
+
+}
+
+function showError() {
+
+  imageLoaded = false;
+  updateControls();
+
+  image.hidden = true;
+  message.hidden = false;
+
+  message.innerHTML = `
+    <strong>Poster image not found</strong>
+    Please check the image path:<br>
+    <code>images/posters.png</code>
+  `;
+
+}
+
+image.addEventListener(
+  "load",
+  showImage
+);
+
+image.addEventListener(
+  "error",
+  showError
+);
+
+if (image.complete) {
+
+  if (image.naturalWidth > 0) {
+    showImage();
+  } else {
+    showError();
+  }
+
+}
+
+/* =====================================
+   RESPONSIVE RESIZE
+===================================== */
+
+window.addEventListener(
+  "resize",
+  () => {
+    applyZoom();
+  }
+);
+
+/* =====================================
+   SCROLL HINT
+===================================== */
+
+scroller.addEventListener(
+  "scroll",
+  () => {
+
+    hint.classList.toggle(
+      "is-hidden",
+      scroller.scrollTop > 80
+    );
+
+  },
+  { passive: true }
+);
+
+</script>
+
+</body>
+</html>
+
