@@ -5,17 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170037">
-<meta
-  name="description"
-  content="ECKIZYANLAB — Branding, Packaging, Visual Identity and Social Media Design Portfolio."
->
+<meta name="description" content="ECKIZYANLAB Portfolio — Branding, Packaging, Visual Identity, Social Media Design and Poster Design.">
 <title>Portfolio | ECKIZYANLAB</title>
 
 <link rel="stylesheet" href="style.css">
 
 <style>
+
 /* =========================================
-   PORTFOLIO
+   ECKIZYANLAB PORTFOLIO
 ========================================= */
 
 :root {
@@ -43,8 +41,8 @@
 }
 
 .portfolio-heading {
-  color: white;
-  font-size: clamp(46px,7vw,96px);
+  color: #fff;
+  font-size: clamp(46px, 7vw, 96px);
   font-weight: 800;
   letter-spacing: -2px;
   line-height: 1.05;
@@ -90,17 +88,18 @@
   cursor: pointer;
 
   transition:
-    background .3s,
-    color .3s,
-    transform .3s,
-    box-shadow .3s,
-    border-color .3s;
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
 }
 
 .portfolio-filter:hover {
-  color: white;
-  border-color: white;
+  color: #fff;
+  border-color: #fff;
   transform: translateY(-4px);
+
   box-shadow:
     0 0 7px rgba(255,255,255,.35),
     0 0 14px rgba(255,255,255,.15);
@@ -109,16 +108,16 @@
 .portfolio-filter.is-active {
   background: var(--portfolio-orange);
   border-color: var(--portfolio-orange);
-  color: white;
+  color: #fff;
 }
 
 .portfolio-filter:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid #fff;
   outline-offset: 4px;
 }
 
 /* =========================================
-   GRID
+   EDITORIAL GRID
 ========================================= */
 
 .portfolio-gallery-section {
@@ -127,19 +126,23 @@
 
 .editorial-grid {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(6, minmax(0,1fr));
   grid-auto-flow: row dense;
   grid-auto-rows: 80px;
   gap: 22px;
   align-items: stretch;
 }
 
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
 .portfolio-item {
   position: relative;
   min-width: 0;
   min-height: 0;
-  isolation: isolate;
   overflow: hidden;
+  isolation: isolate;
 
   border: 1px solid rgba(255,255,255,.14);
   border-radius: 16px;
@@ -147,18 +150,20 @@
 
   transition:
     transform .38s cubic-bezier(.2,.7,.2,1),
-    border-color .35s,
-    box-shadow .38s;
+    border-color .35s ease,
+    box-shadow .38s ease;
 }
 
 .portfolio-item.is-clickable {
   cursor: pointer;
 }
 
+/* WHITE NEON HOVER */
+
 .portfolio-item:hover,
 .portfolio-item:focus-within {
   transform: translateY(-9px) scale(1.035);
-  border-color: white;
+  border-color: #fff;
   z-index: 10;
 
   box-shadow:
@@ -169,7 +174,7 @@
 }
 
 /* =========================================
-   CARD SIZES
+   STANDARD CARD SIZES
 ========================================= */
 
 /* PROJECTS 01, 03, 06 */
@@ -186,42 +191,56 @@
   grid-row: span 4;
 }
 
-/* STANDARD MEDIUM */
+/* MEDIUM */
 
 .portfolio-item.size-half {
   grid-column: span 3;
   grid-row: span 3;
 }
 
-/* STANDARD SMALL */
+/* SMALL */
 
 .portfolio-item.size-small {
   grid-column: span 2;
   grid-row: span 3;
 }
 
-/* PROJECT 04 — ENLARGED */
+/* =========================================
+   PROJECT 04 — HANNAH
+   ENLARGED
+========================================= */
 
 .editorial-grid > .portfolio-item:nth-child(4) {
   grid-column: span 3;
   grid-row: span 4;
 }
 
-/* PROJECT 05 — LONGER */
+/* =========================================
+   PROJECT 05 — TOLMA ROLLS
+   TALL
+========================================= */
 
 .editorial-grid > .portfolio-item:nth-child(5) {
   grid-column: span 2;
   grid-row: span 5;
 }
 
-/* HIDDEN BY FILTER */
+/* =========================================
+   PROJECT 07 — POSTERS
+   NEW VERTICAL CARD
+========================================= */
+
+.portfolio-item.size-poster {
+  grid-column: span 2;
+  grid-row: span 5;
+}
 
 .portfolio-item.is-hidden {
   display: none !important;
 }
 
 /* =========================================
-   PROJECT COVER IMAGES
+   IMAGE CONTAINER
 ========================================= */
 
 .project-visual {
@@ -239,23 +258,32 @@
   object-fit: cover;
 }
 
-/* COVER EDITOR COMPATIBLE */
+/* =========================================
+   COVER EDITOR POSITIONING
+========================================= */
+
+/*
+  Original long feed stays intact.
+
+  Only the portfolio cover is cropped
+  through CSS positioning.
+*/
 
 .project-visual img.feed-cover {
   position: absolute;
 
-  width: calc(100% * var(--cover-scale,1));
+  width: calc(100% * var(--cover-scale, 1));
   height: auto;
   max-width: none;
 
-  left: var(--cover-x,50%);
-  top: var(--cover-y,0%);
+  left: var(--cover-x, 50%);
+  top: var(--cover-y, 0%);
 
   object-fit: initial;
 
   transform: translate(
-    calc(-1 * var(--cover-x,50%)),
-    calc(-1 * var(--cover-y,0%))
+    calc(-1 * var(--cover-x, 50%)),
+    calc(-1 * var(--cover-y, 0%))
   );
 
   transition: transform .5s ease;
@@ -263,6 +291,7 @@
 
 /* =========================================
    PROJECT 01 — BLACK ZONE
+   SAVED COVER
 ========================================= */
 
 .blackzone-cover {
@@ -273,6 +302,7 @@
 
 /* =========================================
    PROJECT 02 — IGAMING
+   SAVED COVER
 ========================================= */
 
 .igaming-cover {
@@ -283,6 +313,7 @@
 
 /* =========================================
    PROJECT 03 — ARARAT
+   SAVED COVER
 ========================================= */
 
 .ararat-cover {
@@ -304,6 +335,7 @@
 
 /* =========================================
    PROJECT 05 — TOLMA ROLLS
+   SAVED COVER
 ========================================= */
 
 .tolma-cover {
@@ -324,20 +356,31 @@
 }
 
 /* =========================================
+   PROJECT 07 — POSTERS
+   TEMPORARY COVER
+========================================= */
+
+.posters-cover {
+  --cover-x: 50%;
+  --cover-y: 0%;
+  --cover-scale: 1;
+}
+
+/* =========================================
    IMAGE HOVER
 ========================================= */
 
 .portfolio-item:hover .project-visual img.feed-cover {
   transform:
     translate(
-      calc(-1 * var(--cover-x,50%)),
-      calc(-1 * var(--cover-y,0%))
+      calc(-1 * var(--cover-x, 50%)),
+      calc(-1 * var(--cover-y, 0%))
     )
     scale(1.075);
 }
 
 /* =========================================
-   TEXT OVERLAY
+   PROJECT TEXT
 ========================================= */
 
 .project-overlay {
@@ -350,7 +393,7 @@
   flex-direction: column;
   justify-content: flex-end;
 
-  padding: clamp(19px,2.5vw,34px);
+  padding: clamp(19px, 2.5vw, 34px);
 
   background: linear-gradient(
     to bottom,
@@ -369,8 +412,8 @@
 }
 
 .project-name {
-  color: white;
-  font-size: clamp(19px,2.3vw,30px);
+  color: #fff;
+  font-size: clamp(19px, 2.3vw, 30px);
   font-weight: 700;
   line-height: 1.2;
   margin: 0 0 7px;
@@ -385,7 +428,7 @@
 .project-number,
 .project-name,
 .project-category {
-  transition: transform .35s;
+  transition: transform .35s ease;
 }
 
 .portfolio-item:hover .project-number,
@@ -395,7 +438,7 @@
 }
 
 /* =========================================
-   PROJECT LINKS
+   CARD LINKS
 ========================================= */
 
 .project-card-link {
@@ -423,8 +466,8 @@
 }
 
 .portfolio-end h2 {
-  color: white;
-  font-size: clamp(32px,5vw,58px);
+  color: #fff;
+  font-size: clamp(32px, 5vw, 58px);
   line-height: 1.15;
   margin-bottom: 22px;
 }
@@ -449,7 +492,7 @@
   }
 
   .editorial-grid {
-    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-columns: repeat(4, minmax(0,1fr));
     grid-auto-rows: 72px;
     gap: 16px;
   }
@@ -466,12 +509,23 @@
     grid-row: span 3;
   }
 
+  /* PROJECT 04 */
+
   .editorial-grid > .portfolio-item:nth-child(4) {
     grid-column: span 2;
     grid-row: span 4;
   }
 
+  /* PROJECT 05 */
+
   .editorial-grid > .portfolio-item:nth-child(5) {
+    grid-column: span 2;
+    grid-row: span 5;
+  }
+
+  /* PROJECT 07 */
+
+  .portfolio-item.size-poster {
     grid-column: span 2;
     grid-row: span 5;
   }
@@ -488,7 +542,7 @@
   }
 
   .portfolio-heading {
-    font-size: clamp(37px,10vw,58px);
+    font-size: clamp(37px, 10vw, 58px);
     letter-spacing: -1px;
   }
 
@@ -513,7 +567,7 @@
   }
 
   .editorial-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0,1fr));
     grid-auto-rows: 92px;
     gap: 12px;
   }
@@ -530,12 +584,23 @@
     grid-row: span 3;
   }
 
+  /* PROJECT 04 — HANNAH */
+
   .editorial-grid > .portfolio-item:nth-child(4) {
     grid-column: span 2;
     grid-row: span 4;
   }
 
+  /* PROJECT 05 — TOLMA */
+
   .editorial-grid > .portfolio-item:nth-child(5) {
+    grid-column: span 1;
+    grid-row: span 4;
+  }
+
+  /* PROJECT 07 — VERTICAL POSTERS */
+
+  .portfolio-item.size-poster {
     grid-column: span 1;
     grid-row: span 4;
   }
@@ -575,7 +640,7 @@
 }
 
 /* =========================================
-   VERY SMALL MOBILE
+   SMALL MOBILE
 ========================================= */
 
 @media (max-width: 360px) {
@@ -591,6 +656,13 @@
     grid-column: span 1;
     grid-row: span 1;
   }
+
+  /* KEEP POSTERS VERTICAL */
+
+  .editorial-grid .portfolio-item.size-poster {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
 }
 
 /* =========================================
@@ -598,12 +670,14 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .portfolio-item,
   .portfolio-item *,
   .portfolio-filter {
     transition: none !important;
   }
 }
+
 </style>
 </head>
 
@@ -674,7 +748,7 @@
 </header>
 
 <!-- =========================================
-   MAIN
+   MAIN PORTFOLIO
 ========================================= -->
 
 <main class="portfolio-page">
@@ -763,7 +837,9 @@
 
       </div>
 
-      <!-- ALL PROJECTS -->
+      <!-- =====================================
+           ALL PROJECTS
+      ===================================== -->
 
       <div class="editorial-grid" id="portfolioGrid">
 
@@ -807,7 +883,7 @@
           <a
             class="project-card-link"
             href="black-zone.html"
-            aria-label="View Black Zone Lounge Club project"
+            aria-label="View Black Zone Lounge Club"
           ></a>
 
         </article>
@@ -852,7 +928,7 @@
           <a
             class="project-card-link"
             href="igaming.html"
-            aria-label="View Social Media Design iGaming project"
+            aria-label="View Social Media Design iGaming"
           ></a>
 
         </article>
@@ -903,8 +979,8 @@
         </article>
 
         <!-- =================================
-             PROJECT 04 — HANNAH JEWELRY
-             ENLARGED CARD
+             PROJECT 04 — HANNAH
+             ENLARGED
         ================================= -->
 
         <article
@@ -950,7 +1026,7 @@
 
         <!-- =================================
              PROJECT 05 — TOLMA ROLLS
-             LONGER CARD
+             LONGER VERTICAL
         ================================= -->
 
         <article
@@ -995,8 +1071,8 @@
         </article>
 
         <!-- =================================
-             PROJECT 06 — DAY RUSH BRANDING
-             WIDE CARD
+             PROJECT 06 — DAY RUSH
+             WIDE
         ================================= -->
 
         <article
@@ -1035,7 +1111,57 @@
           <a
             class="project-card-link"
             href="dayrush.html"
-            aria-label="View Day Rush Branding project"
+            aria-label="View Day Rush Branding"
+          ></a>
+
+        </article>
+
+        <!-- =================================
+             PROJECT 07 — POSTERS
+
+             NEW LONG VERTICAL CARD
+
+             HTML: posters.html
+             IMAGE: images/posters.png
+        ================================= -->
+
+        <article
+          class="portfolio-item size-poster is-clickable"
+          data-category="digital"
+        >
+
+          <div class="project-visual">
+
+            <img
+              class="feed-cover posters-cover"
+              src="images/posters.png"
+              alt="Posters — ECKIZYANLAB Poster Design Collection"
+              loading="lazy"
+              decoding="async"
+            >
+
+          </div>
+
+          <div class="project-overlay">
+
+            <span class="project-number">
+              PROJECT 07
+            </span>
+
+            <h2 class="project-name">
+              Posters
+            </h2>
+
+            <p class="project-category">
+              Poster Design / Digital Design
+            </p>
+
+          </div>
+
+          <a
+            class="project-card-link"
+            href="posters.html"
+            aria-label="View Posters Collection"
           ></a>
 
         </article>
@@ -1046,7 +1172,9 @@
 
   </section>
 
-  <!-- CTA -->
+  <!-- =====================================
+       BOTTOM CTA
+  ===================================== -->
 
   <section class="portfolio-end">
 
@@ -1070,7 +1198,10 @@
         style="justify-content:center"
       >
 
-        <a href="index.html#contacts" class="btn">
+        <a
+          href="index.html#contacts"
+          class="btn"
+        >
           Start a Project
         </a>
 
@@ -1188,6 +1319,8 @@
 
         <div class="footer-socials">
 
+          <!-- INSTAGRAM -->
+
           <div class="footer-social-row">
 
             <span
@@ -1218,6 +1351,8 @@
 
           </div>
 
+          <!-- BEHANCE -->
+
           <div class="footer-social-row">
 
             <span
@@ -1240,6 +1375,8 @@
             >Behance</a>
 
           </div>
+
+          <!-- PHONE -->
 
           <div class="footer-social-row">
 
@@ -1265,6 +1402,8 @@
 
     </div>
 
+    <!-- COPYRIGHT -->
+
     <div class="footer-bottom">
 
       <p>
@@ -1280,18 +1419,26 @@
 </footer>
 
 <script>
+
 /* =========================================
    NAVIGATION LOGO
 ========================================= */
 
 function findImage(name, callback) {
+
   const extensions = [
-    ".svg", ".png", ".webp", ".jpg", ".jpeg", ""
+    ".svg",
+    ".png",
+    ".webp",
+    ".jpg",
+    ".jpeg",
+    ""
   ];
 
   let index = 0;
 
   function tryNext() {
+
     if (index >= extensions.length) {
       callback(null);
       return;
@@ -1305,6 +1452,7 @@ function findImage(name, callback) {
     probe.onload = () => callback(url);
     probe.onerror = tryNext;
     probe.src = url;
+
   }
 
   tryNext();
@@ -1314,6 +1462,7 @@ const navigationLogo =
   document.getElementById("navigationLogo");
 
 findImage("text.logo.new", async url => {
+
   if (!url) {
     console.warn("Navigation logo not found.");
     return;
@@ -1324,10 +1473,11 @@ findImage("text.logo.new", async url => {
   try {
     await navigationLogo.decode();
   } catch {
-    // The image may still render.
+    // The image can still render.
   }
 
   navigationLogo.classList.add("is-loaded");
+
 });
 
 /* =========================================
@@ -1341,10 +1491,12 @@ const navLinks =
   document.getElementById("navLinks");
 
 function setMenu(open) {
+
   navLinks.classList.toggle("open", open);
 
   menuToggle.setAttribute(
-    "aria-expanded", String(open)
+    "aria-expanded",
+    String(open)
   );
 
   menuToggle.setAttribute(
@@ -1352,25 +1504,29 @@ function setMenu(open) {
     open ? "Close navigation" : "Open navigation"
   );
 
-  menuToggle.textContent =
-    open ? "×" : "☰";
+  menuToggle.textContent = open ? "×" : "☰";
+
 }
 
 menuToggle.addEventListener("click", () => {
+
   setMenu(
     !navLinks.classList.contains("open")
   );
+
 });
 
 document.querySelectorAll(".nav-links a")
   .forEach(link => {
+
     link.addEventListener("click", () => {
       setMenu(false);
     });
+
   });
 
 /* =========================================
-   CATEGORY FILTERING
+   FILTERING
 ========================================= */
 
 const filterButtons =
@@ -1380,12 +1536,13 @@ const cards =
   document.querySelectorAll(".portfolio-item");
 
 filterButtons.forEach(button => {
+
   button.addEventListener("click", () => {
 
-    const selectedFilter =
-      button.dataset.filter;
+    const selectedFilter = button.dataset.filter;
 
     filterButtons.forEach(item => {
+
       const active = item === button;
 
       item.classList.toggle("is-active", active);
@@ -1394,9 +1551,11 @@ filterButtons.forEach(button => {
         "aria-pressed",
         String(active)
       );
+
     });
 
     cards.forEach(card => {
+
       const categories =
         (card.dataset.category || "")
           .split(/\s+/)
@@ -1410,9 +1569,11 @@ filterButtons.forEach(button => {
         "is-hidden",
         !shouldShow
       );
+
     });
 
   });
+
 });
 
 /* =========================================
@@ -1421,6 +1582,7 @@ filterButtons.forEach(button => {
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
 </script>
 
 </body>
