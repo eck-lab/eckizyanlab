@@ -1589,5 +1589,639 @@ document.getElementById("year").textContent =
 
 </script>
 
+<!-- =========================================
+     ECKIZYANLAB PORTFOLIO
+     EN | AM BILINGUAL SYSTEM
+========================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* LANGUAGE SELECTOR — SAME AS INDEX */
+
+.portfolio-language-switcher {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.portfolio-lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.portfolio-lang-option:hover,
+.portfolio-lang-option.is-active {
+  color: #fc9203;
+}
+
+.portfolio-language-divider {
+  color: #c8b9e0;
+  font-size: 15px;
+  font-weight: 400;
+  user-select: none;
+}
+
+.portfolio-lang-option:focus-visible {
+  outline: 2px solid #fc9203;
+  outline-offset: 4px;
+}
+
+/* ARMENIAN FONT */
+
+html[lang="hy"] body {
+  font-family: "Noto Sans Armenian", Arial, sans-serif;
+}
+
+html[lang="hy"] .portfolio-heading,
+html[lang="hy"] .portfolio-heading span,
+html[lang="hy"] .portfolio-end h2,
+html[lang="hy"] .portfolio-end h2 span,
+html[lang="hy"] .project-name,
+html[lang="hy"] .section-label {
+  font-family: "Noto Sans Armenian", Arial, sans-serif !important;
+  font-style: normal;
+}
+
+html[lang="hy"] .portfolio-heading {
+  letter-spacing: -1px;
+}
+
+html[lang="hy"] .section-label,
+html[lang="hy"] .project-number {
+  letter-spacing: .4px;
+}
+
+/* RESPONSIVE */
+
+@media (min-width:901px) {
+  .header .nav-links {
+    gap: clamp(10px,1.4vw,25px);
+  }
+
+  .header .nav-links a {
+    font-size: clamp(12px,1.05vw,15px);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width:900px) {
+  .header .nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .portfolio-language-switcher {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .header .menu-toggle {
+    order: 2;
+  }
+}
+
+@media (max-width:600px) {
+  .portfolio-language-switcher {
+    gap: 8px;
+  }
+
+  .portfolio-lang-option {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const LANGUAGE_KEY = "eckizyanlab-language";
+
+  const translations = {
+    en: {
+      nav: [
+        "Make a Wish",
+        "Portfolio",
+        "Services",
+        "Special Offers",
+        "About",
+        "Contacts"
+      ],
+
+      label: "SELECTED WORK / CREATIVE PROJECTS",
+      headingFirst: "OUR ",
+      headingAccent: "PORTFOLIO",
+
+      description:
+        "Ideas transformed into visual experiences. Explore our selected branding, design and creative projects.",
+
+      filters: {
+        all: "All Works",
+        branding: "Branding",
+        packaging: "Packaging",
+        logo: "Logo Design",
+        digital: "Digital Design",
+        social: "Social Media"
+      },
+
+      projectWord: "PROJECT",
+
+      projects: [
+        {
+          name: "Black Zone Lounge Club",
+          category: "Rebranding / Visual Identity"
+        },
+        {
+          name: "Social Media Design | iGaming",
+          category: "Social Media Design"
+        },
+        {
+          name: "Ararat Sunglasses Branding",
+          category: "Branding / Visual Identity"
+        },
+        {
+          name: "Hannah Jewelry Branding",
+          category: "Branding / Visual Identity"
+        },
+        {
+          name: "Tolma Rolls Branding and Packaging",
+          category: "Branding / Packaging Design"
+        },
+        {
+          name: "Day Rush Branding",
+          category: "Branding / Visual Identity"
+        },
+        {
+          name: "Posters",
+          category: "Poster Design / Digital Design"
+        }
+      ],
+
+      ctaLabel: "YOUR PROJECT COULD BE NEXT",
+      ctaFirst: "HAVE AN IDEA?",
+      ctaAccent: "LET'S CREATE",
+      ctaDescription:
+        "Let's create something remarkable together.",
+      start: "Start a Project",
+
+      footerHeadings: [
+        "Navigation",
+        "Services",
+        "Contacts"
+      ],
+
+      footerNavigation: [
+        "Portfolio",
+        "Make a Wish",
+        "Special Offers",
+        "About"
+      ],
+
+      footerServices: [
+        "Branding",
+        "Rebranding",
+        "Logo Design",
+        "Social Media Design",
+        "Digital Design",
+        "Packaging Design"
+      ],
+
+      rights: "All rights reserved.",
+      menuOpen: "Open navigation",
+      menuClose: "Close navigation",
+      filterAria: "Filter projects by category",
+      pageTitle: "Portfolio | ECKIZYANLAB"
+    },
+
+    hy: {
+      nav: [
+        "Երազանք պահիր",
+        "Պորտֆոլիո",
+        "Ծառայություններ",
+        "Հատուկ առաջարկներ",
+        "Մեր մասին",
+        "Կոնտակտներ"
+      ],
+
+      label: "ԸՆՏՐՎԱԾ ԱՇԽԱՏԱՆՔՆԵՐ / ՍՏԵՂԾԱՐԱՐ ՆԱԽԱԳԾԵՐ",
+      headingFirst: "ՄԵՐ ",
+      headingAccent: "ՊՈՐՏՖՈԼԻՈՆ",
+
+      description:
+        "Գաղափարներ, որոնք վերածվում են վիզուալ փորձառությունների։ Բացահայտեք մեր ընտրված նախագծերը՝ բրենդինգի, դիզայնի և ստեղծարար լուծումների ոլորտում։",
+
+      filters: {
+        all: "Բոլոր աշխատանքները",
+        branding: "Բրենդինգ",
+        packaging: "Փաթեթավորում",
+        logo: "Լոգոյի դիզայն",
+        digital: "Թվային դիզայն",
+        social: "Սոցիալական մեդիա"
+      },
+
+      projectWord: "ՆԱԽԱԳԻԾ",
+
+      projects: [
+        {
+          name: "Black Zone Lounge Club",
+          category: "Ռեբրենդինգ / Վիզուալ ինքնություն"
+        },
+        {
+          name: "Սոցիալական մեդիայի դիզայն | iGaming",
+          category: "Սոցիալական մեդիայի դիզայն"
+        },
+        {
+          name: "Ararat ակնոցների բրենդինգ",
+          category: "Բրենդինգ / Վիզուալ ինքնություն"
+        },
+        {
+          name: "Hannah Jewelry բրենդինգ",
+          category: "Բրենդինգ / Վիզուալ ինքնություն"
+        },
+        {
+          name: "Tolma Rolls բրենդինգ և փաթեթավորման դիզայն",
+          category: "Բրենդինգ / Փաթեթավորման դիզայն"
+        },
+        {
+          name: "Day Rush բրենդինգ",
+          category: "Բրենդինգ / Վիզուալ ինքնություն"
+        },
+        {
+          name: "Պոստերներ",
+          category: "Պոստերների դիզայն / Թվային դիզայն"
+        }
+      ],
+
+      ctaLabel: "ՀԱՋՈՐԴԸ ԿԱՐՈՂ Է ԼԻՆԵԼ ՁԵՐ ՆԱԽԱԳԻԾԸ",
+      ctaFirst: "ԳԱՂԱՓԱՐ ՈՒՆԵ՞Ք",
+      ctaAccent: "ԵԿԵՔ ՍՏԵՂԾԵՆՔ",
+      ctaDescription:
+        "Եկեք միասին ստեղծենք իսկապես տպավորիչ մի բան",
+      start: "Սկսել նախագիծ",
+
+      footerHeadings: [
+        "Նավիգացիա",
+        "Ծառայություններ",
+        "Կոնտակտներ"
+      ],
+
+      footerNavigation: [
+        "Պորտֆոլիո",
+        "Երազանք պահիր",
+        "Հատուկ առաջարկներ",
+        "Մեր մասին"
+      ],
+
+      footerServices: [
+        "Բրենդինգ",
+        "Ռեբրենդինգ",
+        "Լոգոյի դիզայն",
+        "Սոցիալական մեդիայի դիզայն",
+        "Թվային դիզայն",
+        "Փաթեթավորման դիզայն"
+      ],
+
+      rights: "Բոլոր իրավունքները պաշտպանված են։",
+      menuOpen: "Բացել մենյուն",
+      menuClose: "Փակել մենյուն",
+      filterAria: "Ֆիլտրել նախագծերը ըստ կատեգորիայի",
+      pageTitle: "Պորտֆոլիո | ECKIZYANLAB"
+    }
+  };
+
+  /* CREATE LANGUAGE SELECTOR */
+
+  const nav = document.querySelector(".header .nav");
+  const navLinks = document.getElementById("navLinks");
+  const menuToggle = document.getElementById("menuToggle");
+
+  if (!nav || !navLinks) return;
+
+  const switcher = document.createElement("div");
+
+  switcher.className = "portfolio-language-switcher";
+  switcher.setAttribute("role", "group");
+  switcher.setAttribute("aria-label", "Website language");
+
+  switcher.innerHTML = `
+    <button
+      type="button"
+      class="portfolio-lang-option is-active"
+      data-language="en"
+      aria-label="Switch to English"
+      aria-pressed="true"
+    >EN</button>
+
+    <span
+      class="portfolio-language-divider"
+      aria-hidden="true"
+    >|</span>
+
+    <button
+      type="button"
+      class="portfolio-lang-option"
+      data-language="hy"
+      aria-label="Անցնել հայերենի"
+      aria-pressed="false"
+    >AM</button>
+  `;
+
+  nav.insertBefore(switcher, menuToggle || null);
+
+  const languageButtons =
+    switcher.querySelectorAll(".portfolio-lang-option");
+
+  /* HELPERS */
+
+  function setText(selector, value) {
+    const element = document.querySelector(selector);
+
+    if (element && typeof value === "string") {
+      element.textContent = value;
+    }
+  }
+
+  function setTexts(selector, values) {
+    document.querySelectorAll(selector).forEach(
+      (element, index) => {
+        if (typeof values[index] === "string") {
+          element.textContent = values[index];
+        }
+      }
+    );
+  }
+
+  function getSavedLanguage() {
+    try {
+      return localStorage.getItem(LANGUAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveLanguage(language) {
+    try {
+      localStorage.setItem(LANGUAGE_KEY, language);
+    } catch {
+      // Continue without storage.
+    }
+  }
+
+  /* APPLY LANGUAGE */
+
+  function applyLanguage(language, persist = true) {
+    const selected = language === "hy" ? "hy" : "en";
+    const t = translations[selected];
+
+    document.documentElement.lang = selected;
+    document.title = t.pageTitle;
+
+    /* NAVIGATION */
+
+    setTexts(".header .nav-links a", t.nav);
+
+    /* INTRO */
+
+    setText(".portfolio-intro .section-label", t.label);
+    setText(".portfolio-intro-description", t.description);
+
+    const heading = document.querySelector(
+      ".portfolio-heading"
+    );
+
+    if (heading) {
+      const accent = heading.querySelector("span");
+
+      if (accent) {
+        heading.replaceChildren(
+          document.createTextNode(t.headingFirst),
+          accent
+        );
+
+        accent.textContent = t.headingAccent;
+      }
+    }
+
+    /* FILTER BUTTONS */
+
+    document.querySelectorAll(
+      ".portfolio-filter"
+    ).forEach(button => {
+      const filter = button.dataset.filter;
+
+      if (Object.prototype.hasOwnProperty.call(
+        t.filters, filter
+      )) {
+        button.textContent = t.filters[filter];
+      }
+    });
+
+    const filters = document.querySelector(
+      ".portfolio-filters"
+    );
+
+    if (filters) {
+      filters.setAttribute(
+        "aria-label",
+        t.filterAria
+      );
+    }
+
+    /* PROJECT CARDS */
+
+    document.querySelectorAll(
+      "#portfolioGrid .portfolio-item"
+    ).forEach((card, index) => {
+      const project = t.projects[index];
+      if (!project) return;
+
+      const number = card.querySelector(".project-number");
+      const name = card.querySelector(".project-name");
+      const category = card.querySelector(".project-category");
+      const link = card.querySelector(".project-card-link");
+
+      if (number) {
+        number.textContent =
+          t.projectWord + " " +
+          String(index + 1).padStart(2, "0");
+      }
+
+      if (name) {
+        name.textContent = project.name;
+      }
+
+      if (category) {
+        category.textContent = project.category;
+      }
+
+      if (link) {
+        link.setAttribute(
+          "aria-label",
+          selected === "hy"
+            ? "Դիտել նախագիծը՝ " + project.name
+            : "View project: " + project.name
+        );
+      }
+    });
+
+    /* CTA */
+
+    setText(
+      ".portfolio-end .section-label",
+      t.ctaLabel
+    );
+
+    const ctaHeading = document.querySelector(
+      ".portfolio-end h2"
+    );
+
+    if (ctaHeading) {
+      const accent = ctaHeading.querySelector("span");
+
+      if (accent) {
+        ctaHeading.replaceChildren(
+          document.createTextNode(t.ctaFirst),
+          document.createElement("br"),
+          accent
+        );
+
+        accent.textContent = t.ctaAccent;
+      }
+    }
+
+    setText(
+      ".portfolio-end .container > p:not(.section-label)",
+      t.ctaDescription
+    );
+
+    setText(".portfolio-end .btn", t.start);
+
+    /* FOOTER */
+
+    setTexts(
+      ".site-footer .footer-heading",
+      t.footerHeadings
+    );
+
+    const footerColumns = document.querySelectorAll(
+      ".site-footer .footer-column"
+    );
+
+    if (footerColumns[0]) {
+      footerColumns[0].querySelectorAll(
+        ".footer-list a"
+      ).forEach((link, index) => {
+        if (t.footerNavigation[index]) {
+          link.textContent = t.footerNavigation[index];
+        }
+      });
+    }
+
+    if (footerColumns[1]) {
+      footerColumns[1].querySelectorAll(
+        ".footer-list a"
+      ).forEach((link, index) => {
+        if (t.footerServices[index]) {
+          link.textContent = t.footerServices[index];
+        }
+      });
+    }
+
+    setText(
+      ".site-footer .footer-bottom p:last-child",
+      t.rights
+    );
+
+    /* BUTTON COLORS */
+
+    languageButtons.forEach(button => {
+      const active = button.dataset.language === selected;
+
+      button.classList.toggle("is-active", active);
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+    });
+
+    /* MOBILE MENU LABEL */
+
+    if (menuToggle) {
+      const expanded =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-label",
+        expanded ? t.menuClose : t.menuOpen
+      );
+    }
+
+    if (persist) saveLanguage(selected);
+  }
+
+  /* LANGUAGE EVENTS */
+
+  languageButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      applyLanguage(button.dataset.language);
+    });
+  });
+
+  /* KEEP ACCESSIBLE MOBILE MENU LABEL */
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+      const selected =
+        document.documentElement.lang === "hy"
+          ? "hy"
+          : "en";
+
+      const expanded =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-label",
+        expanded
+          ? translations[selected].menuClose
+          : translations[selected].menuOpen
+      );
+    });
+  }
+
+  /* RESTORE LANGUAGE FROM INDEX */
+
+  const savedLanguage = getSavedLanguage();
+
+  applyLanguage(
+    savedLanguage === "hy" ? "hy" : "en",
+    false
+  );
+
+})();
+</script>
+
+<!-- END BILINGUAL SYSTEM -->
+
 </body>
 </html>
