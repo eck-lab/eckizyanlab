@@ -1144,6 +1144,76 @@ html[lang="hy"] .hero-title-secondary {
     display: none !important;
   }
 }
+   
+/* =========================================
+   FINAL LANGUAGE SWITCHER — EN | AM
+========================================= */
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 10px;
+  padding: 0;
+  margin-left: 4px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.language-switcher .lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.language-switcher .lang-option.is-active {
+  color: #fc9203;
+  background: transparent;
+}
+
+.language-switcher .lang-option:hover {
+  color: #fc9203;
+}
+
+.language-divider {
+  color: #c8b9e0;
+  font-size: 15px;
+  font-weight: 400;
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .language-switcher {
+    order: 1;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .language-switcher {
+    gap: 8px;
+    padding: 0;
+  }
+
+  .language-switcher .lang-option {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+}
+
 </style>
 </head>
 
@@ -1265,36 +1335,33 @@ html[lang="hy"] .hero-title-secondary {
       </li>
     </ul>
 
-    <!-- UPDATED LANGUAGE SELECTOR -->
-    <div
-      class="language-switcher"
-      role="group"
-      aria-label="Website language"
-    >
-      <button
-        type="button"
-        class="lang-option is-active"
-        id="langEN"
-        data-language="en"
-        aria-label="Switch to English"
-        aria-pressed="true"
-      >
-        <span class="lang-flag" aria-hidden="true">🇺🇸</span>
-        EN
-      </button>
+  
+<!-- LANGUAGE SELECTOR — EN | AM -->
+<div
+  class="language-switcher"
+  role="group"
+  aria-label="Website language"
+>
+  <button
+    type="button"
+    class="lang-option is-active"
+    id="langEN"
+    data-language="en"
+    aria-label="Switch to English"
+    aria-pressed="true"
+  >EN</button>
 
-      <button
-        type="button"
-        class="lang-option"
-        id="langHY"
-        data-language="hy"
-        aria-label="Անցնել հայերենի"
-        aria-pressed="false"
-      >
-        <span class="lang-flag" aria-hidden="true">🇦🇲</span>
-        AM
-      </button>
-    </div>
+  <span class="language-divider" aria-hidden="true">|</span>
+
+  <button
+    type="button"
+    class="lang-option"
+    id="langHY"
+    data-language="hy"
+    aria-label="Անցնել հայերենի"
+    aria-pressed="false"
+  >AM</button>
+</div>
 
     <button
       class="menu-toggle"
