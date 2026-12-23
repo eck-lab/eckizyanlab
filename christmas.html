@@ -2488,5 +2488,490 @@ initializeChristmasTree();
 })();
 </script>
 
+<!-- =========================================
+ ECKIZYANLAB — CHRISTMAS EN | AM
+ BILINGUAL SYSTEM
+========================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* LANGUAGE SELECTOR */
+
+.christmas-language-switcher {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.christmas-lang-option {
+  appearance: none;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  padding: 5px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.christmas-lang-option.is-active,
+.christmas-lang-option:hover {
+  color: #fc9203;
+}
+
+.christmas-lang-option:focus-visible {
+  outline: 2px solid #fc9203;
+  outline-offset: 4px;
+}
+
+.christmas-language-divider {
+  color: #c8b9e0;
+  font-size: 15px;
+  user-select: none;
+}
+
+/* HEADER POSITION */
+
+.christmas-header > a:nth-of-type(2) {
+  margin-left: auto;
+}
+
+/* ARMENIAN TYPOGRAPHY */
+
+html[lang="hy"] .christmas-page,
+html[lang="hy"] .wish-modal {
+  font-family: "Noto Sans Armenian", Arial, sans-serif;
+}
+
+html[lang="hy"] .christmas-title,
+html[lang="hy"] .christmas-title *,
+html[lang="hy"] .wish-dialog h2 {
+  font-family: "Noto Sans Armenian", Arial, sans-serif !important;
+  font-style: normal;
+}
+
+html[lang="hy"] .christmas-title {
+  letter-spacing: -1px;
+}
+
+html[lang="hy"] .christmas-label {
+  letter-spacing: .5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 520px) {
+  .christmas-header {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 10px;
+  }
+
+  .christmas-header > a:nth-of-type(2) {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .christmas-language-switcher {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .christmas-lang-option {
+    font-size: 12px;
+  }
+
+  html[lang="hy"] .christmas-title {
+    font-size: clamp(34px, 9vw, 53px);
+    line-height: 1.17;
+  }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "eckizyanlab-language";
+
+  const english = {
+    back: "← Back to website",
+    label: "ECKIZYANLAB / CHRISTMAS EXPERIENCE",
+    title: [
+      "ONE TREE",
+      "THOUSANDS",
+      "OF WISHES"
+    ],
+    description:
+      "A little wish from you. A brighter tree for everyone. Choose your wish and hang a glowing star on our Christmas tree.",
+    counter: "stars on this tree",
+    note:
+      "One tree. Shared wishes from around the world. One star per visitor account.",
+    hint: "Drag to rotate · Scroll to zoom",
+    footer: "© ECKIZYANLAB · Made brighter together",
+    modalTitle: "Choose your wish",
+    modalDescription:
+      "Each wish has its own ECKIZYANLAB star color. Pick yours, then click a spot on the tree.",
+    wishes: [
+      "Peace for everyone",
+      "Love and kindness",
+      "Dreams coming true",
+      "Health and happiness",
+      "New beginnings",
+      "A brighter world"
+    ],
+    cancel: "Cancel",
+    choose: "Choose a Spot",
+    pageTitle: "Make a Wish | ECKIZYANLAB"
+  };
+
+  const armenian = {
+    back: "← Վերադառնալ կայք",
+    label: "ECKIZYANLAB / ԱՄԱՆՈՐՅԱ ՓՈՐՁԱՌՈՒԹՅՈՒՆ",
+    title: [
+      "ՄԵԿ ՏՈՆԱԾԱՌ",
+      "ՀԱԶԱՐԱՎՈՐ",
+      "ԵՐԱԶԱՆՔՆԵՐ"
+    ],
+    description:
+      "Մի փոքրիկ երազանք քեզնից, ավելի լուսավոր տոնածառ բոլորիս համար։ Ընտրիր քո ցանկությունը և կախիր փայլող աստղ մեր տոնածառին։",
+    counter: "աստղ այս տոնածառի վրա",
+    note:
+      "Մեկ տոնածառ, ցանկություններ ամբողջ աշխարհից։ Յուրաքանչյուր այցելուի հաշվին՝ մեկ աստղ։",
+    hint: "Քաշիր՝ պտտելու համար · Ոլորիր՝ մոտեցնելու համար",
+    footer: "© ECKIZYANLAB · Միասին ավելի լուսավոր",
+    modalTitle: "Ընտրիր քո երազանքը",
+    modalDescription:
+      "Յուրաքանչյուր ցանկություն ունի ECKIZYANLAB-ի իր աստղի գույնը։ Ընտրիր ցանկությունը, ապա սեղմիր տոնածառի այն հատվածին, որտեղ ուզում ես կախել աստղը։",
+    wishes: [
+      "Խաղաղություն բոլորին",
+      "Սեր և բարություն",
+      "Երազանքների իրականացում",
+      "Առողջություն և երջանկություն",
+      "Նոր սկիզբ",
+      "Ավելի լուսավոր աշխարհ"
+    ],
+    cancel: "Չեղարկել",
+    choose: "Ընտրել տեղը",
+    pageTitle: "Երազանք պահիր | ECKIZYANLAB"
+  };
+
+  /* DYNAMIC STATUS MESSAGES
+     Original English values remain unchanged
+     inside the existing 3D / Supabase code. */
+
+  const dynamicMessages = {
+    "Connecting...": "Միացում...",
+    "Your Star Is On The Tree":
+      "Քո աստղն արդեն տոնածառին է",
+    "Saving...": "Պահպանվում է...",
+    "Hang Your Star": "Կախիր քո աստղը",
+    "Connection unavailable":
+      "Կապը հասանելի չէ",
+    "Connecting to our wishing tree...":
+      "Միանում ենք մեր երազանքների տոնածառին...",
+    "Your wish is already part of our tree.":
+      "Քո ցանկությունն արդեն մեր տոնածառի մի մասն է։",
+    "Unable to connect. Refresh the page to retry.":
+      "Չհաջողվեց միանալ։ Թարմացրու էջը և կրկին փորձիր։",
+    "Saving your star...":
+      "Քո աստղը պահպանվում է...",
+    "You already have a star on this tree.":
+      "Դու արդեն աստղ ունես այս տոնածառի վրա։",
+    "Your wish is now part of our tree!":
+      "Քո երազանքն այժմ մեր տոնածառի մի մասն է։",
+    "Your star could not be saved. Please try again.":
+      "Չհաջողվեց պահպանել աստղը։ Կրկին փորձիր։",
+    "Click the tree to hang your chosen star.":
+      "Սեղմիր տոնածառին՝ ընտրված աստղը կախելու համար։",
+    "Click on the tree to hang your star":
+      "Սեղմիր տոնածառին՝ աստղը կախելու համար",
+    "Select a green area of the tree.":
+      "Ընտրիր տոնածառի կանաչ հատվածը։",
+    "Drag to rotate · Scroll to zoom":
+      "Քաշիր՝ պտտելու համար · Ոլորիր՝ մոտեցնելու համար",
+    "Drag to rotate · Click a star to read its wish":
+      "Քաշիր՝ պտտելու համար · Սեղմիր աստղին՝ ցանկությունը կարդալու համար",
+    "Peace for everyone": "Խաղաղություն բոլորին",
+    "Love and kindness": "Սեր և բարություն",
+    "Dreams coming true": "Երազանքների իրականացում",
+    "Health and happiness": "Առողջություն և երջանկություն",
+    "New beginnings": "Նոր սկիզբ",
+    "A brighter world": "Ավելի լուսավոր աշխարհ"
+  };
+
+  const reverseMessages = Object.fromEntries(
+    Object.entries(dynamicMessages).map(
+      ([en, hy]) => [hy, en]
+    )
+  );
+
+  /* CREATE LANGUAGE SELECTOR */
+
+  const header = document.querySelector(".christmas-header");
+  if (!header) return;
+
+  const switcher = document.createElement("div");
+  switcher.className = "christmas-language-switcher";
+  switcher.setAttribute("role", "group");
+  switcher.setAttribute("aria-label", "Website language");
+
+  switcher.innerHTML = `
+    <button
+      type="button"
+      class="christmas-lang-option"
+      data-language="en"
+      aria-label="Switch to English"
+      aria-pressed="false"
+    >EN</button>
+
+    <span
+      class="christmas-language-divider"
+      aria-hidden="true"
+    >|</span>
+
+    <button
+      type="button"
+      class="christmas-lang-option"
+      data-language="hy"
+      aria-label="Անցնել հայերենի"
+      aria-pressed="false"
+    >AM</button>
+  `;
+
+  header.appendChild(switcher);
+
+  const buttons = switcher.querySelectorAll(
+    ".christmas-lang-option"
+  );
+
+  const dynamicSelectors = [
+    "#hangButton",
+    "#status",
+    "#treeHint",
+    "#toast"
+  ];
+
+  const dynamicElements = dynamicSelectors
+    .map(selector => document.querySelector(selector))
+    .filter(Boolean);
+
+  let currentLanguage = "en";
+
+  /* HELPERS */
+
+  function setText(selector, value) {
+    const element = document.querySelector(selector);
+
+    if (element && element.textContent !== value) {
+      element.textContent = value;
+    }
+  }
+
+  function getSavedLanguage() {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveLanguage(language) {
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Still works without browser storage.
+    }
+  }
+
+  /* TRANSLATE A LIVE STATUS MESSAGE */
+
+  function translateDynamic(element) {
+    const original = element.textContent.trim();
+    if (!original) return;
+
+    let translated = original;
+
+    if (currentLanguage === "hy") {
+      translated = dynamicMessages[original] || original;
+    } else {
+      translated = reverseMessages[original] || original;
+    }
+
+    if (translated !== original) {
+      element.textContent = translated;
+    }
+  }
+
+  function updateDynamicTexts() {
+    dynamicElements.forEach(translateDynamic);
+  }
+
+  /* MAIN TRANSLATION */
+
+  function applyLanguage(language, persist = true) {
+    currentLanguage = language === "hy" ? "hy" : "en";
+
+    const t = currentLanguage === "hy"
+      ? armenian
+      : english;
+
+    document.documentElement.lang = currentLanguage;
+    document.title = t.pageTitle;
+
+    /* HEADER */
+
+    setText(
+      ".christmas-header > a:nth-of-type(2)",
+      t.back
+    );
+
+    /* HERO */
+
+    setText(".christmas-label", t.label);
+
+    const title = document.querySelector(".christmas-title");
+
+    if (title) {
+      const accent = document.createElement("span");
+      accent.textContent = t.title[1];
+
+      title.replaceChildren(
+        document.createTextNode(t.title[0]),
+        document.createElement("br"),
+        accent,
+        document.createElement("br"),
+        document.createTextNode(t.title[2])
+      );
+    }
+
+    setText(".christmas-description", t.description);
+
+    /* KEEP LIVE STAR COUNT */
+
+    const counter = document.querySelector(".star-counter");
+    const count = document.getElementById("starCount");
+
+    if (counter && count) {
+      counter.replaceChildren(
+        count,
+        document.createTextNode(" " + t.counter)
+      );
+    }
+
+    setText(".prototype-note", t.note);
+    setText(".christmas-footer", t.footer);
+
+    /* WISH SELECTION */
+
+    setText("#wishTitle", t.modalTitle);
+
+    setText(
+      ".wish-dialog > p",
+      t.modalDescription
+    );
+
+    document.querySelectorAll(".wish-option").forEach(
+      (option, index) => {
+        const label = option.querySelector(
+          "span:last-child"
+        );
+
+        if (label && t.wishes[index]) {
+          label.textContent = t.wishes[index];
+        }
+
+        // data-wish remains in English.
+        // Do not change saved database values.
+      }
+    );
+
+    setText("#cancelWish", t.cancel);
+    setText("#chooseSpot", t.choose);
+
+    /* ACTIVE STATE */
+
+    buttons.forEach(button => {
+      const active =
+        button.dataset.language === currentLanguage;
+
+      button.classList.toggle("is-active", active);
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+    });
+
+    /* DYNAMIC STATUS */
+
+    updateDynamicTexts();
+
+    /* 3D CANVAS ACCESSIBILITY */
+
+    document.getElementById("treeCanvas")
+      ?.setAttribute(
+        "aria-label",
+        currentLanguage === "hy"
+          ? "Ինտերակտիվ եռաչափ տոնածառ"
+          : "Interactive 3D Christmas tree"
+      );
+
+    if (persist) {
+      saveLanguage(currentLanguage);
+    }
+  }
+
+  /* OBSERVE DYNAMIC TEXTS PRODUCED BY
+     THE EXISTING SUPABASE / THREE.JS CODE */
+
+  const observer = new MutationObserver(() => {
+    updateDynamicTexts();
+  });
+
+  dynamicElements.forEach(element => {
+    observer.observe(element, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  });
+
+  /* LANGUAGE BUTTONS */
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      applyLanguage(button.dataset.language);
+    });
+  });
+
+  /* SAME LANGUAGE AS INDEX / PORTFOLIO */
+
+  const savedLanguage = getSavedLanguage();
+
+  applyLanguage(
+    savedLanguage === "hy" ? "hy" : "en",
+    false
+  );
+
+})();
+</script>
+
+<!-- END CHRISTMAS BILINGUAL SYSTEM -->
+
 </body>
 </html>
