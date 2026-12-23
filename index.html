@@ -1,28 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#170037">
-
-<meta
-  name="description"
-  content="ECKIZYANLAB — Creative Branding and Design Studio."
->
-
+<meta name="description" content="ECKIZYANLAB — Creative Branding and Design Studio.">
 <title>ECKIZYANLAB | Creative Studio</title>
-  
+
 <link rel="icon" type="image/png" href="images/favicon.png.png">
 <link rel="apple-touch-icon" href="images/favicon.png.png">
-  
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-
-/* ==========================================
-   ECKIZYANLAB — BRAND COLORS
-========================================== */
-
+/* =========================================
+   ECKIZYANLAB BRAND
+========================================= */
 :root {
   --page-bg: #170037;
   --menu-bg: #0b001b;
@@ -33,9 +29,7 @@
   --border: rgba(255,255,255,.13);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -51,29 +45,22 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, p {
-  margin-top: 0;
+html[lang="hy"] body {
+  font-family: "Noto Sans Armenian", Arial, sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
+h1,h2,h3,p { margin-top: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
 
 .container {
   width: min(1200px,90%);
   margin-inline: auto;
 }
 
-/* ==========================================
-   SNOW — LANDING PAGE ONLY
-========================================== */
-
+/* =========================================
+   SNOW
+========================================= */
 #landingSnow {
   position: fixed;
   inset: 0;
@@ -85,23 +72,15 @@ button {
   user-select: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #landingSnow {
-    display: none;
-  }
-}
-
-/* ==========================================
+/* =========================================
    HEADER
-========================================== */
-
+========================================= */
 .header {
   position: sticky;
   top: 0;
   z-index: 1000;
   background: var(--menu-bg);
   border-bottom: 1px solid var(--orange);
-
   box-shadow:
     0 2px 5px rgba(252,146,3,.12),
     0 0 8px rgba(252,146,3,.06);
@@ -144,7 +123,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 25px;
   list-style: none;
   margin: 0 0 0 auto;
   padding: 0;
@@ -155,11 +134,10 @@ button {
   font-size: 15px;
   font-weight: 600;
   transition: color .3s ease;
+  white-space: nowrap;
 }
 
-.nav-links a:hover {
-  color: var(--white);
-}
+.nav-links a:hover { color: white; }
 
 .menu-toggle {
   display: none;
@@ -170,13 +148,59 @@ button {
   line-height: 1;
 }
 
-/* ==========================================
-   GENERAL SECTIONS
-========================================== */
-
-section {
-  padding: 110px 0;
+/* =========================================
+   LANGUAGE SELECTOR
+========================================= */
+.language-switcher {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(252,146,3,.45);
+  border-radius: 9px;
+  background: rgba(252,146,3,.035);
+  margin-left: 4px;
 }
+
+.lang-option {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Arial,Helvetica,sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  border-radius: 6px;
+  transition: background .25s,color .25s;
+}
+
+.lang-option:hover { color: white; }
+
+.lang-option.is-active {
+  background: var(--orange);
+  color: white;
+}
+
+.lang-flag {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+section { padding: 110px 0; }
 
 .section-label {
   color: var(--orange);
@@ -188,7 +212,7 @@ section {
 }
 
 .section-title {
-  color: var(--white);
+  color: white;
   font-size: clamp(34px,5vw,64px);
   line-height: 1.15;
   margin-bottom: 30px;
@@ -200,14 +224,11 @@ section {
   font-size: 18px;
 }
 
-.accent {
-  color: var(--orange);
-}
+.accent { color: var(--orange); }
 
-/* ==========================================
-   ANIMATED BACKGROUND RIBBONS
-========================================== */
-
+/* =========================================
+   BACKGROUND RIBBONS
+========================================= */
 .decorated-section {
   position: relative;
   isolation: isolate;
@@ -228,9 +249,7 @@ section {
   pointer-events: none;
   opacity: .55;
   overflow: visible;
-  filter: drop-shadow(
-    0 0 12px rgba(252,146,3,.22)
-  );
+  filter: drop-shadow(0 0 12px rgba(252,146,3,.22));
 }
 
 .ribbon-top-left {
@@ -301,21 +320,17 @@ section {
 }
 
 @keyframes ribbonDraw {
-  to {
-    stroke-dashoffset: 0;
-  }
+  to { stroke-dashoffset: 0; }
 }
 
-/* ==========================================
+/* =========================================
    HERO
-========================================== */
-
+========================================= */
 .hero {
   min-height: calc(100vh - 86px);
   display: flex;
   align-items: center;
   padding: 90px 0;
-
   background:
     radial-gradient(
       ellipse at 75% 40%,
@@ -332,9 +347,7 @@ section {
   gap: 50px;
 }
 
-.hero-content {
-  min-width: 0;
-}
+.hero-content { min-width: 0; }
 
 .hero-title {
   margin: 0 0 30px;
@@ -351,13 +364,11 @@ section {
   text-transform: uppercase;
 }
 
-.hero-highlight {
-  color: var(--orange);
-}
+.hero-highlight { color: var(--orange); }
 
 .hero-title-secondary {
   display: block;
-  color: var(--white);
+  color: white;
   font-size: clamp(17px,1.8vw,25px);
   font-weight: 700;
   text-transform: uppercase;
@@ -373,9 +384,7 @@ section {
   text-transform: uppercase;
   line-height: 1.6;
   margin-bottom: 38px;
-
-  animation:
-    sloganFadeRight 1.2s ease-out .5s both;
+  animation: sloganFadeRight 1.2s ease-out .5s both;
 }
 
 @keyframes heroFadeDown {
@@ -400,13 +409,9 @@ section {
   }
 }
 
-/* ==========================================
-   ORIGINAL HERO LOGO ANIMATION
-
-   REAL LOGO FILE: images/main.logo
-   ORIGINAL 28-LINE REVEAL
-========================================== */
-
+/* =========================================
+   ORIGINAL LOGO ANIMATION
+========================================= */
 .hero-logo-area {
   min-height: 420px;
   display: flex;
@@ -438,8 +443,6 @@ section {
   z-index: 2;
 }
 
-/* NEON VECTOR OUTLINE */
-
 .hero-vector-outline {
   position: absolute;
   inset: 0;
@@ -464,8 +467,6 @@ section {
   stroke-linejoin: round;
 }
 
-/* RASTER NEON OUTLINE */
-
 .hero-raster-outline {
   position: absolute;
   inset: 0;
@@ -477,8 +478,6 @@ section {
   pointer-events: none;
   filter: url(#neonLogoOutline);
 }
-
-/* 28 DRAWING LINES */
 
 .hero-pencil-svg {
   position: absolute;
@@ -498,16 +497,13 @@ section {
   stroke-dashoffset: 100;
 }
 
-/* ORIGINAL CINEMATIC ANIMATION */
-
 .hero-logo-stage.animate {
   animation: cinematicLogoScale 4.9s
     cubic-bezier(.22,.65,.26,1) both;
 }
 
 .hero-logo-stage.animate .hero-vector-outline {
-  animation: contourVisibility 3.6s
-    ease-in-out both;
+  animation: contourVisibility 3.6s ease-in-out both;
 }
 
 .hero-logo-stage.animate .trace-line {
@@ -517,8 +513,7 @@ section {
 }
 
 .hero-logo-stage.animate .hero-raster-outline {
-  animation: rasterContour 3.6s
-    ease-in-out both;
+  animation: rasterContour 3.6s ease-in-out both;
 }
 
 .hero-logo-stage.animate .pencil-stroke {
@@ -532,39 +527,21 @@ section {
 }
 
 @keyframes cinematicLogoScale {
-  0% {
-    transform: scale(1.01);
-  }
-  40% {
-    transform: scale(1.105);
-  }
-  65% {
-    transform: scale(1.105);
-  }
-  100% {
-    transform: scale(1);
-  }
+  0% { transform: scale(1.01); }
+  40% { transform: scale(1.105); }
+  65% { transform: scale(1.105); }
+  100% { transform: scale(1); }
 }
 
 @keyframes drawContour {
-  to {
-    stroke-dashoffset: 0;
-  }
+  to { stroke-dashoffset: 0; }
 }
 
 @keyframes contourVisibility {
-  0% {
-    opacity: 0;
-  }
-  9% {
-    opacity: 1;
-  }
-  67% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  0% { opacity: 0; }
+  9% { opacity: 1; }
+  67% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes rasterContour {
@@ -572,40 +549,27 @@ section {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
   }
-  12% {
-    opacity: 1;
-  }
+  12% { opacity: 1; }
   61% {
     opacity: 1;
     clip-path: inset(0 0 0 0);
   }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  78% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes paintByHand {
-  to {
-    stroke-dashoffset: 0;
-  }
+  to { stroke-dashoffset: 0; }
 }
 
 @keyframes finishLogo {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* ==========================================
+/* =========================================
    BUTTONS
-========================================== */
-
+========================================= */
 .button-group {
   display: flex;
   flex-wrap: wrap;
@@ -639,10 +603,7 @@ section {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-
-  transition:
-    transform .3s ease,
-    box-shadow .3s ease;
+  transition: transform .3s ease,box-shadow .3s ease;
 }
 
 .btn:hover {
@@ -653,9 +614,7 @@ section {
     0 7px 16px rgba(0,0,0,.16);
 }
 
-.btn-outline {
-  background: transparent;
-}
+.btn-outline { background: transparent; }
 
 a:focus-visible,
 button:focus-visible {
@@ -663,10 +622,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* ==========================================
+/* =========================================
    SERVICE CARDS
-========================================== */
-
+========================================= */
 .cards {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -706,7 +664,6 @@ button:focus-visible {
   background: var(--orange);
   border-color: white;
   transform: translateY(-6px) scale(1.035);
-
   box-shadow:
     0 0 0 1px rgba(255,255,255,.85),
     0 0 7px rgba(255,255,255,.65),
@@ -719,10 +676,9 @@ button:focus-visible {
   color: white;
 }
 
-/* ==========================================
+/* =========================================
    PORTFOLIO PREVIEW
-========================================== */
-
+========================================= */
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -742,7 +698,6 @@ button:focus-visible {
   border-radius: 16px;
   background: var(--card-bg);
   cursor: pointer;
-
   transition:
     transform .38s ease,
     border-color .35s ease,
@@ -761,27 +716,20 @@ button:focus-visible {
   width: calc(100% * var(--cover-scale,1));
   height: auto;
   max-width: none;
-
   left: var(--cover-x,50%);
   top: var(--cover-y,0%);
-
   transform: translate(
     calc(-1 * var(--cover-x,50%)),
     calc(-1 * var(--cover-y,0%))
   );
-
   transition: transform .55s ease;
 }
-
-/* BLACK ZONE — SAVED COVER */
 
 .blackzone-preview {
   --cover-x: 57.04%;
   --cover-y: 16.56%;
   --cover-scale: 1.20;
 }
-
-/* HANNAH — TEMPORARY COVER */
 
 .hannah-preview {
   --cover-x: 50%;
@@ -795,7 +743,6 @@ button:focus-visible {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-
   background: linear-gradient(
     to bottom,
     transparent 20%,
@@ -839,7 +786,6 @@ button:focus-visible {
   z-index: 5;
   transform: translateY(-8px) scale(1.025);
   border-color: white;
-
   box-shadow:
     0 0 0 1px rgba(255,255,255,.8),
     0 0 8px rgba(255,255,255,.6),
@@ -848,42 +794,23 @@ button:focus-visible {
 }
 
 .landing-project:hover .landing-feed-cover {
-  transform:
-    translate(
-      calc(-1 * var(--cover-x,50%)),
-      calc(-1 * var(--cover-y,0%))
-    )
-    scale(1.055);
+  transform: translate(
+    calc(-1 * var(--cover-x,50%)),
+    calc(-1 * var(--cover-y,0%))
+  ) scale(1.055);
 }
 
-/* ==========================================
-   PACKAGES — TEXT ONLY
-========================================== */
+/* =========================================
+   PACKAGES / CTA
+========================================= */
+#offers { min-height: 340px; }
+.cta { text-align: center; }
+.cta .section-description { margin: 0 auto 30px; }
+.cta .button-group { justify-content: center; }
 
-#offers {
-  min-height: 340px;
-}
-
-/* ==========================================
-   CTA
-========================================== */
-
-.cta {
-  text-align: center;
-}
-
-.cta .section-description {
-  margin: 0 auto 30px;
-}
-
-.cta .button-group {
-  justify-content: center;
-}
-
-/* ==========================================
+/* =========================================
    CONTACTS
-========================================== */
-
+========================================= */
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -904,7 +831,6 @@ button:focus-visible {
   font-size: 15px;
   font-weight: 600;
   overflow-wrap: anywhere;
-
   transition:
     color .3s,
     border-color .3s,
@@ -916,8 +842,7 @@ button:focus-visible {
   color: white;
   border-color: white;
   transform: translateY(-5px);
-  box-shadow:
-    0 0 12px rgba(255,255,255,.25);
+  box-shadow: 0 0 12px rgba(255,255,255,.25);
 }
 
 .contact-link svg {
@@ -931,10 +856,9 @@ button:focus-visible {
   stroke-linejoin: round;
 }
 
-/* ==========================================
+/* =========================================
    FOOTER
-========================================== */
-
+========================================= */
 .site-footer {
   padding: 75px 0 25px;
   background: var(--menu-bg);
@@ -971,7 +895,7 @@ button:focus-visible {
   color: var(--orange);
   font-size: 15px;
   font-weight: 500;
-  transition: color .25s, transform .25s;
+  transition: color .25s,transform .25s;
 }
 
 .footer-list a:hover,
@@ -1003,6 +927,17 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
+.footer-social-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .footer-social-text {
   overflow-wrap: anywhere;
 }
@@ -1019,18 +954,24 @@ button:focus-visible {
   font-size: 13px;
 }
 
-.footer-bottom p {
-  margin: 0;
+.footer-bottom p { margin: 0; }
+
+/* =========================================
+   TABLET
+========================================= */
+@media (max-width:1100px) {
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 13px; }
+  .brand { width: 205px; flex-basis: 205px; }
+  .nav-logo { width: 195px; }
 }
 
-/* ==========================================
-   TABLET
-========================================== */
-
 @media (max-width:900px) {
-
-  .menu-toggle {
-    display: block;
+  .nav { gap: 10px; }
+  .menu-toggle { display: block; order: 2; }
+  .language-switcher {
+    order: 1;
+    margin-left: auto;
   }
 
   .nav-links {
@@ -1046,48 +987,26 @@ button:focus-visible {
     border-bottom: 1px solid var(--orange);
   }
 
-  .nav-links.open {
-    display: flex;
-  }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 15px; }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-logo-area {
-    min-height: 300px;
-  }
-
-  .hero-logo-stage {
-    width: min(100%,320px);
-  }
-
-  .cards {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .bg-ribbon {
-    width: min(52vw,400px);
-  }
-
-  .footer-grid {
-    gap: 30px;
-  }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-logo-area { min-height: 300px; }
+  .hero-logo-stage { width: min(100%,320px); }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .bg-ribbon { width: min(52vw,400px); }
+  .footer-grid { gap: 30px; }
 }
 
-/* ==========================================
+/* =========================================
    MOBILE
-========================================== */
-
+========================================= */
 @media (max-width:600px) {
-
-  section {
-    padding: 75px 0;
-  }
+  section { padding: 75px 0; }
 
   .brand {
-    width: 150px;
-    flex-basis: 150px;
+    width: 145px;
+    flex-basis: 145px;
     min-height: 52px;
   }
 
@@ -1096,121 +1015,124 @@ button:focus-visible {
     height: 52px;
   }
 
-  .nav {
-    min-height: 70px;
+  .nav { min-height: 70px; }
+
+  .language-switcher {
+    padding: 3px;
+    gap: 2px;
   }
+
+  .lang-option {
+    padding: 7px 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+
+  .lang-flag { font-size: 14px; }
 
   .hero {
     min-height: auto;
     padding: 75px 0 55px;
   }
 
-  .hero-grid {
-    gap: 22px;
-  }
+  .hero-grid { gap: 22px; }
+  .hero-title-main { font-size: clamp(42px,11vw,60px); }
+  .hero-title-secondary { font-size: 17px; }
+  .hero-slogan { font-size: 11px; }
+  .hero-logo-area { min-height: 245px; }
+  .hero-logo-stage { width: min(100%,255px); }
 
-  .hero-title-main {
-    font-size: clamp(42px,11vw,60px);
-  }
-
-  .hero-title-secondary {
-    font-size: 17px;
-  }
-
-  .hero-slogan {
-    font-size: 11px;
-  }
-
-  .hero-logo-area {
-    min-height: 245px;
-  }
-
-  .hero-logo-stage {
-    width: min(100%,255px);
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    min-height: 170px;
-    padding: 24px;
-  }
+  .cards { grid-template-columns: 1fr; }
+  .card { min-height: 170px; padding: 24px; }
 
   .portfolio-grid {
     grid-template-columns: 1fr;
     gap: 18px;
   }
 
-  .project.landing-project {
-    min-height: 300px;
-  }
-
-  .landing-project-content {
-    padding: 22px;
-  }
-
-  .landing-project h3 {
-    font-size: 23px;
-  }
-
-  .section-description {
-    font-size: 16px;
-  }
-
-  .section-title {
-    font-size: clamp(34px,9vw,48px);
-  }
-
-  .bg-ribbon {
-    width: 55vw;
-    opacity: .32;
-  }
+  .project.landing-project { min-height: 300px; }
+  .landing-project-content { padding: 22px; }
+  .landing-project h3 { font-size: 23px; }
+  .section-description { font-size: 16px; }
+  .section-title { font-size: clamp(34px,9vw,48px); }
+  .bg-ribbon { width: 55vw; opacity: .32; }
 
   .contact-links {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .contact-link {
-    width: 100%;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .footer-bottom {
-    margin-top: 45px;
-  }
-
-  #offers {
-    min-height: auto;
-  }
+  .contact-link { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { margin-top: 45px; }
+  #offers { min-height: auto; }
 }
 
-/* ==========================================
+/* =========================================
+   ARMENIAN TYPOGRAPHY
+========================================= */
+html[lang="hy"] .section-label {
+  letter-spacing: .8px;
+  text-transform: none;
+}
+
+html[lang="hy"] .hero-title-main {
+  letter-spacing: -1px;
+  text-transform: none;
+}
+
+html[lang="hy"] .hero-title-secondary {
+  text-transform: none;
+}
+
+html[lang="hy"] .hero-slogan {
+  letter-spacing: .5px;
+  text-transform: none;
+}
+
+html[lang="hy"] .landing-project-label {
+  letter-spacing: .3px;
+}
+
+html[lang="hy"] .landing-project-action {
+  letter-spacing: .2px;
+}
+
+html[lang="hy"] .section-description {
+  line-height: 1.7;
+}
+
+html[lang="hy"] .card h3 {
+  line-height: 1.4;
+}
+
+html[lang="hy"] .nav-links a {
+  font-weight: 600;
+}
+
+/* STRICT ARMENIAN SANS-SERIF HERO */
+
+html[lang="hy"] .hero-title,
+html[lang="hy"] .hero-title-main,
+html[lang="hy"] .hero-title-main *,
+html[lang="hy"] .hero-title-secondary {
+  font-family: "Noto Sans Armenian", Arial, sans-serif !important;
+  font-style: normal;
+}
+
+/* =========================================
    REDUCED MOTION
-========================================== */
-
+========================================= */
 @media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
 
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  *,*::before,*::after {
     animation: none !important;
     transition: none !important;
   }
 
-  .bg-ribbon path {
-    stroke-dashoffset: 0;
-  }
+  #landingSnow { display: none; }
+  .bg-ribbon path { stroke-dashoffset: 0; }
 
   .hero-logo-stage.has-logo .hero-main-logo {
     opacity: 1 !important;
@@ -1222,22 +1144,16 @@ button:focus-visible {
     display: none !important;
   }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ==========================================
-     LANDING PAGE SNOW
-========================================== -->
-
 <canvas id="landingSnow" aria-hidden="true"></canvas>
 
-<!-- ==========================================
-     SVG EFFECTS / GRADIENTS
-========================================== -->
-
+<!-- =========================================
+     SVG EFFECTS
+========================================= -->
 <svg
   width="0"
   height="0"
@@ -1246,7 +1162,6 @@ button:focus-visible {
   style="position:absolute;overflow:hidden"
 >
 <defs>
-
   <linearGradient
     id="ribbonColor"
     x1="0%" y1="0%"
@@ -1257,8 +1172,6 @@ button:focus-visible {
     <stop offset="75%" stop-color="#fc9203" stop-opacity=".55"/>
     <stop offset="100%" stop-color="#fc9203" stop-opacity="0"/>
   </linearGradient>
-
-  <!-- ORIGINAL NEON LOGO FILTER -->
 
   <filter
     id="neonLogoOutline"
@@ -1272,55 +1185,39 @@ button:focus-visible {
       radius="2.2"
       result="expanded"
     />
-
     <feComposite
       in="expanded"
       in2="SourceAlpha"
       operator="out"
       result="edge"
     />
-
-    <feFlood
-      flood-color="#fc9203"
-      result="orange"
-    />
-
+    <feFlood flood-color="#fc9203" result="orange"/>
     <feComposite
       in="orange"
       in2="edge"
       operator="in"
       result="outline"
     />
-
     <feGaussianBlur
       in="outline"
       stdDeviation="2"
       result="softGlow"
     />
-
     <feMerge>
       <feMergeNode in="softGlow"/>
       <feMergeNode in="outline"/>
     </feMerge>
-
   </filter>
-
 </defs>
 </svg>
 
-<!-- ==========================================
+<!-- =========================================
      HEADER
-========================================== -->
-
+========================================= -->
 <header class="header">
-
   <nav class="nav container" aria-label="Main navigation">
 
-    <a
-      href="#home"
-      class="brand"
-      aria-label="ECKIZYANLAB Home"
-    >
+    <a href="#home" class="brand" aria-label="ECKIZYANLAB Home">
       <img
         id="navigationLogo"
         class="nav-logo"
@@ -1329,6 +1226,75 @@ button:focus-visible {
         fetchpriority="high"
       >
     </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li>
+        <a href="christmas.html" data-i18n="nav.wish">
+          Make a Wish
+        </a>
+      </li>
+
+      <li>
+        <a href="portfolio.html" data-i18n="nav.portfolio">
+          Portfolio
+        </a>
+      </li>
+
+      <li>
+        <a href="#services" data-i18n="nav.services">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="#offers" data-i18n="nav.offers">
+          Special Offers
+        </a>
+      </li>
+
+      <li>
+        <a href="#about" data-i18n="nav.about">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="#contacts" data-i18n="nav.contacts">
+          Contacts
+        </a>
+      </li>
+    </ul>
+
+    <!-- UPDATED LANGUAGE SELECTOR -->
+    <div
+      class="language-switcher"
+      role="group"
+      aria-label="Website language"
+    >
+      <button
+        type="button"
+        class="lang-option is-active"
+        id="langEN"
+        data-language="en"
+        aria-label="Switch to English"
+        aria-pressed="true"
+      >
+        <span class="lang-flag" aria-hidden="true">🇺🇸</span>
+        EN
+      </button>
+
+      <button
+        type="button"
+        class="lang-option"
+        id="langHY"
+        data-language="hy"
+        aria-label="Անցնել հայերենի"
+        aria-pressed="false"
+      >
+        <span class="lang-flag" aria-hidden="true">🇦🇲</span>
+        AM
+      </button>
+    </div>
 
     <button
       class="menu-toggle"
@@ -1339,93 +1305,53 @@ button:focus-visible {
       aria-controls="navLinks"
     >☰</button>
 
-    <ul class="nav-links" id="navLinks">
-
-      <li>
-        <a href="christmas.html">Make a Wish</a>
-      </li>
-
-      <li>
-        <a href="portfolio.html">Portfolio</a>
-      </li>
-
-      <li>
-        <a href="#services">Services</a>
-      </li>
-
-      <li>
-        <a href="#offers">Special Offers</a>
-      </li>
-
-      <li>
-        <a href="#about">About</a>
-      </li>
-
-      <li>
-        <a href="#contacts">Contacts</a>
-      </li>
-
-    </ul>
-
   </nav>
-
 </header>
 
 <main>
 
-<!-- ==========================================
+<!-- =========================================
      HERO
-========================================== -->
-
+========================================= -->
 <section class="hero decorated-section" id="home">
-
   <div class="container hero-grid">
 
     <div class="hero-content">
-
       <h1 class="hero-title">
-
-        <span class="hero-title-main">
+        <span
+          class="hero-title-main"
+          data-i18n-html="hero.title"
+        >
           WE BUILD<br>
-          <span class="hero-highlight">BRANDS.</span>
+          <span class="hero-highlight">BRANDS</span>
         </span>
 
-        <span class="hero-title-secondary">
+        <span
+          class="hero-title-secondary"
+          data-i18n="hero.subtitle"
+        >
           Creative Branding & Design Studio
         </span>
-
       </h1>
 
-      <p class="hero-slogan">
+      <p class="hero-slogan" data-i18n="hero.slogan">
         WE TURN IDEAS INTO POWERFUL BRANDS
       </p>
 
       <div class="button-group">
-
-        <a href="portfolio.html" class="btn">
+        <a href="portfolio.html" class="btn" data-i18n="hero.portfolio">
           Explore Portfolio
         </a>
 
-        <a href="#contacts" class="btn btn-outline">
+        <a href="#contacts" class="btn btn-outline" data-i18n="common.start">
           Start a Project
         </a>
-
       </div>
-
     </div>
 
-    <!-- ======================================
-         ORIGINAL HERO LOGO
-    ====================================== -->
-
+    <!-- ORIGINAL HERO LOGO -->
     <div class="hero-logo-area">
-
-      <div
-        id="heroLogoStage"
-        class="hero-logo-stage"
-      >
-
-        <!-- ORIGINAL FINAL LOGO -->
+      <div id="heroLogoStage" class="hero-logo-stage">
 
         <img
           id="mainHeroLogo"
@@ -1435,17 +1361,13 @@ button:focus-visible {
           fetchpriority="high"
         >
 
-        <!-- ORIGINAL 28 GRADIENT LINES -->
-
         <svg
           class="hero-pencil-svg"
           viewBox="0 0 600 600"
           preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
-
           <defs>
-
             <linearGradient
               id="straightPaintGradient"
               x1="0%" y1="0%"
@@ -1464,37 +1386,27 @@ button:focus-visible {
               width="600" height="600"
               style="mask-type:luminance"
             >
-              <rect
-                width="600"
-                height="600"
-                fill="black"
-              />
-
+              <rect width="600" height="600" fill="black"/>
               <g id="paintStrokes"></g>
-
             </mask>
-
           </defs>
 
           <image
             id="paintedLogoImage"
-            x="0" y="0"
-            width="600" height="600"
+            x="0"
+            y="0"
+            width="600"
+            height="600"
             preserveAspectRatio="xMidYMid meet"
             mask="url(#artisticPaintMask)"
           />
-
         </svg>
-
-        <!-- VECTOR OUTLINE -->
 
         <div
           id="heroVectorOutline"
           class="hero-vector-outline"
           aria-hidden="true"
         ></div>
-
-        <!-- RASTER OUTLINE -->
 
         <img
           id="heroRasterOutline"
@@ -1504,134 +1416,117 @@ button:focus-visible {
         >
 
       </div>
-
     </div>
 
   </div>
-
 </section>
 
-<!-- ==========================================
+<!-- =========================================
      SERVICES
-========================================== -->
-
+========================================= -->
 <section id="services" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-top-right"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-body"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-edge"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+  <svg class="bg-ribbon ribbon-top-right" viewBox="0 0 700 440" aria-hidden="true">
+    <path class="ribbon-aura" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
-
-    <p class="section-label">
+    <p class="section-label" data-i18n="services.label">
       What We Do
     </p>
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="services.title">
       Our Services
     </h2>
 
-    <p class="section-description">
-      Creative solutions designed to make
-      your brand stand out.
+    <p class="section-description" data-i18n="services.description">
+      Creative solutions designed to make your brand stand out.
     </p>
 
     <div class="cards">
 
       <article class="card" id="service-branding">
-        <h3>Branding</h3>
-        <p>Building distinctive brands from the ground up.</p>
+        <h3 data-i18n="service.branding.title">Branding</h3>
+        <p data-i18n="service.branding.description">
+          Building distinctive brands from the ground up.
+        </p>
       </article>
 
       <article class="card" id="service-rebranding">
-        <h3>Rebranding</h3>
-        <p>Transforming existing brands for a stronger future.</p>
+        <h3 data-i18n="service.rebranding.title">Rebranding</h3>
+        <p data-i18n="service.rebranding.description">
+          Transforming existing brands for a stronger future.
+        </p>
       </article>
 
       <article class="card" id="service-logo">
-        <h3>Logo Design</h3>
-        <p>Memorable visual symbols with purpose and character.</p>
+        <h3 data-i18n="service.logo.title">Logo Design</h3>
+        <p data-i18n="service.logo.description">
+          Memorable visual symbols with purpose and character.
+        </p>
       </article>
 
       <article class="card" id="service-social">
-        <h3>Social Media Design</h3>
-        <p>Creative visual content for a consistent digital presence.</p>
+        <h3 data-i18n="service.social.title">Social Media Design</h3>
+        <p data-i18n="service.social.description">
+          Creative visual content for a consistent digital presence.
+        </p>
       </article>
 
       <article class="card" id="service-digital">
-        <h3>Digital Design</h3>
-        <p>Digital-first creative experiences and visual campaigns.</p>
+        <h3 data-i18n="service.digital.title">Digital Design</h3>
+        <p data-i18n="service.digital.description">
+          Digital-first creative experiences and visual campaigns.
+        </p>
       </article>
 
       <article class="card" id="service-packaging">
-        <h3>Packaging Design</h3>
-        <p>Packaging that brings the brand experience to life.</p>
+        <h3 data-i18n="service.packaging.title">Packaging Design</h3>
+        <p data-i18n="service.packaging.description">
+          Packaging that brings the brand experience to life.
+        </p>
       </article>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ==========================================
+<!-- =========================================
      PORTFOLIO
-========================================== -->
-
+========================================= -->
 <section id="portfolio" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-bottom-left"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-body"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-edge"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+  <svg class="bg-ribbon ribbon-bottom-left" viewBox="0 0 700 440" aria-hidden="true">
+    <path class="ribbon-aura" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
-
-    <p class="section-label">
+    <p class="section-label" data-i18n="portfolio.label">
       Selected Work
     </p>
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="portfolio.title">
       Our Portfolio
     </h2>
 
-    <p class="section-description">
+    <p class="section-description" data-i18n="portfolio.description">
       Explore our creative projects and brand identities.
     </p>
 
     <div class="portfolio-grid">
 
       <!-- BLACK ZONE -->
-
       <a
         class="project landing-project"
         href="portfolio.html"
         aria-label="Explore Black Zone in our portfolio"
+        data-i18n-aria="portfolio.black.aria"
       >
-
         <div class="landing-project-image">
-
           <img
             class="landing-feed-cover blackzone-preview"
             src="images/blAck one 1.png"
@@ -1639,37 +1534,35 @@ button:focus-visible {
             loading="lazy"
             decoding="async"
           >
-
         </div>
 
         <div class="landing-project-content">
-
-          <span class="landing-project-label">
+          <span
+            class="landing-project-label"
+            data-i18n="portfolio.black.label"
+          >
             REBRANDING / VISUAL IDENTITY
           </span>
 
-          <h3>
-            Black Zone Lounge Club
-          </h3>
+          <h3>Black Zone Lounge Club</h3>
 
-          <span class="landing-project-action">
+          <span
+            class="landing-project-action"
+            data-i18n="portfolio.explore"
+          >
             EXPLORE PORTFOLIO ↗
           </span>
-
         </div>
-
       </a>
 
-      <!-- HANNAH JEWELRY -->
-
+      <!-- HANNAH -->
       <a
         class="project landing-project"
         href="portfolio.html"
         aria-label="Explore Hannah Jewelry in our portfolio"
+        data-i18n-aria="portfolio.hannah.aria"
       >
-
         <div class="landing-project-image">
-
           <img
             class="landing-feed-cover hannah-preview"
             src="images/FEED 7.20.26.png"
@@ -1677,249 +1570,211 @@ button:focus-visible {
             loading="lazy"
             decoding="async"
           >
-
         </div>
 
         <div class="landing-project-content">
-
-          <span class="landing-project-label">
+          <span
+            class="landing-project-label"
+            data-i18n="portfolio.hannah.label"
+          >
             BRANDING / VISUAL IDENTITY
           </span>
 
-          <h3>
-            Hannah Jewelry Branding
-          </h3>
+          <h3>Hannah Jewelry Branding</h3>
 
-          <span class="landing-project-action">
+          <span
+            class="landing-project-action"
+            data-i18n="portfolio.explore"
+          >
             EXPLORE PORTFOLIO ↗
           </span>
-
         </div>
-
       </a>
 
     </div>
 
-    <div
-      class="button-group"
-      style="margin-top:35px"
-    >
-
+    <div class="button-group" style="margin-top:35px">
       <a
         href="portfolio.html"
         class="btn"
+        data-i18n="portfolio.all"
       >
         View All Projects
       </a>
-
     </div>
-
   </div>
-
 </section>
 
-<!-- ==========================================
-     OUR PACKAGES — TEXT ONLY
-========================================== -->
-
+<!-- =========================================
+     PACKAGES
+========================================= -->
 <section id="offers" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-top-right"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-body"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-edge"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+  <svg class="bg-ribbon ribbon-top-right" viewBox="0 0 700 440" aria-hidden="true">
+    <path class="ribbon-aura" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
-
-    <p class="section-label">
+    <p class="section-label" data-i18n="packages.label">
       Special Offers
     </p>
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="packages.title">
       Our Packages
     </h2>
 
-    <p class="section-description">
-      Flexible Creative Solutions for Businesses
-      at Different Stages of Development.
+    <p
+      class="section-description"
+      data-i18n="packages.description"
+    >
+      Flexible Creative Solutions for Businesses at Different Stages of Development.
     </p>
-
   </div>
-
 </section>
 
-<!-- ==========================================
+<!-- =========================================
      ABOUT
-========================================== -->
-
+========================================= -->
 <section id="about" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-top-left"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-body"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-edge"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+  <svg class="bg-ribbon ribbon-top-left" viewBox="0 0 700 440" aria-hidden="true">
+    <path class="ribbon-aura" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
-
-    <p class="section-label">
+    <p class="section-label" data-i18n="about.label">
       Who We Are
     </p>
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="about.title">
       About ECKIZYANLAB
     </h2>
 
-    
-<div class="section-description">
+    <div class="section-description">
+      <p style="
+        color:#ffffff;
+        font-size:clamp(21px,2.5vw,29px);
+        font-weight:700;
+        line-height:1.4;
+        margin-bottom:25px;
+      ">
+        <span data-i18n="about.hook1">
+          We don't just design.
+        </span>
 
-  <p style="
-    color: #ffffff;
-    font-size: clamp(21px, 2.5vw, 29px);
-    font-weight: 700;
-    line-height: 1.4;
-    margin-bottom: 25px;
-  ">
-    We don't just design.
-    <span style="color: #fc9203;">
-      We build identities that make brands unforgettable.
-    </span>
-  </p>
+        <span
+          style="color:#fc9203;"
+          data-i18n="about.hook2"
+        >
+          We build identities that make brands unforgettable.
+        </span>
+      </p>
 
-  <p style="margin-bottom: 20px;">
-    ECKIZYANLAB is a creative branding and design studio
-    where strategy meets imagination. We help ambitious
-    businesses transform their ideas into distinctive
-    visual identities that inspire trust, communicate
-    value, and stand out in a competitive market.
-  </p>
+      <p
+        style="margin-bottom:20px;"
+        data-i18n="about.paragraph1"
+      >
+        ECKIZYANLAB is a creative branding and design studio where strategy
+        meets imagination. We help ambitious businesses transform their
+        ideas into distinctive visual identities that inspire trust,
+        communicate value, and stand out in a competitive market.
+      </p>
 
-  <p style="margin-bottom: 25px;">
-    From branding and rebranding to packaging and digital
-    design, we create thoughtful visual experiences
-    that go beyond aesthetics.
-  </p>
+      <p
+        style="margin-bottom:25px;"
+        data-i18n="about.paragraph2"
+      >
+        From branding and rebranding to packaging and digital design,
+        we create thoughtful visual experiences that go beyond aesthetics.
+      </p>
 
-  <p style="
-    color: #fc9203;
-    font-weight: 600;
-    margin-bottom: 0;
-  ">
-    Our mission is simple: to turn your vision into a
-    brand that people recognize, remember, and connect with.
-  </p>
-
+      <p
+        style="
+          color:#fc9203;
+          font-weight:600;
+          margin-bottom:0;
+        "
+        data-i18n="about.mission"
+      >
+        Our mission is simple: to turn your vision into a brand that
+        people recognize, remember, and connect with.
+      </p>
+    </div>
   </div>
-
 </section>
 
-<!-- ==========================================
+<!-- =========================================
      CALL TO ACTION
-========================================== -->
-
+========================================= -->
 <section class="cta decorated-section" id="cta">
 
-  <svg
-    class="bg-ribbon ribbon-top-right"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-body"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-edge"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+  <svg class="bg-ribbon ribbon-top-right" viewBox="0 0 700 440" aria-hidden="true">
+    <path class="ribbon-aura" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
-
-    <p class="section-label">
+    <p class="section-label" data-i18n="cta.label">
       Let's Work Together
     </p>
 
     <h2 class="section-title">
-      HAVE AN IDEA?
-      <span class="accent">LET'S CREATE.</span>
+      <span data-i18n="cta.title1">HAVE AN IDEA?</span>
+      <span class="accent" data-i18n="cta.title2">LET'S CREATE</span>
     </h2>
 
-    <p class="section-description">
-      Let's turn your next big idea
-      into a memorable visual experience.
+    <p
+      class="section-description"
+      data-i18n="cta.description"
+    >
+      Let's turn your next big idea into a memorable visual experience.
     </p>
 
     <div class="button-group">
-
-      <a href="#contacts" class="btn">
+      <a
+        href="#contacts"
+        class="btn"
+        data-i18n="common.start"
+      >
         Start a Project
       </a>
-
     </div>
-
   </div>
-
 </section>
 
-<!-- ==========================================
+<!-- =========================================
      CONTACTS
-========================================== -->
-
+========================================= -->
 <section id="contacts" class="decorated-section">
 
-  <svg
-    class="bg-ribbon ribbon-bottom-right"
-    viewBox="0 0 700 440"
-    aria-hidden="true"
-  >
-    <path class="ribbon-aura"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-body"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
-
-    <path class="ribbon-edge"
-      d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+  <svg class="bg-ribbon ribbon-bottom-right" viewBox="0 0 700 440" aria-hidden="true">
+    <path class="ribbon-aura" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-body" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
+    <path class="ribbon-edge" d="M -70 230 C 100 90,200 40,350 90 S 510 225,730 30"/>
   </svg>
 
   <div class="container">
-
-    <p class="section-label">
+    <p class="section-label" data-i18n="contacts.label">
       Get In Touch
     </p>
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="contacts.title">
       Contacts
     </h2>
 
-    <p class="section-description">
-      Ready to discuss a creative project?
-      Connect with ECKIZYANLAB.
+    <p
+      class="section-description"
+      data-i18n="contacts.description"
+    >
+      Ready to discuss a creative project? Connect with ECKIZYANLAB.
     </p>
 
     <div class="contact-links">
-
-      <!-- INSTAGRAM -->
 
       <a
         class="contact-link"
@@ -1927,26 +1782,13 @@ button:focus-visible {
         target="_blank"
         rel="noopener noreferrer"
       >
-
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect
-            x="2.5" y="2.5"
-            width="19" height="19"
-            rx="5.2"
-          />
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.2"/>
           <circle cx="12" cy="12" r="4.1"/>
-          <circle
-            cx="17.7" cy="6.5" r="1"
-            fill="currentColor"
-            stroke="none"
-          />
+          <circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none"/>
         </svg>
-
         Instagram
-
       </a>
-
-      <!-- BEHANCE -->
 
       <a
         class="contact-link"
@@ -1954,213 +1796,153 @@ button:focus-visible {
         target="_blank"
         rel="noopener noreferrer"
       >
-
         <svg viewBox="0 0 32 24" aria-hidden="true">
-          <path
-            d="M2.5 5.5H10 C15 5.5 15 11.5 11 12 C16 12.5 16 19.5 10 19.5 H2.5Z"
-          />
+          <path d="M2.5 5.5H10 C15 5.5 15 11.5 11 12 C16 12.5 16 19.5 10 19.5 H2.5Z"/>
           <path d="M2.5 12H10"/>
           <path d="M20 4H27"/>
-          <path
-            d="M19 13H29 C29 9 27 8 24 8 C19.5 8 18 11.5 18 14 C18 18 20.5 20 24 20 C26.5 20 28 19 29 17"
-          />
+          <path d="M19 13H29 C29 9 27 8 24 8 C19.5 8 18 11.5 18 14 C18 18 20.5 20 24 20 C26.5 20 28 19 29 17"/>
         </svg>
-
         Behance
-
       </a>
-
-      <!-- EMAIL -->
 
       <a
         class="contact-link"
         href="mailto:annaeckizyan@gmail.com"
       >
-
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect
-            x="2" y="4"
-            width="20" height="16"
-            rx="2"
-          />
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
           <path d="m2 7 10 7 10-7"/>
         </svg>
-
         annaeckizyan@gmail.com
-
       </a>
 
     </div>
-
   </div>
-
 </section>
 
 </main>
 
-<!-- ==========================================
+<!-- =========================================
      FOOTER
-========================================== -->
-
-
-<!-- ==========================================
-     ECKIZYANLAB — COMPLETE FOOTER
-     OUTLINE ICONS
-========================================== -->
-
-<style>
-
-/* UNIFIED FOOTER OUTLINE ICONS */
-
-.site-footer .footer-social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  color: #fc9203;
-}
-
-.site-footer .footer-social-icon svg {
-  display: block;
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.site-footer .footer-social-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-</style>
-
+========================================= -->
 <footer class="site-footer">
-
   <div class="container">
 
     <div class="footer-grid">
 
-      <!-- ======================================
-           NAVIGATION
-      ====================================== -->
-
+      <!-- NAVIGATION -->
       <nav
         class="footer-column"
         aria-label="Footer navigation"
       >
-
-        <h3 class="footer-heading">
+        <h3
+          class="footer-heading"
+          data-i18n="footer.navigation"
+        >
           Navigation
         </h3>
 
         <ul class="footer-list">
-
           <li>
-            <a href="portfolio.html">
-              Portfolio
-            </a>
+            <a
+              href="portfolio.html"
+              data-i18n="nav.portfolio"
+            >Portfolio</a>
           </li>
 
           <li>
-            <a href="christmas.html">
-              Make a Wish
-            </a>
+            <a
+              href="christmas.html"
+              data-i18n="nav.wish"
+            >Make a Wish</a>
           </li>
 
           <li>
-            <a href="#offers">
-              Special Offers
-            </a>
+            <a
+              href="#offers"
+              data-i18n="nav.offers"
+            >Special Offers</a>
           </li>
 
           <li>
-            <a href="#about">
-              About
-            </a>
+            <a
+              href="#about"
+              data-i18n="nav.about"
+            >About</a>
           </li>
-
         </ul>
-
       </nav>
 
-      <!-- ======================================
-           SERVICES
-      ====================================== -->
-
+      <!-- SERVICES -->
       <nav
         class="footer-column"
         aria-label="Footer services"
       >
-
-        <h3 class="footer-heading">
+        <h3
+          class="footer-heading"
+          data-i18n="nav.services"
+        >
           Services
         </h3>
 
         <ul class="footer-list">
-
           <li>
-            <a href="#service-branding">
-              Branding
-            </a>
+            <a
+              href="#service-branding"
+              data-i18n="service.branding.title"
+            >Branding</a>
           </li>
 
           <li>
-            <a href="#service-rebranding">
-              Rebranding
-            </a>
+            <a
+              href="#service-rebranding"
+              data-i18n="service.rebranding.title"
+            >Rebranding</a>
           </li>
 
           <li>
-            <a href="#service-logo">
-              Logo Design
-            </a>
+            <a
+              href="#service-logo"
+              data-i18n="service.logo.title"
+            >Logo Design</a>
           </li>
 
           <li>
-            <a href="#service-social">
-              Social Media Design
-            </a>
+            <a
+              href="#service-social"
+              data-i18n="service.social.title"
+            >Social Media Design</a>
           </li>
 
           <li>
-            <a href="#service-digital">
-              Digital Design
-            </a>
+            <a
+              href="#service-digital"
+              data-i18n="service.digital.title"
+            >Digital Design</a>
           </li>
 
           <li>
-            <a href="#service-packaging">
-              Packaging Design
-            </a>
+            <a
+              href="#service-packaging"
+              data-i18n="service.packaging.title"
+            >Packaging Design</a>
           </li>
-
         </ul>
-
       </nav>
 
-      <!-- ======================================
-           CONTACTS
-      ====================================== -->
-
+      <!-- CONTACTS -->
       <div class="footer-column">
-
-        <h3 class="footer-heading">
+        <h3
+          class="footer-heading"
+          data-i18n="contacts.title"
+        >
           Contacts
         </h3>
 
         <div class="footer-socials">
 
           <!-- INSTAGRAM -->
-
           <div class="footer-social-row">
-
             <span
               class="footer-social-icon"
               aria-hidden="true"
@@ -2173,16 +1955,8 @@ button:focus-visible {
                   height="19"
                   rx="5"
                 />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                />
-                <circle
-                  cx="17.5"
-                  cy="6.5"
-                  r=".8"
-                />
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r=".8"/>
               </svg>
             </span>
 
@@ -2191,33 +1965,20 @@ button:focus-visible {
               href="https://www.instagram.com/eckizyanlab/"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-
+            >Instagram</a>
           </div>
 
           <!-- BEHANCE -->
-
           <div class="footer-social-row">
-
             <span
               class="footer-social-icon"
               aria-hidden="true"
             >
               <svg viewBox="0 0 32 24">
-                <path
-                  d="M3 5.5h8c5 0 5 6 0 6.5 6 0 6 7 0 7H3V5.5Z"
-                />
-                <path
-                  d="M3 12h8"
-                />
-                <path
-                  d="M21 4h7"
-                />
-                <path
-                  d="M19 13h11c0-3-2-5-5.5-5S19 10 19 14c0 4 2 6 5.5 6 2.5 0 4.3-1 5-3"
-                />
+                <path d="M3 5.5h8c5 0 5 6 0 6.5 6 0 6 7 0 7H3V5.5Z"/>
+                <path d="M3 12h8"/>
+                <path d="M21 4h7"/>
+                <path d="M19 13h11c0-3-2-5-5.5-5S19 10 19 14c0 4 2 6 5.5 6 2.5 0 4.3-1 5-3"/>
               </svg>
             </span>
 
@@ -2226,107 +1987,349 @@ button:focus-visible {
               href="https://behance.net/annaeckizyan"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Behance
-            </a>
-
+            >Behance</a>
           </div>
 
           <!-- EMAIL -->
-
           <div class="footer-social-row">
-
             <span
               class="footer-social-icon"
               aria-hidden="true"
             >
               <svg viewBox="0 0 24 24">
-                <rect
-                  x="2"
-                  y="4"
-                  width="20"
-                  height="16"
-                  rx="2"
-                />
-                <path
-                  d="m2 7 10 7 10-7"
-                />
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 7 10-7"/>
               </svg>
             </span>
 
             <a
               class="footer-social-text"
               href="mailto:annaeckizyan@gmail.com"
-            >
-              Email
-            </a>
-
+              data-i18n="footer.email"
+            >Email</a>
           </div>
 
           <!-- PHONE -->
-
           <div class="footer-social-row">
-
             <span
               class="footer-social-icon"
               aria-hidden="true"
             >
               <svg viewBox="0 0 24 24">
-                <path
-                  d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 2.9a2 2 0 0 1-.6 1.8L8.1 11a16 16 0 0 0 4.9 4.9l1.6-1.9a2 2 0 0 1 1.8-.6l2.9.5a2 2 0 0 1 1.7 1.9Z"
-                />
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 2.9a2 2 0 0 1-.6 1.8L8.1 11a16 16 0 0 0 4.9 4.9l1.6-1.9a2 2 0 0 1 1.8-.6l2.9.5a2 2 0 0 1 1.7 1.9Z"/>
               </svg>
             </span>
 
             <a
               class="footer-social-text"
               href="tel:+37494363667"
-            >
-              +374 94 363667
-            </a>
-
+            >+374 94 363667</a>
           </div>
 
         </div>
-
       </div>
 
     </div>
 
-    <!-- ======================================
-         FOOTER BOTTOM
-    ====================================== -->
-
     <div class="footer-bottom">
-
       <p>
         © <span id="year"></span> ECKIZYANLAB.
       </p>
 
-      <p>
+      <p data-i18n="footer.rights">
         All rights reserved.
       </p>
-
     </div>
 
   </div>
-
 </footer>
 
 <script>
+/* =========================================
+   TRANSLATIONS
+========================================= */
+const translations = {
+  en: {
+    "nav.wish": "Make a Wish",
+    "nav.portfolio": "Portfolio",
+    "nav.services": "Services",
+    "nav.offers": "Special Offers",
+    "nav.about": "About",
+    "nav.contacts": "Contacts",
 
-/* ==========================================
+    "hero.title":
+      'WE BUILD<br><span class="hero-highlight">BRANDS</span>',
+    "hero.subtitle": "Creative Branding & Design Studio",
+    "hero.slogan": "WE TURN IDEAS INTO POWERFUL BRANDS",
+    "hero.portfolio": "Explore Portfolio",
+    "common.start": "Start a Project",
+
+    "services.label": "What We Do",
+    "services.title": "Our Services",
+    "services.description":
+      "Creative solutions designed to make your brand stand out",
+
+    "service.branding.title": "Branding",
+    "service.branding.description":
+      "Building distinctive brands from the ground up.",
+
+    "service.rebranding.title": "Rebranding",
+    "service.rebranding.description":
+      "Transforming existing brands for a stronger future.",
+
+    "service.logo.title": "Logo Design",
+    "service.logo.description":
+      "Memorable visual symbols with purpose and character.",
+
+    "service.social.title": "Social Media Design",
+    "service.social.description":
+      "Creative visual content for a consistent digital presence.",
+
+    "service.digital.title": "Digital Design",
+    "service.digital.description":
+      "Digital-first creative experiences and visual campaigns.",
+
+    "service.packaging.title": "Packaging Design",
+    "service.packaging.description":
+      "Packaging that brings the brand experience to life.",
+
+    "portfolio.label": "Selected Work",
+    "portfolio.title": "Our Portfolio",
+    "portfolio.description":
+      "Explore our creative projects and brand identities.",
+    "portfolio.black.label": "REBRANDING / VISUAL IDENTITY",
+    "portfolio.hannah.label": "BRANDING / VISUAL IDENTITY",
+    "portfolio.explore": "EXPLORE PORTFOLIO ↗",
+    "portfolio.all": "View All Projects",
+    "portfolio.black.aria": "Explore Black Zone in our portfolio",
+    "portfolio.hannah.aria": "Explore Hannah Jewelry in our portfolio",
+
+    "packages.label": "Special Offers",
+    "packages.title": "Our Packages",
+    "packages.description":
+      "Flexible Creative Solutions for Businesses at Different Stages of Development.",
+
+    "about.label": "Who We Are",
+    "about.title": "About ECKIZYANLAB",
+    "about.hook1": "We don't just design",
+    "about.hook2":
+      "We build identities that make brands unforgettable",
+    "about.paragraph1":
+      "ECKIZYANLAB is a creative branding and design studio where strategy meets imagination. We help ambitious businesses transform their ideas into distinctive visual identities that inspire trust, communicate value, and stand out in a competitive market.",
+    "about.paragraph2":
+      "From branding and rebranding to packaging and digital design, we create thoughtful visual experiences that go beyond aesthetics.",
+    "about.mission":
+      "Our mission is simple: to turn your vision into a brand that people recognize, remember, and connect with.",
+
+    "cta.label": "Let's Work Together",
+    "cta.title1": "HAVE AN IDEA?",
+    "cta.title2": "LET'S CREATE",
+    "cta.description":
+      "Let's turn your next big idea into a memorable visual experience.",
+
+    "contacts.label": "Get In Touch",
+    "contacts.title": "Contacts",
+    "contacts.description":
+      "Ready to discuss a creative project? Connect with ECKIZYANLAB.",
+
+    "footer.navigation": "Navigation",
+    "footer.email": "Email",
+    "footer.rights": "All rights reserved."
+  },
+
+  hy: {
+    "nav.wish": "Երազանք պահիր",
+    "nav.portfolio": "Պորտֆոլիո",
+    "nav.services": "Ծառայություններ",
+    "nav.offers": "Հատուկ առաջարկներ",
+    "nav.about": "Մեր մասին",
+    "nav.contacts": "Կոնտակտներ",
+
+    "hero.title":
+      'ՄԵՆՔ ՍՏԵՂԾՈՒՄ ԵՆՔ<br><span class="hero-highlight">ԲՐԵՆԴՆԵՐ</span>',
+    "hero.subtitle": "Բրենդինգի և դիզայնի ստեղծարար ստուդիա",
+    "hero.slogan": "ԳԱՂԱՓԱՐՆԵՐԸ ՎԵՐԱԾՈՒՄ ԵՆՔ ՈՒԺԵՂ ԲՐԵՆԴՆԵՐԻ",
+    "hero.portfolio": "Դիտել պորտֆոլիոն",
+    "common.start": "Սկսել նախագիծ",
+
+    "services.label": "Ինչով ենք զբաղվում",
+    "services.title": "Մեր ծառայությունները",
+    "services.description":
+      "Ստեղծարար լուծումներ, որոնք օգնում են ձեր բրենդին առանձնանալ։",
+
+    "service.branding.title": "Բրենդինգ",
+    "service.branding.description":
+      "Ստեղծում ենք ինքնատիպ և ճանաչելի բրենդներ՝ գաղափարից մինչև ամբողջական ինքնություն։",
+
+    "service.rebranding.title": "Ռեբրենդինգ",
+    "service.rebranding.description":
+      "Վերափոխում ենք գործող բրենդները՝ հաղորդելով նոր տեսք և զարգացման նոր հնարավորություններ։",
+
+    "service.logo.title": "Լոգոյի դիզայն",
+    "service.logo.description":
+      "Ստեղծում ենք հիշվող և իմաստալից խորհրդանիշներ, որոնք արտահայտում են բրենդի բնավորությունը։",
+
+    "service.social.title": "Սոցիալական մեդիայի դիզայն",
+    "service.social.description":
+      "Մշակում ենք ստեղծարար վիզուալներ՝ ապահովելով բրենդի միասնական ներկայությունը թվային հարթակներում։",
+
+    "service.digital.title": "Թվային դիզայն",
+    "service.digital.description":
+      "Ստեղծում ենք թվային միջավայրի համար նախատեսված դիզայն և ազդեցիկ վիզուալ արշավներ։",
+
+    "service.packaging.title": "Փաթեթավորման դիզայն",
+    "service.packaging.description":
+      "Ստեղծում ենք փաթեթավորում, որը փոխանցում է բրենդի ինքնությունն ու արժեքները։",
+
+    "portfolio.label": "Ընտրված աշխատանքներ",
+    "portfolio.title": "Մեր պորտֆոլիոն",
+    "portfolio.description":
+      "Բացահայտեք մեր ստեղծարար նախագծերն ու մշակած բրենդային ինքնությունները։",
+    "portfolio.black.label": "ՌԵԲՐԵՆԴԻՆԳ / ՎԻԶՈՒԱԼ ԻՆՔՆՈՒԹՅՈՒՆ",
+    "portfolio.hannah.label": "ԲՐԵՆԴԻՆԳ / ՎԻԶՈՒԱԼ ԻՆՔՆՈՒԹՅՈՒՆ",
+    "portfolio.explore": "ԴԻՏԵԼ ՊՈՐՏՖՈԼԻՈՆ ↗",
+    "portfolio.all": "Դիտել բոլոր նախագծերը",
+    "portfolio.black.aria": "Դիտել Black Zone նախագիծը պորտֆոլիոյում",
+    "portfolio.hannah.aria": "Դիտել Hannah Jewelry նախագիծը պորտֆոլիոյում",
+
+    "packages.label": "Հատուկ առաջարկներ",
+    "packages.title": "Մեր փաթեթները",
+    "packages.description":
+      "Ճկուն ստեղծարար լուծումներ՝ զարգացման տարբեր փուլերում գտնվող բիզնեսների համար։",
+
+    "about.label": "Ովքեր ենք մենք",
+    "about.title": "ECKIZYANLAB-ի մասին",
+    "about.hook1": "Մենք պարզապես դիզայն չենք ստեղծում",
+    "about.hook2":
+      "Մենք ձևավորում ենք ինքնություն, որը բրենդը դարձնում է անմոռանալի",
+    "about.paragraph1":
+      "ECKIZYANLAB-ը բրենդինգի և դիզայնի ստեղծարար ստուդիա է, որտեղ ռազմավարությունը միավորվում է երևակայության հետ։ Մենք օգնում ենք հավակնոտ բիզնեսներին իրենց գաղափարները վերածել ինքնատիպ վիզուալ ինքնության, որը վստահություն է ներշնչում, փոխանցում բրենդի արժեքներն ու առանձնացնում այն մրցակցային շուկայում։",
+    "about.paragraph2":
+      "Բրենդինգից և ռեբրենդինգից մինչև փաթեթավորման ու թվային դիզայն՝ մենք ստեղծում ենք մտածված վիզուալ լուծումներ, որոնց արժեքը շատ ավելի խորն է, քան պարզապես գեղեցիկ տեսքը։",
+    "about.mission":
+      "Մեր առաքելությունը պարզ է՝ ձեր տեսլականը վերածել բրենդի, որը մարդիկ կճանաչեն, կհիշեն և որի հետ կապ կստեղծեն։",
+
+    "cta.label": "Եկեք համագործակցենք",
+    "cta.title1": "ԳԱՂԱՓԱՐ ՈՒՆԵ՞Ք",
+    "cta.title2": "ԵԿԵՔ ՍՏԵՂԾԵՆՔ",
+    "cta.description":
+      "Եկեք ձեր հաջորդ մեծ գաղափարը վերածենք հիշվող վիզուալ փորձառության։",
+
+    "contacts.label": "Կապ հաստատեք մեզ հետ",
+    "contacts.title": "Կոնտակտներ",
+    "contacts.description":
+      "Պատրա՞ստ եք քննարկել ձեր ստեղծարար նախագիծը։ Կապ հաստատեք ECKIZYANLAB-ի հետ։",
+
+    "footer.navigation": "Նավիգացիա",
+    "footer.email": "Էլ․ փոստ",
+    "footer.rights": "Բոլոր իրավունքները պաշտպանված են։"
+  }
+};
+
+/* =========================================
+   LANGUAGE SWITCHING
+========================================= */
+const LANGUAGE_KEY = "eckizyanlab-language";
+
+function readSavedLanguage() {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveLanguage(language) {
+  try {
+    localStorage.setItem(LANGUAGE_KEY,language);
+  } catch {
+    // Page works even if storage is unavailable.
+  }
+}
+
+function applyLanguage(language,persist=true) {
+  const selected = language==="hy" ? "hy" : "en";
+  const dictionary = translations[selected];
+
+  document.documentElement.lang = selected;
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const key = element.getAttribute("data-i18n");
+
+    if (Object.prototype.hasOwnProperty.call(dictionary,key)) {
+      element.textContent = dictionary[key];
+    }
+  });
+
+  // Fixed, authored markup for the highlighted hero line.
+  const heroTitle =
+    document.querySelector('[data-i18n-html="hero.title"]');
+
+  if (heroTitle) {
+    heroTitle.innerHTML = dictionary["hero.title"];
+  }
+
+  document.querySelectorAll("[data-i18n-aria]").forEach(element=>{
+    const key = element.getAttribute("data-i18n-aria");
+
+    if (Object.prototype.hasOwnProperty.call(dictionary,key)) {
+      element.setAttribute("aria-label",dictionary[key]);
+    }
+  });
+
+  document.querySelectorAll(".lang-option").forEach(button=>{
+    const active = button.dataset.language===selected;
+
+    button.classList.toggle("is-active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+
+  document.title = selected==="hy"
+    ? "ECKIZYANLAB | Ստեղծարար ստուդիա"
+    : "ECKIZYANLAB | Creative Studio";
+
+  document.querySelector('meta[name="description"]')
+    ?.setAttribute(
+      "content",
+      selected==="hy"
+        ? "ECKIZYANLAB — բրենդինգի և դիզայնի ստեղծարար ստուդիա։"
+        : "ECKIZYANLAB — Creative Branding and Design Studio."
+    );
+
+  const menuButton = document.getElementById("menuToggle");
+
+  if (menuButton) {
+    const expanded =
+      menuButton.getAttribute("aria-expanded")==="true";
+
+    menuButton.setAttribute(
+      "aria-label",
+      selected==="hy"
+        ? (expanded ? "Փակել մենյուն" : "Բացել մենյուն")
+        : (expanded ? "Close navigation" : "Open navigation")
+    );
+  }
+
+  if (persist) saveLanguage(selected);
+}
+
+document.querySelectorAll(".lang-option").forEach(button=>{
+  button.addEventListener("click",()=>{
+    applyLanguage(button.dataset.language);
+  });
+});
+
+applyLanguage(readSavedLanguage()||"en",false);
+
+/* =========================================
    BRAND COLOR
-========================================== */
-
+========================================= */
 const BRAND_ORANGE = "#fc9203";
 
-/* ==========================================
+/* =========================================
    IMAGE FILE FINDER
-========================================== */
-
-function findImage(name, callback) {
-
+========================================= */
+function findImage(name,callback) {
   const candidates = [
     `images/${name}.svg`,
     `images/${name}.png`,
@@ -2336,11 +2339,10 @@ function findImage(name, callback) {
     `images/${name}`
   ];
 
-  let index = 0;
+  let index=0;
 
   function tryNext() {
-
-    if (index >= candidates.length) {
+    if (index>=candidates.length) {
       callback(null);
       return;
     }
@@ -2348,7 +2350,7 @@ function findImage(name, callback) {
     const url = candidates[index++];
     const probe = new Image();
 
-    probe.onload = () => callback(url);
+    probe.onload = ()=>callback(url);
     probe.onerror = tryNext;
     probe.src = url;
   }
@@ -2356,12 +2358,10 @@ function findImage(name, callback) {
   tryNext();
 }
 
-/* ==========================================
-   NAVIGATION LOGO — ORIGINAL IMAGE
-========================================== */
-
-findImage("text.logo.new", async url => {
-
+/* =========================================
+   NAVIGATION LOGO
+========================================= */
+findImage("text.logo.new",async url=>{
   if (!url) {
     console.warn("text.logo.new not found.");
     return;
@@ -2370,7 +2370,7 @@ findImage("text.logo.new", async url => {
   const navigationLogo =
     document.getElementById("navigationLogo");
 
-  navigationLogo.src = url;
+  navigationLogo.src=url;
 
   try {
     await navigationLogo.decode();
@@ -2379,13 +2379,11 @@ findImage("text.logo.new", async url => {
   }
 
   navigationLogo.classList.add("is-loaded");
-
 });
 
-/* ==========================================
+/* =========================================
    ORIGINAL HERO LOGO ELEMENTS
-========================================== */
-
+========================================= */
 const stage =
   document.getElementById("heroLogoStage");
 
@@ -2408,165 +2406,115 @@ const svgNS =
   "http://www.w3.org/2000/svg";
 
 const reduceMotion =
-  window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ==========================================
-   28 STRAIGHT GRADIENT REVEAL LINES
-========================================== */
-
+/* =========================================
+   ORIGINAL 28-LINE PAINT ANIMATION
+========================================= */
 function createPaintAnimation() {
-
   paintGroup.replaceChildren();
 
-  const rows = 28;
-  const spacing = 600 / rows;
+  const rows=28;
+  const spacing=600/rows;
 
-  const thicknessPattern = [
-    34, 27, 36, 29, 38, 26, 35
-  ];
+  const thicknessPattern=[34,27,36,29,38,26,35];
 
-  for (let i = 0; i < rows; i++) {
+  for (let i=0;i<rows;i++) {
+    const centerY=spacing*(i+.5);
+    const leftToRight=i%2===0;
 
-    const centerY = spacing * (i + .5);
-    const leftToRight = i % 2 === 0;
+    const startX=leftToRight ? -40 : 640;
+    const endX=leftToRight ? 640 : -40;
+    const direction=leftToRight ? 1 : -1;
 
-    const startX = leftToRight ? -40 : 640;
-    const endX = leftToRight ? 640 : -40;
+    const corner1X=startX+direction*175;
+    const corner2X=startX+direction*355;
+    const corner3X=startX+direction*510;
 
-    const direction = leftToRight ? 1 : -1;
+    const offset1=((i%4)-1.5)*2.5;
+    const offset2=((i%3)-1)*3.5;
 
-    const corner1X = startX + direction * 175;
-    const corner2X = startX + direction * 355;
-    const corner3X = startX + direction * 510;
-
-    const offset1 =
-      ((i % 4) - 1.5) * 2.5;
-
-    const offset2 =
-      ((i % 3) - 1) * 3.5;
-
-    const points = [
+    const points=[
       `${startX},${centerY}`,
-      `${corner1X},${centerY + offset1}`,
-      `${corner2X},${centerY + offset2}`,
-      `${corner3X},${centerY - offset1}`,
+      `${corner1X},${centerY+offset1}`,
+      `${corner2X},${centerY+offset2}`,
+      `${corner3X},${centerY-offset1}`,
       `${endX},${centerY}`
     ].join(" ");
 
-    const line =
-      document.createElementNS(
-        svgNS,
-        "polyline"
-      );
+    const line=document.createElementNS(svgNS,"polyline");
 
-    line.setAttribute("points", points);
-    line.setAttribute("fill", "none");
-
-    line.setAttribute(
-      "stroke",
-      "url(#straightPaintGradient)"
-    );
-
-    const thickness =
-      thicknessPattern[
-        i % thicknessPattern.length
-      ];
-
+    line.setAttribute("points",points);
+    line.setAttribute("fill","none");
+    line.setAttribute("stroke","url(#straightPaintGradient)");
     line.setAttribute(
       "stroke-width",
-      String(thickness)
+      String(thicknessPattern[i%thicknessPattern.length])
     );
-
-    line.setAttribute("pathLength", "100");
-    line.setAttribute("stroke-linecap", "butt");
-    line.setAttribute("stroke-linejoin", "miter");
-
+    line.setAttribute("pathLength","100");
+    line.setAttribute("stroke-linecap","butt");
+    line.setAttribute("stroke-linejoin","miter");
     line.classList.add("pencil-stroke");
 
     line.style.setProperty(
       "--paint-delay",
-      `${1.83 + i * .067}s`
+      `${1.83+i*.067}s`
     );
 
     paintGroup.appendChild(line);
-
   }
 }
 
-/* ==========================================
-   SVG VECTOR NEON OUTLINE
-========================================== */
-
+/* =========================================
+   ORIGINAL SVG OUTLINE
+========================================= */
 async function createVectorOutline(url) {
-
-  const response = await fetch(url);
+  const response=await fetch(url);
 
   if (!response.ok) {
     throw new Error("SVG loading failed");
   }
 
-  const source = await response.text();
+  const source=await response.text();
 
-  const doc = new DOMParser().parseFromString(
+  const doc=new DOMParser().parseFromString(
     source,
     "image/svg+xml"
   );
 
   if (
-    doc.documentElement.localName !== "svg" ||
+    doc.documentElement.localName!=="svg" ||
     doc.querySelector("parsererror")
   ) {
     throw new Error("Invalid SVG");
   }
 
-  const svg =
-    document.importNode(
-      doc.documentElement,
-      true
-    );
+  const svg=document.importNode(doc.documentElement,true);
 
   svg.querySelectorAll(
     "script,foreignObject,image,style"
-  ).forEach(node => node.remove());
+  ).forEach(node=>node.remove());
 
-  svg.querySelectorAll("*").forEach(node => {
-
+  svg.querySelectorAll("*").forEach(node=>{
     for (const attr of [...node.attributes]) {
-
-      if (
-        attr.name.toLowerCase().startsWith("on")
-      ) {
+      if (attr.name.toLowerCase().startsWith("on")) {
         node.removeAttribute(attr.name);
       }
-
     }
-
   });
 
   if (!svg.hasAttribute("viewBox")) {
+    const w=parseFloat(svg.getAttribute("width"));
+    const h=parseFloat(svg.getAttribute("height"));
 
-    const w =
-      parseFloat(svg.getAttribute("width"));
-
-    const h =
-      parseFloat(svg.getAttribute("height"));
-
-    if (w > 0 && h > 0) {
-      svg.setAttribute(
-        "viewBox",
-        `0 0 ${w} ${h}`
-      );
+    if (w>0 && h>0) {
+      svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
     }
-
   }
 
-  const shapes = [
-    ...svg.querySelectorAll(
-      "path,rect,circle,ellipse,line,polyline,polygon"
-    )
-  ].filter(el => !el.closest(
+  const shapes=[...svg.querySelectorAll(
+    "path,rect,circle,ellipse,line,polyline,polygon"
+  )].filter(el=>!el.closest(
     "defs,mask,clipPath,pattern,symbol,marker"
   ));
 
@@ -2574,39 +2522,33 @@ async function createVectorOutline(url) {
     throw new Error("No vector shapes");
   }
 
-  const box = svg.viewBox.baseVal;
+  const box=svg.viewBox.baseVal;
 
-  const size = Math.max(
-    box.width || 500,
-    box.height || 500
+  const size=Math.max(
+    box.width||500,
+    box.height||500
   );
 
-  shapes.forEach((shape, index) => {
-
+  shapes.forEach((shape,index)=>{
     shape.classList.add("trace-line");
-    shape.setAttribute("pathLength", "100");
+    shape.setAttribute("pathLength","100");
 
     shape.style.setProperty(
-      "fill",
-      "none",
-      "important"
+      "fill","none","important"
     );
 
     shape.style.setProperty(
-      "stroke",
-      BRAND_ORANGE,
-      "important"
+      "stroke",BRAND_ORANGE,"important"
     );
 
     shape.style.setProperty(
       "stroke-width",
-      String(Math.max(size * .0025, .8)),
+      String(Math.max(size*.0025,.8)),
       "important"
     );
 
     shape.style.setProperty(
-      "vector-effect",
-      "non-scaling-stroke"
+      "vector-effect","non-scaling-stroke"
     );
 
     shape.style.setProperty(
@@ -2616,36 +2558,24 @@ async function createVectorOutline(url) {
 
     shape.style.setProperty(
       "--trace-delay",
-      `${.2 + Math.min(index * .022, .45)}s`
+      `${.2+Math.min(index*.022,.45)}s`
     );
-
   });
 
   vectorLayer.replaceChildren(svg);
-  rasterLayer.style.display = "none";
-
+  rasterLayer.style.display="none";
 }
 
-/* ==========================================
+/* =========================================
    LOAD ORIGINAL MAIN LOGO
-
-   IMPORTANT:
-   Original file name is "main.logo"
-   Not "logo.new"
-========================================== */
-
-findImage("main.logo", async url => {
-
+========================================= */
+findImage("main.logo",async url=>{
   if (!url) {
-
-    console.warn(
-      "Original main.logo file not found."
-    );
-
+    console.warn("Original main.logo file not found.");
     return;
   }
 
-  finalLogo.src = url;
+  finalLogo.src=url;
 
   try {
     await finalLogo.decode();
@@ -2653,49 +2583,37 @@ findImage("main.logo", async url => {
     return;
   }
 
-  colorImage.setAttribute("href", url);
-
+  colorImage.setAttribute("href",url);
   createPaintAnimation();
 
-  const isSvg =
-    url.toLowerCase().endsWith(".svg");
+  const isSvg=url.toLowerCase().endsWith(".svg");
 
   if (isSvg && !reduceMotion) {
-
     try {
       await createVectorOutline(url);
     } catch {
-      vectorLayer.style.display = "none";
-      rasterLayer.src = url;
+      vectorLayer.style.display="none";
+      rasterLayer.src=url;
     }
-
   } else {
-
-    vectorLayer.style.display = "none";
-    rasterLayer.src = url;
-
+    vectorLayer.style.display="none";
+    rasterLayer.src=url;
   }
 
   stage.classList.add("has-logo");
 
   if (reduceMotion) {
-
-    finalLogo.style.opacity = "1";
-
+    finalLogo.style.opacity="1";
   } else {
-
-    requestAnimationFrame(() => {
+    requestAnimationFrame(()=>{
       stage.classList.add("animate");
     });
-
   }
-
 });
 
-/* ==========================================
+/* =========================================
    MOBILE NAVIGATION
-========================================== */
-
+========================================= */
 const menuToggle =
   document.getElementById("menuToggle");
 
@@ -2703,165 +2621,123 @@ const navLinks =
   document.getElementById("navLinks");
 
 function setMenu(open) {
-
-  navLinks.classList.toggle("open", open);
+  navLinks.classList.toggle("open",open);
 
   menuToggle.setAttribute(
     "aria-expanded",
     String(open)
   );
 
+  const currentLanguage=
+    document.documentElement.lang==="hy" ? "hy" : "en";
+
   menuToggle.setAttribute(
     "aria-label",
-    open
-      ? "Close navigation"
-      : "Open navigation"
+    currentLanguage==="hy"
+      ? (open ? "Փակել մենյուն" : "Բացել մենյուն")
+      : (open ? "Close navigation" : "Open navigation")
   );
 
-  menuToggle.textContent =
-    open ? "×" : "☰";
-
+  menuToggle.textContent=open ? "×" : "☰";
 }
 
-menuToggle.addEventListener("click", () => {
-
-  setMenu(
-    !navLinks.classList.contains("open")
-  );
-
+menuToggle.addEventListener("click",()=>{
+  setMenu(!navLinks.classList.contains("open"));
 });
 
-document.querySelectorAll(".nav-links a")
-  .forEach(link => {
-
-    link.addEventListener("click", () => {
-      setMenu(false);
-    });
-
-  });
-
-document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") {
-    setMenu(false);
-  }
-
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>setMenu(false));
 });
 
-/* ==========================================
-   BACKGROUND RIBBON ANIMATION
-========================================== */
+document.addEventListener("keydown",event=>{
+  if (event.key==="Escape") setMenu(false);
+});
 
-const ribbons =
+/* =========================================
+   BACKGROUND RIBBONS
+========================================= */
+const ribbons=
   document.querySelectorAll(".bg-ribbon");
 
 if ("IntersectionObserver" in window) {
+  const ribbonObserver=new IntersectionObserver(
+    entries=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          ribbonObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {threshold:.12}
+  );
 
-  const ribbonObserver =
-    new IntersectionObserver(
-      entries => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add(
-              "is-visible"
-            );
-
-            ribbonObserver.unobserve(
-              entry.target
-            );
-
-          }
-
-        });
-
-      },
-      {
-        threshold: .12
-      }
-    );
-
-  ribbons.forEach(ribbon => {
+  ribbons.forEach(ribbon=>{
     ribbonObserver.observe(ribbon);
   });
-
 } else {
-
-  ribbons.forEach(ribbon => {
+  ribbons.forEach(ribbon=>{
     ribbon.classList.add("is-visible");
   });
-
 }
 
-/* ==========================================
-   SNOW ANIMATION
-   ONLY ON THE LANDING PAGE
-========================================== */
-
+/* =========================================
+   ORIGINAL SNOW ANIMATION
+========================================= */
 (function initLandingSnow() {
-
-  const canvas =
-    document.getElementById("landingSnow");
-
+  const canvas=document.getElementById("landingSnow");
   if (!canvas) return;
 
-  const motionPreference =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+  const motionPreference=window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
 
   if (motionPreference.matches) return;
 
-  const ctx = canvas.getContext("2d");
-
+  const ctx=canvas.getContext("2d");
   if (!ctx) return;
 
-  let width = 0;
-  let height = 0;
-  let flakes = [];
-  let animationId = null;
-  let lastTime = 0;
+  let width=0;
+  let height=0;
+  let flakes=[];
+  let animationId=null;
+  let lastTime=0;
 
   function random(min,max) {
-    return min + Math.random() * (max-min);
+    return min+Math.random()*(max-min);
   }
 
-  function createFlake(randomY = false) {
-
+  function createFlake(randomY=false) {
     return {
-      x: random(0,width),
-      y: randomY ? random(0,height) : -10,
-      radius: random(.8,2.8),
-      speed: random(13,36),
-      drift: random(-10,10),
-      phase: random(0,Math.PI*2),
-      sway: random(5,17),
-      opacity: random(.35,.85)
+      x:random(0,width),
+      y:randomY ? random(0,height) : -10,
+      radius:random(.8,2.8),
+      speed:random(13,36),
+      drift:random(-10,10),
+      phase:random(0,Math.PI*2),
+      sway:random(5,17),
+      opacity:random(.35,.85)
     };
-
   }
 
   function resizeCanvas() {
-
-    const dpr = Math.min(
-      window.devicePixelRatio || 1,
+    const dpr=Math.min(
+      window.devicePixelRatio||1,
       2
     );
 
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width=window.innerWidth;
+    height=window.innerHeight;
 
-    canvas.width = Math.round(width*dpr);
-    canvas.height = Math.round(height*dpr);
+    canvas.width=Math.round(width*dpr);
+    canvas.height=Math.round(height*dpr);
 
-    canvas.style.width = width+"px";
-    canvas.style.height = height+"px";
+    canvas.style.width=width+"px";
+    canvas.style.height=height+"px";
 
     ctx.setTransform(dpr,0,0,dpr,0,0);
 
-    const count = Math.min(
+    const count=Math.min(
       85,
       Math.max(
         24,
@@ -2869,47 +2745,36 @@ if ("IntersectionObserver" in window) {
       )
     );
 
-    flakes = Array.from(
+    flakes=Array.from(
       {length:count},
-      () => createFlake(true)
+      ()=>createFlake(true)
     );
-
   }
 
   function draw(now) {
-
     if (document.hidden) {
-
-      lastTime = now;
-
-      animationId =
-        requestAnimationFrame(draw);
-
+      lastTime=now;
+      animationId=requestAnimationFrame(draw);
       return;
     }
 
-    const delta = Math.min(
-      (now-lastTime)/1000 || .016,
+    const delta=Math.min(
+      (now-lastTime)/1000||.016,
       .05
     );
 
-    lastTime = now;
-
+    lastTime=now;
     ctx.clearRect(0,0,width,height);
 
-    flakes.forEach((flake,index) => {
+    flakes.forEach((flake,index)=>{
+      flake.y+=flake.speed*delta;
+      flake.x+=flake.drift*delta;
+      flake.phase+=delta*.85;
 
-      flake.y += flake.speed*delta;
-      flake.x += flake.drift*delta;
-      flake.phase += delta*.85;
-
-      const swayX =
-        Math.sin(flake.phase)*flake.sway;
-
-      const x = flake.x+swayX;
+      const swayX=Math.sin(flake.phase)*flake.sway;
+      const x=flake.x+swayX;
 
       ctx.beginPath();
-
       ctx.arc(
         x,
         flake.y,
@@ -2918,29 +2783,21 @@ if ("IntersectionObserver" in window) {
         Math.PI*2
       );
 
-      ctx.fillStyle =
-        "rgba(255,255,255,"+
-        flake.opacity+
-        ")";
+      ctx.fillStyle=
+        `rgba(255,255,255,${flake.opacity})`;
 
       ctx.fill();
 
       if (
-        flake.y > height+10 ||
-        flake.x > width+30 ||
-        flake.x < -30
+        flake.y>height+10 ||
+        flake.x>width+30 ||
+        flake.x< -30
       ) {
-
-        flakes[index] =
-          createFlake(false);
-
+        flakes[index]=createFlake(false);
       }
-
     });
 
-    animationId =
-      requestAnimationFrame(draw);
-
+    animationId=requestAnimationFrame(draw);
   }
 
   resizeCanvas();
@@ -2951,44 +2808,28 @@ if ("IntersectionObserver" in window) {
     {passive:true}
   );
 
-  animationId =
-    requestAnimationFrame(draw);
+  animationId=requestAnimationFrame(draw);
 
   motionPreference.addEventListener?.(
     "change",
-    event => {
-
+    event=>{
       if (event.matches) {
-
         cancelAnimationFrame(animationId);
-
-        ctx.clearRect(
-          0,0,width,height
-        );
-
-        canvas.style.display = "none";
-
+        ctx.clearRect(0,0,width,height);
+        canvas.style.display="none";
       } else {
-
-        canvas.style.display = "block";
-
-        lastTime = performance.now();
-
-        animationId =
-          requestAnimationFrame(draw);
-
+        canvas.style.display="block";
+        lastTime=performance.now();
+        animationId=requestAnimationFrame(draw);
       }
-
     }
   );
-
 })();
 
-/* ==========================================
-   COPYRIGHT YEAR
-========================================== */
-
-document.getElementById("year").textContent =
+/* =========================================
+   FOOTER YEAR
+========================================= */
+document.getElementById("year").textContent=
   new Date().getFullYear();
 
 </script>
